@@ -1,0 +1,12 @@
+[
+  {
+    "id": "a1",
+    "titulo": "Primera nota",
+    "texto": "Esta nota viene del archivo datos/notas.json."
+  },
+  {
+    "id": "a2",
+    "titulo": "Segunda nota",
+    "texto": "La lee un componente de servidor."
+  }
+]

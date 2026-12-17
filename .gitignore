@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.cache-voz/
+# Proyectos de Next.js creados al practicar
+node_modules/
+.next/
+practica/
+.env
+.env.*

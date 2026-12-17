@@ -1,0 +1,4161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js con un agente de IA</title>
+<style>
+:root {
+  --fondo: #f6f7f9; --papel: #ffffff; --texto: #1c2430; --suave: #5b6675;
+  --borde: #dfe3ea; --acento: #2f5fd0; --acento-suave: #e8eefc; --codigo: #f0f2f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #12161c; --papel: #1a2029; --texto: #e4e8ee; --suave: #9aa5b4;
+    --borde: #2c3542; --acento: #8fb0ff; --acento-suave: #232f47; --codigo: #232a35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif; }
+.marco { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+nav { background: var(--papel); border-right: 1px solid var(--borde); padding: 28px 16px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+nav .marca { font-weight: 700; font-size: 18px; line-height: 1.3; margin: 0 8px 20px; }
+nav .marca small { display: block; font-weight: 400; color: var(--suave); font-size: 13px; margin-top: 4px; }
+.enlaces a { display: block; padding: 9px 12px; margin-bottom: 2px; border-radius: 8px;
+  color: var(--texto); text-decoration: none; font-size: 15.5px; }
+.enlaces a:hover { background: var(--acento-suave); }
+.enlaces a.activo { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+.barra { margin: 22px 8px 0; font-size: 13px; color: var(--suave); }
+.barra div { height: 8px; background: var(--borde); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+.barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .3s; }
+main { padding: 40px 48px 80px; }
+section { max-width: 820px; margin: 0 auto; }
+.js section { display: none; }
+.js section.visible { display: block; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 20px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 20px; border-top: 1px solid var(--borde); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--acento); overflow-wrap: anywhere; }
+code { font: 14.5px/1.5 Consolas, "Cascadia Mono", monospace; background: var(--codigo);
+  padding: 2px 6px; border-radius: 5px; }
+pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 16px 18px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+.tabla { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+th { color: var(--suave); font-weight: 600; font-size: 13.5px; text-transform: uppercase; letter-spacing: .04em; }
+blockquote { margin: 16px 0; padding: 4px 18px; border-left: 4px solid var(--acento);
+  background: var(--acento-suave); border-radius: 0 8px 8px 0; }
+img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borde); margin: 8px 0; }
+hr { border: 0; border-top: 1px solid var(--borde); margin: 32px 0; }
+li { margin: 4px 0; }
+li.tarea { list-style: none; margin-left: -22px; }
+li.tarea label { display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+li.tarea input { width: 17px; height: 17px; accent-color: var(--acento); flex: none; translate: 0 2px; }
+li.tarea input:checked + span { color: var(--suave); text-decoration: line-through; }
+.orden { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.orden code { padding: 8px 12px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 8px 8px; }
+.narra { margin: 0 8px 18px; padding-bottom: 18px; border-bottom: 1px solid var(--borde); }
+.narra > button { width: 100%; padding: 9px 14px; font-weight: 600; border-color: var(--acento); color: var(--acento); }
+#estudio-caja { margin: 0 8px 12px; padding: 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); }
+#estudio-meta, #estudio-largo { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--borde);
+  border-radius: 7px; background: var(--papel); color: var(--texto); }
+#estudio-meta { width: 100%; }
+.estudio-fila { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; margin-top: 8px; }
+#estudio-reloj { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+#estudio-fase { font-size: 13.5px; color: var(--suave); }
+#estudio-accion { border-color: var(--acento); color: var(--acento); font-weight: 600; }
+#estudio-consejo { margin: 8px 0 0; font-size: 13.5px; line-height: 1.4; }
+#estudio-cuenta { margin: 4px 0 0; font-size: 12.5px; color: var(--suave); }
+#musica-caja { margin: 0 8px 8px; }
+#musica-cual { width: 100%; padding: 6px 8px; font: inherit; font-size: 14px;
+  border: 1px solid var(--borde); border-radius: 7px; background: var(--papel); color: var(--texto); }
+#musica-credito { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--suave); }
+#musica-yt iframe { display: block; width: 100%; height: 200px; margin-top: 8px; border: 0; border-radius: 8px; }
+#musica-vol { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+#musica-vol button { padding: 7px 12px; }
+#musica-nivel { flex: 1; text-align: center; font-size: 13.5px; color: var(--suave); font-variant-numeric: tabular-nums; }
+#musica-nivel::before { content: "Volumen "; }
+#voz-cual { width: calc(100% - 16px); margin: 0 8px 8px; padding: 6px 8px; font: inherit; font-size: 14px;
+  border: 1px solid var(--borde); border-radius: 7px; background: var(--papel); color: var(--texto); }
+.ico { width: 18px; height: 18px; flex: none; fill: currentColor; }
+[hidden] { display: none !important; }
+.narra > button.elegido { background: var(--acento-suave); }
+.narra > div { display: flex; gap: 6px; margin-top: 8px; }
+.narra > div button { padding: 7px 10px; }
+#narra-pausa { flex: 1; }
+button:disabled { opacity: .45; cursor: default; }
+.leyendo { background: var(--acento-suave); box-shadow: 0 0 0 6px var(--acento-suave); border-radius: 4px; }
+#musica.elegido, #voz.elegido, #estudio.elegido, #narra-pausa.elegido { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--borde); background: var(--papel); color: var(--texto); }
+button:hover { border-color: var(--acento); color: var(--acento); }
+details { margin: 10px 0 8px; }
+summary { cursor: pointer; color: var(--suave); }
+textarea { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
+  border: 1px solid var(--borde); background: var(--papel); color: var(--texto); }
+.nota { color: var(--suave); font-size: 15px; }
+@media (max-width: 800px) {
+  /* Celular: menú compacto y fijo arriba, secciones en una fila deslizable, narración fija abajo. */
+  body { font-size: 16px; }
+  .marco { display: block; }
+  nav { position: sticky; top: 0; z-index: 6; height: auto; overflow: visible; padding: 8px 12px 6px;
+    border-right: 0; border-bottom: 1px solid var(--borde); }
+  .cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  nav .marca { margin: 0; font-size: 16px; }
+  nav .marca small { display: none; }
+  .opciones { margin: 0; flex-wrap: nowrap; }
+  .opciones button { padding: 5px 9px; font-size: 13px; white-space: nowrap; }
+  .enlaces { display: flex; gap: 6px; overflow-x: auto; margin: 8px -12px 0; padding: 0 12px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .enlaces::-webkit-scrollbar { display: none; }
+  .enlaces a { flex: none; margin: 0; padding: 6px 12px; font-size: 14.5px; white-space: nowrap;
+    border: 1px solid var(--borde); border-radius: 999px; }
+  .enlaces a.activo { border-color: var(--acento); }
+  .barra { margin: 4px 0 0; font-size: 0; }
+  .barra span { display: none; }
+  .barra div { height: 4px; margin-top: 0; }
+  .narra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; margin: 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 6px; align-items: center;
+    background: var(--papel); border-top: 1px solid var(--borde); border-bottom: 0; }
+  .narra > button { flex: 1; width: auto; min-height: 44px; padding: 9px 6px; font-size: 13.5px; white-space: nowrap; }
+  .narra > div { margin-top: 0; flex-wrap: nowrap; }
+  .narra > div button { flex: none; min-width: 46px; min-height: 44px; padding: 9px 10px; }
+  .narra .ico { width: 22px; height: 22px; }
+  /* Música en una sola fila: lista, menos, porcentaje, más. El crédito va debajo, en pequeño. */
+  #musica-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 6px 0 0; }
+  #musica-cual { flex: 1; width: auto; min-width: 0; height: 36px; padding: 4px 6px; }
+  #musica-vol { flex: none; gap: 2px; margin: 0; }
+  #musica-vol button { min-width: 36px; min-height: 36px; padding: 4px; }
+  #musica-nivel { flex: none; min-width: 40px; font-size: 13px; }
+  #musica-nivel::before { content: none; }
+  #voz-cual { width: 100%; height: 36px; margin: 6px 0 0; padding: 4px 6px; }
+  nav .marca { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #estudio-caja { margin: 6px 0 0; padding: 8px; }
+  #estudio-meta, #estudio-largo { font-size: 16px; }
+  #estudio-reloj { font-size: 22px; }
+  #estudio-consejo { margin-top: 6px; }
+  .estudio-fila { margin-top: 6px; }
+  .estudio-fila button { min-height: 36px; }
+  #musica-credito { flex-basis: 100%; margin: 0; font-size: 11.5px; line-height: 1.3; }
+  /* El video queda flotando sobre la barra de narración, sin tapar el texto. */
+  #musica-yt { position: fixed; right: 10px; bottom: calc(68px + env(safe-area-inset-bottom)); width: 200px; z-index: 6; }
+  #musica-yt iframe { height: 120px; margin: 0; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+  .opciones button { min-height: 36px; }
+  .narra .largo { display: none; }
+  main { padding: 20px 14px 90px; }
+  section { scroll-margin-top: 120px; }
+  .leyendo, .lab { scroll-margin-top: 110px; scroll-margin-bottom: 80px; }
+  h1 { font-size: 24px; margin-bottom: 14px; }
+  h2 { font-size: 19.5px; margin-top: 30px; padding-top: 16px; }
+  h3 { font-size: 17px; }
+  ul, ol { padding-left: 22px; }
+  pre { padding: 12px; font-size: 13px; }
+  th, td { padding: 8px 8px; }
+  table { font-size: 14.5px; min-width: 460px; }
+  /* Los gráficos no se encogen hasta ser ilegibles: se deslizan de lado. */
+  p:has(> img) { overflow-x: auto; }
+  p > img { min-width: 560px; }
+}
+@media (max-width: 480px) {
+  /* Teléfono: los botones de arriba van solo con icono; el de estudio muestra el tiempo cuando corre. */
+  #musica .txt, #voz .txt, #estudio.quieto .txt { display: none; }
+  .opciones button { min-width: 40px; }
+}
+@media print { nav { display: none; } .marco { display: block; } .js section { display: block; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></symbol>
+  <symbol id="i-adelante" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 11h14v2H5z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+</svg>
+<div class="marco">
+<nav>
+  <div class="cabeza">
+    <div class="marca">Next.js con agente<small>Curso práctico: App Router y Claude Code</small></div>
+    <div class="opciones">
+      <button id="musica" type="button" aria-pressed="false" title="Música de fondo"><svg class="ico" aria-hidden="true"><use href="#i-nota"/></svg><span class="txt">Música</span></button>
+      <button id="voz" type="button" aria-pressed="false" title="Voz del navegador para la narración"><svg class="ico" aria-hidden="true"><use href="#i-voz"/></svg><span class="txt">Voz</span></button>
+      <button id="estudio" class="quieto" type="button" aria-expanded="false" title="Temporizador de estudio"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span class="txt">Estudiar</span></button>
+    </div>
+  </div>
+  <div id="estudio-caja" hidden>
+    <input id="estudio-meta" type="text" maxlength="120" placeholder="Meta de este bloque" aria-label="Meta de este bloque de estudio">
+    <div class="estudio-fila"><span id="estudio-reloj">30:00</span><span id="estudio-fase">Listo para empezar</span></div>
+    <div class="estudio-fila">
+      <button id="estudio-accion" type="button">Empezar</button>
+      <button id="estudio-parar" type="button" hidden>Terminar</button>
+      <select id="estudio-largo" aria-label="Duración del bloque" title="Duración del bloque">
+        <option value="25">25 min</option><option value="30" selected>30 min</option><option value="45">45 min</option>
+      </select>
+    </div>
+    <p id="estudio-consejo" aria-live="polite"></p>
+    <p id="estudio-cuenta"></p>
+  </div>
+  <div id="musica-caja" hidden>
+    <select id="musica-cual" aria-label="Elegir música" title="Elegir música">
+      <option value="libre">Pistas tranquilas (sin internet)</option>
+      <option value="compuesta">Música generada por la página</option>
+      <option value="youtube">YouTube: mezcla para concentrarse</option>
+    </select>
+    <div id="musica-vol" hidden>
+      <button id="musica-menos" type="button" title="Bajar el volumen de la música" aria-label="Bajar el volumen de la música"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
+      <span id="musica-nivel" aria-live="polite" title="Volumen de la música">60%</span>
+      <button id="musica-mas" type="button" title="Subir el volumen de la música" aria-label="Subir el volumen de la música"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button>
+    </div>
+    <p id="musica-credito"></p>
+    <div id="musica-yt" hidden></div>
+  </div>
+  <select id="voz-cual" hidden aria-label="Elegir voz" title="Elegir voz"></select>
+  <div class="narra">
+    <button id="narrar" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Narración guiada</span></button>
+    <div>
+      <button id="narra-atras" type="button" title="Volver al párrafo anterior" aria-label="Atrás"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg></button>
+      <button id="narra-pausa" type="button" aria-pressed="false" aria-label="Pausa" title="Pausar y continuar desde el mismo párrafo"><svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg><span class="txt largo">Pausa</span></button>
+      <button id="narra-adelante" type="button" title="Saltar al párrafo siguiente" aria-label="Adelante"><svg class="ico" aria-hidden="true"><use href="#i-adelante"/></svg></button>
+    </div>
+  </div>
+  <div class="enlaces">
+  <a href="#inicio">Inicio</a>
+  <a href="#leccion1">1 · Por qué y lo justo de React</a>
+  <a href="#leccion2">2 · Crear el proyecto</a>
+  <a href="#leccion3">3 · App Router</a>
+  <a href="#leccion4">4 · Servidor y cliente</a>
+  <a href="#leccion5">5 · Datos y caché</a>
+  <a href="#leccion6">6 · Acciones y formularios</a>
+  <a href="#leccion7">7 · Rutas, estilos y acceso</a>
+  <a href="#leccion8">8 · Pruebas y despliegue</a>
+  <a href="#ruta">Ruta semana a semana</a>
+  <a href="#chuleta">Chuleta</a>
+  <a href="#ejercicios">Ejercicios</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#progreso">Progreso</a>
+  </div>
+  <div class="barra">Avance: <span id="avance">0 de 0 pasos</span><div><i id="barra"></i></div></div>
+</nav>
+<main>
+<section id="inicio">
+<h1>Curso: Next.js con un agente de IA</h1>
+<p><strong>Versión web, más cómoda de leer:</strong> <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-nextjs/">https://technovahosting.github.io/2026-claude-nextjs/</a></p>
+<p>Curso práctico en español para aprender <strong>Next.js</strong> (React, App Router) trabajando junto a un
+<strong>agente de IA</strong> (Claude Code). El agente escribe mucho del código. Tú aprendes a <strong>pedir bien</strong> y a <strong>revisar bien</strong>.</p>
+<p>Es para ti si sabes HTML y algo de JavaScript, pero no React moderno.
+No hace falta saber TypeScript: se explica lo mínimo cuando aparece.</p>
+<h2>Leerlo como página</h2>
+<p>Abre <code>index.html</code> en el navegador. Tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
+música de fondo opcional y un temporizador de estudio. Funciona sin internet.</p>
+<h2>La idea en una frase</h2>
+<p>Next.js es un marco de trabajo para hacer sitios y aplicaciones web con React.
+Las páginas se arman <strong>en el servidor</strong> y solo se envía al navegador el JavaScript que hace falta.</p>
+<pre><code>tú pides  →  el agente lee la documentación y escribe  →  tú revisas  →  tú pruebas  →  se guarda
+   ↑ pedido claro y pequeño                              ↑ lista corta de comprobación
+</code></pre>
+<p>En cada lección hay cinco partes: <strong>qué es</strong>, <strong>ejemplo mínimo</strong>, <strong>pídeselo al agente</strong>,
+<strong>revisa lo que hizo</strong> y <strong>listo cuando…</strong></p>
+<h2>Versiones que usa el curso</h2>
+<p>Comprobado en la documentación oficial en diciembre de 2026:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js</td>
+<td>16.5 (publicada el 2 de diciembre de 2026)</td>
+</tr>
+<tr>
+<td>React</td>
+<td>19.3</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>20.9 como mínimo para Next.js. Para las pruebas con Vitest, la documentación pide Node.js 24.15 o posterior</td>
+</tr>
+</tbody>
+</table></div>
+<p>Next.js cambia rápido. Si lees esto más adelante, mira primero la <a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/installation">página de instalación</a>.</p>
+<h2>Lecciones</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lección</th>
+<th>Qué aprendes</th>
+<th>Leer</th>
+<th>Practicar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#leccion1">Por qué Next.js y lo justo de React</a></td>
+<td>Componentes, props, estado. Por qué aprenderlo ahora</td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#leccion2">Crear el proyecto con el agente</a></td>
+<td><code>create-next-app</code>, carpetas, <code>AGENTS.md</code>, cómo pedir</td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#leccion3">App Router: páginas y layouts</a></td>
+<td>Carpetas que son rutas, <code>page</code>, <code>layout</code>, enlaces</td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#leccion4">Servidor y cliente</a></td>
+<td>Qué corre dónde y cuándo usar <code>'use client'</code></td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#leccion5">Datos y caché</a></td>
+<td>Leer datos, <code>&lt;Suspense&gt;</code>, <code>'use cache'</code></td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#leccion6">Server Actions y formularios</a></td>
+<td>Guardar datos, validar, mostrar errores</td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#leccion7">Route handlers, estilos y acceso</a></td>
+<td>Responder JSON, Tailwind, opciones de autenticación</td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#leccion8">Pruebas y despliegue</a></td>
+<td>Vitest, Node.js, Docker y plataformas</td>
+<td>45 min</td>
+<td>2 h</td>
+</tr>
+</tbody>
+</table></div>
+<p>Además: <a href="#ruta">ruta semana a semana</a>, <a href="#chuleta">chuleta</a>, <a href="#ejercicios">ejercicios</a>,
+<a href="#recursos">recursos</a> y <a href="#progreso">progreso</a>.</p>
+<h2>Carga horaria</h2>
+<p><strong>Total: 28 horas en 5 semanas.</strong> Unas 6 horas por semana, en sesiones de 30 a 45 minutos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Contenido</th>
+<th>Leer</th>
+<th>Practicar</th>
+<th>Repasar</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lecciones 1 y 2</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lecciones 3 y 4</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lecciones 5 y 6</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lecciones 7 y 8</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Proyecto final</td>
+<td>—</td>
+<td>3 h 30</td>
+<td>30 min</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>6 h</strong></td>
+<td><strong>19 h 30</strong></td>
+<td><strong>2 h 30</strong></td>
+<td><strong>28 h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Por qué está repartido así:</p>
+<ul>
+<li><strong>Más hacer que leer.</strong> Siete de cada diez horas son de práctica. Leer da la sensación de saber. Escribir lo demuestra.</li>
+<li><strong>Sesiones cortas.</strong> Entre 30 y 45 minutos, con una sola meta. Ocho o nueve por semana. Es mejor que una tarde entera.</li>
+<li><strong>Repaso sin mirar.</strong> Al empezar cada sesión, cinco minutos: escribe de memoria lo de la sesión anterior. Después compara.</li>
+<li><strong>Espaciado.</strong> Cada semana se vuelve a usar lo de las anteriores. El proyecto final lo junta todo.</li>
+</ul>
+<p>Si ya conoces React, la semana 1 te toma la mitad. Si nunca usaste la terminal, súmale dos horas.
+Son tiempos estimados: anota los tuyos en <a href="#progreso">progreso</a>.</p>
+<h2>Qué hay en el repositorio</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Carpeta o archivo</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01-…md</code> a <code>08-…md</code></td>
+<td>Las lecciones</td>
+</tr>
+<tr>
+<td><code>ruta.md</code>, <code>chuleta.md</code>, <code>recursos.md</code>, <code>progreso.md</code></td>
+<td>Plan, resumen, enlaces y casillas de avance</td>
+</tr>
+<tr>
+<td><code>ejercicios/</code></td>
+<td>Código de ejemplo: páginas, datos, formulario, route handler, pruebas y Dockerfile</td>
+</tr>
+<tr>
+<td><code>practica/</code></td>
+<td>Aquí creas tus proyectos. No se sube al repositorio</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>La página con todo. Se genera con <code>python generar_html.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Empezar en 10 minutos</h2>
+<ol>
+<li>Comprueba que tienes Node.js: <code>node --version</code>. Debe decir 20.9 o más. Lo ideal es la versión 24.</li>
+<li>Lee la <a href="#leccion1">lección 1</a>.</li>
+<li>En la <a href="#leccion2">lección 2</a> creas el proyecto y ves tu primera página.</li>
+</ol>
+<h2>Estado</h2>
+<p>Primera versión (diciembre de 2026). Los datos de versiones y las API se comprobaron en la documentación oficial.
+El código de <code>ejercicios/</code> todavía no se ejecutó dentro de un proyecto real: está indicado en su página.</p>
+</section>
+<section id="leccion1">
+<h1>1. Por qué Next.js y lo justo de React</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<h2>Por qué aprenderlo ahora</h2>
+<p>Tres razones, las tres comprobadas en el sitio oficial en diciembre de 2026.</p>
+<p><strong>Está en plena evolución.</strong> La versión 16.5 salió el 2 de diciembre de 2026. Compila bastante más rápido que la anterior.
+El equipo anunció la versión 17 para comienzos de 2027, con un solo empaquetador (Turbopack), y soporte de la 16 hasta finales de 2028.
+Lo que aprendas hoy sirve varios años.</p>
+<p><strong>Está pensado para trabajar con agentes.</strong> Un proyecto nuevo trae un archivo <code>AGENTS.md</code> y la documentación
+de su misma versión dentro de <code>node_modules/next/dist/docs/</code>. Así el agente lee la documentación correcta
+y no escribe código viejo de memoria.</p>
+<p><strong>Hace completo el trabajo.</strong> Con una sola herramienta tienes páginas, datos, formularios y direcciones que responden JSON.
+No hay que unir cinco piezas distintas.</p>
+<p>Una advertencia honesta: Next.js cambia cada pocos meses. Lo que leas en tutoriales antiguos puede estar mal.
+Este curso te enseña a comprobar en la documentación, y a exigir lo mismo al agente.</p>
+<h2>Qué es React</h2>
+<p>React es una biblioteca para construir pantallas a partir de piezas pequeñas llamadas <strong>componentes</strong>.
+Next.js usa React para dibujar y le agrega lo demás: rutas, servidor, datos.</p>
+<p>Necesitas tres ideas: componente, props y estado.</p>
+<h2>Componente</h2>
+<p>Un componente es <strong>una función que devuelve lo que se ve</strong>. Su nombre empieza con mayúscula.</p>
+<pre><code class="language-jsx">function Saludo() {
+  return &lt;h1&gt;Hola&lt;/h1&gt;
+}
+</code></pre>
+<p>Eso que parece HTML dentro de JavaScript se llama <strong>JSX</strong>. Tiene pocas diferencias con HTML:</p>
+<ul>
+<li>Se escribe <code>className</code> en vez de <code>class</code>.</li>
+<li>Toda etiqueta se cierra: <code>&lt;br /&gt;</code>, <code>&lt;input /&gt;</code>.</li>
+<li>Entre llaves va JavaScript: <code>&lt;p&gt;{2 + 2}&lt;/p&gt;</code> muestra 4.</li>
+<li>Un componente devuelve una sola etiqueta. Si necesitas varias, envuélvelas en <code>&lt;div&gt;</code> o en <code>&lt;&gt;…&lt;/&gt;</code>.</li>
+</ul>
+<p>Un componente se usa como una etiqueta más: <code>&lt;Saludo /&gt;</code>.</p>
+<h2>Props</h2>
+<p>Las <strong>props</strong> son los datos que un componente recibe de quien lo usa. Como los atributos de HTML.</p>
+<pre><code class="language-jsx">function Saludo({ nombre }) {
+  return &lt;h1&gt;Hola, {nombre}&lt;/h1&gt;
+}
+
+// Se usa así:
+&lt;Saludo nombre=&quot;Ana&quot; /&gt;
+</code></pre>
+<p>Las props van de arriba hacia abajo: del componente que contiene al contenido. El que las recibe no las cambia.</p>
+<h2>Estado</h2>
+<p>El <strong>estado</strong> es un dato que el componente recuerda y que puede cambiar. Cuando cambia, React vuelve a dibujar.
+Se crea con <code>useState</code>.</p>
+<pre><code class="language-jsx">import { useState } from 'react'
+
+function Contador() {
+  const [cuenta, setCuenta] = useState(0)
+
+  return (
+    &lt;button onClick={() =&gt; setCuenta(cuenta + 1)}&gt;
+      Clics: {cuenta}
+    &lt;/button&gt;
+  )
+}
+</code></pre>
+<p>Léelo así:</p>
+<ul>
+<li><code>useState(0)</code> crea un dato que empieza en 0.</li>
+<li><code>cuenta</code> es el valor actual.</li>
+<li><code>setCuenta</code> es la única forma de cambiarlo. No se escribe <code>cuenta = 5</code>.</li>
+<li><code>onClick</code> recibe una función. Se ejecuta al hacer clic.</li>
+</ul>
+<p>Las funciones que empiezan con <code>use</code> se llaman <strong>hooks</strong>. Se llaman siempre al inicio del componente, nunca dentro de un <code>if</code>.</p>
+<h2>Listas y condiciones</h2>
+<p>Para mostrar una lista se usa <code>map</code>. Cada elemento lleva una <code>key</code> única:</p>
+<pre><code class="language-jsx">&lt;ul&gt;
+  {notas.map((nota) =&gt; (
+    &lt;li key={nota.id}&gt;{nota.titulo}&lt;/li&gt;
+  ))}
+&lt;/ul&gt;
+</code></pre>
+<p>Para mostrar algo solo a veces:</p>
+<pre><code class="language-jsx">{notas.length === 0 &amp;&amp; &lt;p&gt;No hay notas.&lt;/p&gt;}
+</code></pre>
+<h2>Un minuto de TypeScript</h2>
+<p>Los proyectos nuevos de Next.js vienen con <strong>TypeScript</strong>: JavaScript con etiquetas que dicen de qué tipo es cada dato.
+Los archivos terminan en <code>.ts</code> o <code>.tsx</code> (con JSX).</p>
+<pre><code class="language-tsx">function Saludo({ nombre }: { nombre: string }) {
+  return &lt;h1&gt;Hola, {nombre}&lt;/h1&gt;
+}
+</code></pre>
+<p>Lo que va después de los dos puntos es el tipo: «<code>nombre</code> es un texto». Si te equivocas, el editor avisa antes de ejecutar.
+Por ahora, lee los tipos como etiquetas y deja que el agente los escriba.</p>
+<h2>Ejemplo mínimo</h2>
+<p>Abre <code>ejercicios/app/ui/contador.tsx</code>. Es el contador de arriba, con una prop llamada <code>paso</code>.
+Ignora por ahora la línea <code>'use client'</code>: es de la lección 4.</p>
+<h2>Pídeselo al agente</h2>
+<p>Todavía no tienes proyecto. Usa al agente como profesor:</p>
+<blockquote>
+<p>Estoy aprendiendo React desde cero. Sé HTML y algo de JavaScript.
+Hazme cinco preguntas cortas, una por una, sobre componentes, props y estado.
+No me des la respuesta hasta que yo conteste. Si fallo, explícame con un ejemplo de menos de diez líneas.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿Las preguntas eran de componentes, props y estado, o se fue a temas que no pediste?</li>
+<li>¿Usó componentes escritos como funciones? Si usó <code>class</code>, es estilo antiguo: díselo.</li>
+<li>¿Sus ejemplos coinciden con <a target="_blank" rel="noopener" href="https://react.dev/learn">react.dev/learn</a>? Compara uno.</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>Sin mirar, escribe en papel un componente <code>Tarjeta</code> que reciba <code>titulo</code> y <code>texto</code>.</li>
+<li>Haz el tutorial corto de <a target="_blank" rel="noopener" href="https://react.dev/learn">react.dev/learn</a>. Tiene un editor en la misma página: no instalas nada.</li>
+<li>En ese editor, cambia el contador para que tenga dos botones: sumar y restar.</li>
+<li>Agrega una condición: si la cuenta es mayor que 10, muestra «¡Mucho!».</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Explicas en voz alta, sin leer, qué es un componente, una prop y el estado.</li>
+<li>Escribes de memoria un contador con <code>useState</code>.</li>
+<li>Sabes decir por qué <code>cuenta = cuenta + 1</code> no funciona y <code>setCuenta(cuenta + 1)</code> sí.</li>
+</ul>
+<p>Siguiente: <a href="#leccion2">2. Crear el proyecto con el agente</a></p>
+</section>
+<section id="leccion2">
+<h1>2. Crear el proyecto con el agente</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<h2>Qué es</h2>
+<p><code>create-next-app</code> es el programa oficial que crea un proyecto de Next.js listo para usar.
+Se ejecuta una vez. Descarga lo necesario y deja una carpeta con todo configurado.</p>
+<h2>Qué necesitas</h2>
+<ul>
+<li><strong>Node.js</strong> 20.9 o posterior. Compruébalo con <code>node --version</code>. Para las pruebas de la lección 8 conviene la versión 24.</li>
+<li><strong>Un editor de código.</strong></li>
+<li><strong>Claude Code.</strong> Cómo instalarlo está en <a target="_blank" rel="noopener" href="https://code.claude.com/docs">su documentación</a>.</li>
+</ul>
+<h2>Ejemplo mínimo</h2>
+<p>Abre la terminal en la carpeta del curso y ejecuta:</p>
+<pre><code>mkdir practica
+cd practica
+npx create-next-app@latest mi-app --yes
+cd mi-app
+npm run dev
+</code></pre>
+<p>Abre <code>http://localhost:3000</code> en el navegador. Esa es tu primera página.</p>
+<p><code>--yes</code> acepta las opciones recomendadas sin preguntar. Según la documentación, hoy son estas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Valor</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript</td>
+<td>sí</td>
+<td>Archivos <code>.ts</code> y <code>.tsx</code></td>
+</tr>
+<tr>
+<td>Revisión de código</td>
+<td>ESLint</td>
+<td>Avisa de errores comunes: <code>npm run lint</code></td>
+</tr>
+<tr>
+<td>Tailwind CSS</td>
+<td>sí</td>
+<td>Estilos con clases cortas (lección 7)</td>
+</tr>
+<tr>
+<td>Carpeta <code>src/</code></td>
+<td>no</td>
+<td>La carpeta <code>app/</code> queda en la raíz</td>
+</tr>
+<tr>
+<td>App Router</td>
+<td>sí</td>
+<td>El sistema de rutas de este curso</td>
+</tr>
+<tr>
+<td>Cache Components</td>
+<td>sí</td>
+<td>El modelo de caché actual (lección 5)</td>
+</tr>
+<tr>
+<td>Alias de importación</td>
+<td><code>@/*</code></td>
+<td><code>@/lib/notas</code> significa «desde la raíz del proyecto»</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>sí</td>
+<td>Instrucciones para agentes de IA</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si ejecutas la orden sin <code>--yes</code>, pregunta cada cosa. Para este curso, usa las recomendadas.</p>
+<h2>Qué carpetas quedan</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo o carpeta</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/</code></td>
+<td>Tus páginas. Cada carpeta es una ruta (lección 3)</td>
+</tr>
+<tr>
+<td><code>app/layout.tsx</code></td>
+<td>El marco común de todas las páginas</td>
+</tr>
+<tr>
+<td><code>app/page.tsx</code></td>
+<td>La página de inicio</td>
+</tr>
+<tr>
+<td><code>app/globals.css</code></td>
+<td>Estilos generales</td>
+</tr>
+<tr>
+<td><code>public/</code></td>
+<td>Imágenes y archivos que se sirven tal cual</td>
+</tr>
+<tr>
+<td><code>package.json</code></td>
+<td>Nombre del proyecto, dependencias y órdenes</td>
+</tr>
+<tr>
+<td><code>next.config.ts</code></td>
+<td>Configuración de Next.js</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Reglas para el agente</td>
+</tr>
+<tr>
+<td><code>node_modules/</code></td>
+<td>Dependencias descargadas. No se edita ni se sube a git</td>
+</tr>
+<tr>
+<td><code>.next/</code></td>
+<td>Archivos generados. No se edita ni se sube a git</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Las órdenes de todos los días</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Servidor de desarrollo. Recarga solo al guardar</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Construye la versión de producción. Avisa de errores que en desarrollo no ves</td>
+</tr>
+<tr>
+<td><code>npm run start</code></td>
+<td>Sirve lo construido</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>Revisa el código</td>
+</tr>
+<tr>
+<td><code>npx next upgrade</code></td>
+<td>Actualiza Next.js</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para detener el servidor: <code>Ctrl + C</code> en la terminal.</p>
+<h2>Qué dice AGENTS.md</h2>
+<p>El archivo que crea <code>create-next-app</code> le dice al agente, en resumen:</p>
+<ul>
+<li>esta versión de Next.js puede ser distinta de la que recuerdas;</li>
+<li>antes de escribir código, lee la guía que corresponda en <code>node_modules/next/dist/docs/</code>;</li>
+<li>respeta los avisos de funciones obsoletas.</li>
+</ul>
+<p>Esto importa mucho. Un modelo de lenguaje aprendió con código de hace meses o años.
+Sin esa regla, escribe Next.js antiguo con total seguridad.</p>
+<p>Claude Code lee sus instrucciones de un archivo <code>CLAUDE.md</code>. Abre el proyecto y mira si existe.
+Si no existe, crea uno que remita a <code>AGENTS.md</code> y añade tus propias reglas. Por ejemplo:</p>
+<pre><code>@AGENTS.md
+
+- Responde en español.
+- Cambios pequeños: un archivo o una función por pedido.
+- Antes de usar una API de Next.js, léela en node_modules/next/dist/docs/ y dime qué archivo leíste.
+- No instales dependencias sin preguntarme.
+- Después de cada cambio, ejecuta npm run lint.
+</code></pre>
+<p>La primera línea importa el otro archivo. Compruébalo en la documentación de Claude Code, por si cambió la forma.</p>
+<h2>Cómo pedirle algo al agente</h2>
+<p>Un buen pedido tiene cuatro partes:</p>
+<ol>
+<li><strong>Qué quieres</strong>, en una frase.</li>
+<li><strong>Dónde</strong>: el archivo o la ruta.</li>
+<li><strong>Límites</strong>: qué no debe tocar.</li>
+<li><strong>Cómo sabrás que está bien</strong>: lo que debe verse o pasar.</li>
+</ol>
+<p>Mal pedido: «Hazme una página de contacto bonita».</p>
+<p>Buen pedido: «Crea la ruta <code>/contacto</code> con un título y un párrafo. Solo <code>app/contacto/page.tsx</code>.
+No instales nada. Debe verse en <code>http://localhost:3000/contacto</code>».</p>
+<h2>Pídeselo al agente</h2>
+<p>Abre Claude Code dentro de <code>practica/mi-app</code> y escribe:</p>
+<blockquote>
+<p>Lee AGENTS.md. Después explícame, archivo por archivo, qué hay en la raíz de este proyecto y en la carpeta app/.
+Una línea por archivo. No cambies nada.</p>
+</blockquote>
+<p>Y después:</p>
+<blockquote>
+<p>Cambia app/page.tsx para que muestre solo un título «Mis notas» y un párrafo de bienvenida.
+Quita lo que sobre. No toques otros archivos. Dime qué guía de node_modules/next/dist/docs/ consultaste.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿Cambió solo el archivo que pediste? Míralo con <code>git status</code> y <code>git diff</code>.</li>
+<li>¿Dijo qué documentación leyó? Si no, pregúntaselo.</li>
+<li>¿La página se ve en el navegador sin errores? Mira también la terminal donde corre <code>npm run dev</code>.</li>
+<li>¿Entiendes cada línea que quedó? Si no, pídele que te la explique. No aceptes lo que no entiendes.</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>Crea el proyecto y ábrelo en el navegador.</li>
+<li>Cambia a mano un texto de <code>app/page.tsx</code>. Guarda. Mira cómo se actualiza solo.</li>
+<li>Rompe algo a propósito: borra una etiqueta de cierre. Lee el error. Arréglalo.</li>
+<li>Haz los dos pedidos al agente y pasa la lista de revisión.</li>
+<li>Ejecuta <code>npm run build</code>. Lee lo que imprime. Guarda el resultado en tus notas.</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Creas un proyecto y lo arrancas sin mirar la lección.</li>
+<li>Dices para qué sirven <code>app/</code>, <code>public/</code>, <code>package.json</code> y <code>AGENTS.md</code>.</li>
+<li>Hiciste un pedido con las cuatro partes y revisaste el cambio con <code>git diff</code>.</li>
+</ul>
+<p>Siguiente: <a href="#leccion3">3. App Router: páginas y layouts</a></p>
+</section>
+<section id="leccion3">
+<h1>3. App Router: páginas y layouts</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<h2>Qué es</h2>
+<p>El <strong>App Router</strong> es la forma en que Next.js decide qué mostrar en cada dirección.
+La regla es simple: <strong>las carpetas dentro de <code>app/</code> son las rutas</strong>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Dirección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/page.tsx</code></td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td><code>app/notas/page.tsx</code></td>
+<td><code>/notas</code></td>
+</tr>
+<tr>
+<td><code>app/notas/nueva/page.tsx</code></td>
+<td><code>/notas/nueva</code></td>
+</tr>
+<tr>
+<td><code>app/notas/[id]/page.tsx</code></td>
+<td><code>/notas/a1</code>, <code>/notas/42</code>, la que sea</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una carpeta solo es una ruta visible si tiene un archivo <code>page.tsx</code>.</p>
+<h2>Archivos con nombre especial</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page.tsx</code></td>
+<td>Lo que se ve en esa ruta</td>
+</tr>
+<tr>
+<td><code>layout.tsx</code></td>
+<td>Marco que envuelve esa ruta y las de sus subcarpetas</td>
+</tr>
+<tr>
+<td><code>loading.tsx</code></td>
+<td>Lo que se muestra mientras la página carga</td>
+</tr>
+<tr>
+<td><code>error.tsx</code></td>
+<td>Lo que se muestra si algo falla</td>
+</tr>
+<tr>
+<td><code>not-found.tsx</code></td>
+<td>Lo que se muestra si no existe</td>
+</tr>
+<tr>
+<td><code>route.ts</code></td>
+<td>Responde datos en vez de una página (lección 7)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada uno exporta un componente con <code>export default</code>.</p>
+<h2>Ejemplo mínimo</h2>
+<p>Una página:</p>
+<pre><code class="language-tsx">// app/page.tsx
+export default function Page() {
+  return &lt;h1&gt;Hola, Next.js&lt;/h1&gt;
+}
+</code></pre>
+<p>El layout raíz. Es obligatorio y lleva las etiquetas <code>&lt;html&gt;</code> y <code>&lt;body&gt;</code>:</p>
+<pre><code class="language-tsx">// app/layout.tsx
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    &lt;html lang=&quot;es&quot;&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  )
+}
+</code></pre>
+<p><code>children</code> es la página que toca mostrar. El layout la recibe como prop y decide dónde ponerla.</p>
+<h2>Layouts anidados</h2>
+<p>Una subcarpeta puede tener su propio <code>layout.tsx</code>. Envuelve solo las páginas de esa carpeta.</p>
+<pre><code class="language-tsx">// app/notas/layout.tsx
+export default function LayoutNotas({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return &lt;section&gt;{children}&lt;/section&gt;
+}
+</code></pre>
+<p>Al pasar de una página a otra dentro del mismo layout, el layout no se vuelve a dibujar. Solo cambia <code>children</code>.</p>
+<h2>Enlaces</h2>
+<p>Para ir de una página a otra se usa <code>&lt;Link&gt;</code>, no <code>&lt;a&gt;</code>:</p>
+<pre><code class="language-tsx">import Link from 'next/link'
+
+&lt;Link href=&quot;/notas&quot;&gt;Ver las notas&lt;/Link&gt;
+</code></pre>
+<p>Con <code>&lt;Link&gt;</code> el cambio de página es rápido: no se recarga todo el sitio.
+Para enlaces a otros sitios, sigue usando <code>&lt;a&gt;</code>.</p>
+<h2>Rutas dinámicas</h2>
+<p>Una carpeta entre corchetes captura un trozo de la dirección. <code>app/notas/[id]/page.tsx</code> responde a <code>/notas/a1</code>.</p>
+<p>El valor llega en la prop <code>params</code>. <strong>Es una promesa</strong>: hay que esperarla con <code>await</code>.</p>
+<pre><code class="language-tsx">// app/notas/[id]/page.tsx
+export default async function Page({
+  params,
+}: {
+  params: Promise&lt;{ id: string }&gt;
+}) {
+  const { id } = await params
+  return &lt;h1&gt;Nota {id}&lt;/h1&gt;
+}
+</code></pre>
+<p>En tutoriales viejos verás <code>params.id</code> sin <code>await</code>. Así era antes. Hoy es una promesa.</p>
+<p>Con la caché actual activada, <code>params</code> es un dato que solo se conoce al llegar la visita.
+Next.js pide leerlo dentro de <code>&lt;Suspense&gt;</code> para que el resto de la página se envíe de inmediato.
+Si no lo haces, el servidor de desarrollo muestra un aviso con la solución.
+Mira cómo queda en <code>ejercicios/app/notas/[id]/page.tsx</code>. Se explica en la lección 5.</p>
+<p>Lo que va después del signo <code>?</code> en la dirección (<code>/notas?orden=fecha</code>) llega en otra prop, <code>searchParams</code>.
+También es una promesa.</p>
+<h2>Pídeselo al agente</h2>
+<blockquote>
+<p>Lee la guía de layouts y páginas en node_modules/next/dist/docs/.
+Después: 1) en app/layout.tsx agrega un menú con enlaces a «/», «/notas» y «/notas/nueva», usando Link.
+2) Crea app/notas/page.tsx con un título «Notas» y una lista fija de dos notas escritas en el mismo archivo.
+3) Crea app/notas/[id]/page.tsx que muestre el id recibido.
+No instales nada. No agregues estilos todavía. Dime qué archivos creaste y cuáles cambiaste.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿Los archivos están en la carpeta correcta y se llaman <code>page.tsx</code> y <code>layout.tsx</code>?</li>
+<li>¿Usó <code>&lt;Link&gt;</code> de <code>next/link</code> para los enlaces internos?</li>
+<li>¿Lee <code>params</code> con <code>await</code>? Si escribió <code>params.id</code> directo, es código antiguo.</li>
+<li>¿El layout raíz conserva <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code> y la línea que importa <code>globals.css</code>?</li>
+<li>Abre las tres direcciones. Abre también <code>/notas/cualquier-cosa</code>. ¿Hay avisos en la pantalla o en la terminal?</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>Antes de pedir nada, dibuja en papel el árbol de carpetas para estas rutas: <code>/</code>, <code>/notas</code>, <code>/notas/nueva</code>, <code>/notas/[id]</code>, <code>/acerca</code>.</li>
+<li>Crea <code>/acerca</code> <strong>a mano</strong>, sin el agente.</li>
+<li>Haz el pedido de arriba y pasa la lista de revisión.</li>
+<li>Agrega <code>app/notas/loading.tsx</code> con un texto «Cargando…». Todavía no se verá: no hay nada lento. Volverás a él en la lección 5.</li>
+<li>Compara tus archivos con <code>ejercicios/app/layout.tsx</code> y <code>ejercicios/app/page.tsx</code>.</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Dada una dirección, dices qué archivo la atiende. Y al revés.</li>
+<li>Explicas qué es <code>children</code> en un layout.</li>
+<li>Creas una ruta dinámica y lees su parámetro con <code>await</code>.</li>
+</ul>
+<p>Siguiente: <a href="#leccion4">4. Servidor y cliente</a></p>
+</section>
+<section id="leccion4">
+<h1>4. Servidor y cliente</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<p>Esta es la idea más importante del curso. Léela despacio.</p>
+<h2>Qué es</h2>
+<p>En Next.js hay dos clases de componentes.</p>
+<p><strong>Componente de servidor.</strong> Se ejecuta en el servidor. Al navegador le llega el resultado ya dibujado.
+Su código no viaja al navegador. Es la clase <strong>por defecto</strong>: todo componente lo es si no dices otra cosa.</p>
+<p><strong>Componente de cliente.</strong> Su código también se envía al navegador, y ahí responde a clics y teclas.
+Se marca escribiendo <code>'use client'</code> en la primera línea del archivo.</p>
+<h2>Cuándo usar cada uno</h2>
+<p>Usa un componente de <strong>servidor</strong> cuando necesites:</p>
+<ul>
+<li>leer datos de una base de datos o de una API;</li>
+<li>usar claves y contraseñas sin que lleguen al navegador;</li>
+<li>enviar menos JavaScript, para que la página cargue rápido.</li>
+</ul>
+<p>Usa un componente de <strong>cliente</strong> cuando necesites:</p>
+<ul>
+<li>estado y eventos: <code>useState</code>, <code>onClick</code>, <code>onChange</code>;</li>
+<li>efectos: <code>useEffect</code>;</li>
+<li>cosas que solo existen en el navegador: <code>localStorage</code>, <code>window</code>.</li>
+</ul>
+<p>Regla práctica: <strong>empieza en el servidor</strong>. Pasa al cliente solo la pieza pequeña que necesita interacción.</p>
+<h2>Ejemplo mínimo</h2>
+<p>Un componente de cliente:</p>
+<pre><code class="language-tsx">// app/ui/contador.tsx
+'use client'
+
+import { useState } from 'react'
+
+export default function Contador() {
+  const [cuenta, setCuenta] = useState(0)
+
+  return (
+    &lt;button onClick={() =&gt; setCuenta(cuenta + 1)}&gt;
+      Clics: {cuenta}
+    &lt;/button&gt;
+  )
+}
+</code></pre>
+<p>Una página de servidor que lo usa:</p>
+<pre><code class="language-tsx">// app/page.tsx
+import Contador from './ui/contador'
+
+export default function Page() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Inicio&lt;/h1&gt;
+      &lt;Contador /&gt;
+    &lt;/main&gt;
+  )
+}
+</code></pre>
+<p>El título se dibuja en el servidor. Solo el botón lleva JavaScript al navegador.</p>
+<h2>La frontera</h2>
+<p><code>'use client'</code> marca una <strong>frontera</strong>. Todo lo que ese archivo importa pasa también al lado del cliente.
+Por eso se pone lo más abajo posible: en el botón, no en la página entera.</p>
+<p>Tres reglas que evitan casi todos los errores:</p>
+<ol>
+<li><strong>Las props que cruzan la frontera deben poder enviarse.</strong> Textos, números, listas y objetos simples, sí. Una conexión a la base de datos, no.</li>
+<li><strong>Un componente de servidor puede pasarse a uno de cliente como <code>children</code>.</strong> Se dibuja en el servidor y llega ya hecho.</li>
+<li><strong>Lo secreto se queda en el servidor.</strong> Si un archivo con una clave se importa desde un componente de cliente, la clave puede acabar en el navegador.</li>
+</ol>
+<p>Para la tercera regla existe el paquete <code>server-only</code>. Se escribe <code>import 'server-only'</code> en el archivo que nunca debe llegar al cliente.
+Si alguien lo importa desde un componente de cliente, la construcción falla con un error claro.</p>
+<h2>Variables de entorno</h2>
+<p>Las claves se guardan en un archivo <code>.env.local</code>, que no se sube a git.</p>
+<ul>
+<li>Una variable normal solo existe en el servidor.</li>
+<li>Una variable que empieza con <code>NEXT_PUBLIC_</code> se copia dentro del JavaScript del navegador al construir.</li>
+</ul>
+<p>Nunca pongas un secreto en una variable <code>NEXT_PUBLIC_</code>.</p>
+<h2>Errores típicos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error al usar <code>useState</code> u <code>onClick</code></td>
+<td>Falta <code>'use client'</code> en ese archivo</td>
+</tr>
+<tr>
+<td>Toda la página es de cliente</td>
+<td><code>'use client'</code> puesto en <code>page.tsx</code> «para que funcione»</td>
+</tr>
+<tr>
+<td>Error al pasar una función como prop</td>
+<td>Se intentó cruzar la frontera con algo que no se puede enviar</td>
+</tr>
+<tr>
+<td><code>window is not defined</code></td>
+<td>Código de navegador ejecutado en el servidor</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Pídeselo al agente</h2>
+<blockquote>
+<p>En la página de inicio quiero un botón «Me gusta» que cuente los clics.
+Crea el componente en app/ui/me-gusta.tsx como componente de cliente y úsalo en app/page.tsx.
+La página debe seguir siendo un componente de servidor.
+Al terminar, dime qué archivos son de cliente y por qué.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿<code>'use client'</code> está solo en el archivo del botón, y en la primera línea?</li>
+<li>¿<code>app/page.tsx</code> <strong>no</strong> tiene <code>'use client'</code>?</li>
+<li>¿Agregó <code>'use client'</code> a archivos que no usan estado ni eventos? Pídele que lo quite.</li>
+<li>¿Algún componente de cliente importa algo con claves o acceso a datos?</li>
+<li>Abre las herramientas del navegador, pestaña de red, y recarga. El título ya viene en el HTML.</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>Sin mirar, haz dos columnas en papel: «servidor» y «cliente». Coloca: leer la base de datos, <code>useState</code>, una clave de API, <code>onClick</code>, <code>localStorage</code>, un título fijo.</li>
+<li>Copia <code>ejercicios/app/ui/contador.tsx</code> a tu proyecto y úsalo en la página de inicio.</li>
+<li>Quítale la línea <code>'use client'</code>. Lee el error completo. Vuelve a ponerla.</li>
+<li>Haz el pedido al agente y pasa la lista de revisión.</li>
+<li>Mueve <code>'use client'</code> a <code>app/page.tsx</code> y mira que «funciona». Explica por qué es mala idea. Deshazlo.</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Ante un componente, dices si debe ser de servidor o de cliente, y por qué.</li>
+<li>Explicas qué pasa con lo que importa un archivo que tiene <code>'use client'</code>.</li>
+<li>Reconoces el error de <code>useState</code> sin <code>'use client'</code> y lo arreglas sin ayuda.</li>
+</ul>
+<p>Siguiente: <a href="#leccion5">5. Datos y caché</a></p>
+</section>
+<section id="leccion5">
+<h1>5. Datos y caché</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<p>Aquí es donde más cambió Next.js. Casi todo tutorial anterior a la versión 16 explica otro modelo.</p>
+<h2>Qué es</h2>
+<p><strong>Obtener datos</strong> es leerlos de una base de datos, de un archivo o de otra API para mostrarlos.
+En Next.js se hace dentro de un componente de servidor, con <code>async</code> y <code>await</code>.</p>
+<p><strong>La caché</strong> es guardar un resultado para no repetir el trabajo en la siguiente visita.</p>
+<h2>Ejemplo mínimo: leer datos</h2>
+<pre><code class="language-tsx">// app/blog/page.tsx
+export default async function Page() {
+  const data = await fetch('https://api.vercel.app/blog')
+  const posts = await data.json()
+
+  return (
+    &lt;ul&gt;
+      {posts.map((post) =&gt; (
+        &lt;li key={post.id}&gt;{post.title}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  )
+}
+</code></pre>
+<p>El componente es <code>async</code>. Espera los datos y después dibuja. No hace falta <code>useEffect</code> ni estado.
+También puedes consultar una base de datos directamente: el código no sale del servidor.</p>
+<h2>La regla actual de la caché</h2>
+<p>La documentación lo dice así: las peticiones con <code>fetch</code> <strong>no se guardan en caché por defecto</strong>.</p>
+<p>Los proyectos nuevos traen activado <strong>Cache Components</strong> (<code>cacheComponents: true</code> en <code>next.config.ts</code>).
+Con eso, Next.js intenta preparar por adelantado todo lo que puede de cada página.
+Y te obliga a decidir qué hacer con cada dato que tarda. Hay dos caminos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>El dato…</th>
+<th>Qué haces</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Es igual para todos y cambia poco</td>
+<td><code>'use cache'</code></td>
+<td>Se guarda y entra en la parte ya preparada de la página</td>
+</tr>
+<tr>
+<td>Debe ser fresco en cada visita, o depende de la persona</td>
+<td><code>&lt;Suspense&gt;</code></td>
+<td>La página llega al instante con un texto de espera. El dato llega después</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si no eliges, el servidor de desarrollo muestra un aviso que nombra la ruta y propone la solución. Léelo: es buena ayuda.</p>
+<h2>Camino 1: guardar con 'use cache'</h2>
+<pre><code class="language-ts">// lib/notas.ts
+import { cacheLife, cacheTag } from 'next/cache'
+
+export async function listarNotas() {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('notas')
+  return leerArchivo()
+}
+</code></pre>
+<ul>
+<li><code>'use cache'</code> va en la primera línea de la función. Guarda lo que devuelve.</li>
+<li><code>cacheLife('hours')</code> dice cuánto dura. Hay perfiles: <code>seconds</code>, <code>minutes</code>, <code>hours</code>, <code>days</code>, <code>weeks</code>, <code>max</code>.</li>
+<li><code>cacheTag('notas')</code> le pone una etiqueta, para poder invalidarla cuando cambien los datos (lección 6).</li>
+</ul>
+<p>Los argumentos de la función forman parte de la clave: <code>buscar('a')</code> y <code>buscar('b')</code> se guardan por separado.</p>
+<p>También se puede poner <code>'use cache'</code> en un componente o en una página entera.</p>
+<h2>Camino 2: esperar con Suspense</h2>
+<pre><code class="language-tsx">import { Suspense } from 'react'
+
+export default function Page() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Mi blog&lt;/h1&gt;
+      &lt;Suspense fallback={&lt;p&gt;Cargando entradas…&lt;/p&gt;}&gt;
+        &lt;UltimasEntradas /&gt;
+      &lt;/Suspense&gt;
+    &lt;/&gt;
+  )
+}
+</code></pre>
+<p><code>UltimasEntradas</code> es un componente <code>async</code> que lee datos sin caché.
+El título y el texto «Cargando entradas…» se envían de inmediato. La lista llega cuando está lista.</p>
+<p>Un archivo <code>loading.tsx</code> hace lo mismo para la página entera: Next.js la envuelve en un <code>&lt;Suspense&gt;</code> por ti.</p>
+<h2>Datos que solo existen al llegar la visita</h2>
+<p>Algunas cosas no se pueden preparar por adelantado, porque dependen de quién visita:</p>
+<ul>
+<li><code>cookies()</code> y <code>headers()</code>;</li>
+<li><code>searchParams</code>;</li>
+<li><code>params</code> de una ruta dinámica.</li>
+</ul>
+<p>Todas se leen con <code>await</code> y dentro de <code>&lt;Suspense&gt;</code>. Mira <code>ejercicios/app/notas/[id]/page.tsx</code>.</p>
+<p>Cuidado: nunca guardes con <code>'use cache'</code> normal algo que es distinto para cada persona. Otra persona podría verlo.
+Hay variantes para esos casos, como <code>'use cache: private'</code>. Compruébalo en la documentación antes de usarlas.</p>
+<h2>Si tu proyecto no tiene Cache Components</h2>
+<p>Los proyectos creados antes, o con esa opción en «no», usan el modelo anterior.
+Ahí las reglas son otras. Mira primero <code>next.config.ts</code>.
+Si no dice <code>cacheComponents: true</code>, lee la guía «Caching and Revalidating (Previous Model)» de la documentación y no mezcles consejos.</p>
+<h2>Pídeselo al agente</h2>
+<blockquote>
+<p>Lee las guías de caché y de obtención de datos en node_modules/next/dist/docs/.
+Mira next.config.ts y dime si Cache Components está activado.
+Después: crea lib/notas.ts con una función listarNotas() que lea datos/notas.json, guardada en caché una hora
+y con la etiqueta «notas». Cambia app/notas/page.tsx para mostrar esa lista.
+Cambia app/notas/[id]/page.tsx para mostrar la nota pedida, leyendo params dentro de Suspense.
+No instales ninguna base de datos.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿Los datos se leen en un componente de servidor? Si usó <code>useEffect</code> con <code>fetch</code>, pídele el motivo.</li>
+<li>¿Cada lectura lenta tiene <code>'use cache'</code> o está dentro de <code>&lt;Suspense&gt;</code>?</li>
+<li>¿Usó <code>export const revalidate</code> o <code>export const dynamic</code>? Son del modelo anterior. Pregúntale si valen con Cache Components.</li>
+<li>¿Lo guardado en caché es igual para todas las personas?</li>
+<li>¿Hay avisos en la terminal o en la pantalla de desarrollo? Cero avisos antes de seguir.</li>
+<li>Ejecuta <code>npm run build</code>. Lee lo que informa de cada ruta. Anótalo.</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>De memoria: escribe los dos caminos y cuándo se usa cada uno.</li>
+<li>Copia <code>ejercicios/datos/notas.json</code> y <code>ejercicios/lib/notas.ts</code>. Léelos línea por línea.</li>
+<li>Haz el pedido al agente. Compara con <code>ejercicios/app/notas/page.tsx</code>.</li>
+<li>Experimento: cambia a mano un título en <code>notas.json</code> y recarga <code>/notas</code>. ¿Cambió? Explica por qué. En desarrollo la caché puede comportarse distinto que en producción: pruébalo también con <code>npm run build</code> y <code>npm run start</code>.</li>
+<li>Quita el <code>&lt;Suspense&gt;</code> de la ruta dinámica. Lee el aviso. Vuelve a ponerlo.</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Explicas la diferencia entre <code>'use cache'</code> y <code>&lt;Suspense&gt;</code> con un ejemplo de cada uno.</li>
+<li>Sabes mirar en <code>next.config.ts</code> qué modelo de caché usa un proyecto.</li>
+<li>Lees un aviso del servidor de desarrollo y aplicas la solución que propone.</li>
+</ul>
+<p>Siguiente: <a href="#leccion6">6. Server Actions y formularios</a></p>
+</section>
+<section id="leccion6">
+<h1>6. Server Actions y formularios</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<h2>Qué es</h2>
+<p>Una <strong>Server Function</strong> es una función asíncrona que se ejecuta en el servidor y que el navegador puede llamar.
+Cuando se usa para guardar o cambiar datos, por ejemplo desde un formulario, se le llama <strong>Server Action</strong>.</p>
+<p>Se marca con <code>'use server'</code>. No tienes que crear una dirección ni escribir <code>fetch</code>: Next.js hace la llamada por ti.</p>
+<h2>Ejemplo mínimo</h2>
+<p>La acción, en su propio archivo:</p>
+<pre><code class="language-ts">// app/notas/acciones.ts
+'use server'
+
+export async function crearNota(formData: FormData) {
+  const titulo = formData.get('titulo')
+  // validar, guardar, invalidar la caché
+}
+</code></pre>
+<p>El formulario la recibe en <code>action</code>:</p>
+<pre><code class="language-tsx">import { crearNota } from './acciones'
+
+export default function Formulario() {
+  return (
+    &lt;form action={crearNota}&gt;
+      &lt;input type=&quot;text&quot; name=&quot;titulo&quot; /&gt;
+      &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}
+</code></pre>
+<p>La función recibe un objeto <code>FormData</code>. Cada campo se lee por su atributo <code>name</code>.</p>
+<p><code>'use server'</code> al inicio del archivo convierte todas sus funciones exportadas en Server Functions.</p>
+<h2>La regla de seguridad</h2>
+<p>Una Server Function se puede llamar con una petición directa, sin pasar por tu formulario.
+La documentación lo advierte: <strong>comprueba siempre la identidad y los permisos dentro de cada Server Function</strong>.</p>
+<p>Trátala como una puerta a la calle:</p>
+<ol>
+<li><strong>Valida todo lo que llega.</strong> El atributo <code>required</code> del navegador se salta en un segundo.</li>
+<li><strong>Comprueba quién llama</strong> y si tiene permiso, dentro de la función.</li>
+<li><strong>No confíes en campos ocultos</strong> para decidir el dueño o el precio.</li>
+</ol>
+<h2>Validar y mostrar errores</h2>
+<p>Para devolver errores al formulario se usa el hook <code>useActionState</code>, en un componente de cliente:</p>
+<pre><code class="language-tsx">'use client'
+
+import { useActionState } from 'react'
+import { crearNotaAccion } from '../acciones'
+
+const estadoInicial = { mensaje: '' }
+
+export default function Formulario() {
+  const [estado, accion, pendiente] = useActionState(crearNotaAccion, estadoInicial)
+
+  return (
+    &lt;form action={accion}&gt;
+      &lt;input type=&quot;text&quot; name=&quot;titulo&quot; /&gt;
+      &lt;p aria-live=&quot;polite&quot;&gt;{estado.mensaje}&lt;/p&gt;
+      &lt;button disabled={pendiente}&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}
+</code></pre>
+<p>Devuelve tres cosas:</p>
+<ul>
+<li><code>estado</code>: lo último que devolvió la acción;</li>
+<li><code>accion</code>: lo que se pone en <code>&lt;form action&gt;</code>;</li>
+<li><code>pendiente</code>: <code>true</code> mientras el servidor trabaja.</li>
+</ul>
+<p>Al usar <code>useActionState</code>, <strong>la acción recibe un parámetro más, al principio</strong>: el estado anterior.</p>
+<pre><code class="language-ts">export async function crearNotaAccion(estadoPrevio, formData: FormData) {
+  // …
+  return { mensaje: 'El título es obligatorio.' }
+}
+</code></pre>
+<p>La documentación valida con la biblioteca <strong>zod</strong>. En los ejercicios se valida con una función propia,
+<code>lib/validar.ts</code>, para no instalar nada y poder leerla entera. En un proyecto real, una biblioteca ahorra errores.</p>
+<h2>Después de guardar</h2>
+<p>Si la lista de notas está en caché, hay que avisar que cambió. Tres funciones, todas de <code>next/cache</code>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Qué hace</th>
+<th>Dónde se puede usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>updateTag('notas')</code></td>
+<td>Caduca la etiqueta ya. La persona ve su cambio de inmediato</td>
+<td>Solo en Server Actions</td>
+</tr>
+<tr>
+<td><code>revalidateTag('notas', 'max')</code></td>
+<td>Marca la etiqueta como vieja. Se sirve la copia anterior mientras se prepara la nueva</td>
+<td>Server Actions y route handlers</td>
+</tr>
+<tr>
+<td><code>revalidatePath('/notas')</code></td>
+<td>Invalida lo guardado de una ruta</td>
+<td>Compruébalo en la documentación</td>
+</tr>
+</tbody>
+</table></div>
+<p>La documentación recomienda las etiquetas antes que las rutas.</p>
+<p>Para llevar a la persona a otra página: <code>redirect('/notas')</code>, de <code>next/navigation</code>.
+Va <strong>al final</strong>: nada de lo que siga a <code>redirect</code> se ejecuta.</p>
+<pre><code class="language-ts">import { updateTag } from 'next/cache'
+import { redirect } from 'next/navigation'
+
+// … después de guardar:
+updateTag('notas')
+redirect('/notas')
+</code></pre>
+<h2>El ejemplo completo</h2>
+<p>Está en tres archivos de <code>ejercicios/</code>:</p>
+<ul>
+<li><code>lib/validar.ts</code>: comprueba título y texto. No usa Next.js.</li>
+<li><code>app/notas/acciones.ts</code>: valida, guarda, invalida y redirige.</li>
+<li><code>app/notas/nueva/formulario.tsx</code>: muestra los errores y el estado «Guardando…».</li>
+</ul>
+<h2>Pídeselo al agente</h2>
+<blockquote>
+<p>Lee la guía de Server Actions y la de formularios en node_modules/next/dist/docs/.
+Crea la ruta /notas/nueva con un formulario de título y texto.
+La acción va en app/notas/acciones.ts. Debe validar en el servidor: título de 3 a 60 letras, texto obligatorio de hasta 500.
+Si hay errores, se muestran junto a cada campo y no se pierde lo escrito.
+Si todo está bien: guarda con crearNota(), invalida la etiqueta «notas» y redirige a /notas.
+Usa useActionState. No instales bibliotecas. Pon la validación en lib/validar.ts, sin importar nada de Next.js.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿La validación está <strong>en el servidor</strong>? Bórrale <code>required</code> al campo y envía vacío: debe salir el error.</li>
+<li>¿El archivo de acciones empieza con <code>'use server'</code>?</li>
+<li>¿La acción tiene el estado anterior como primer parámetro?</li>
+<li>¿Invalida la caché <strong>antes</strong> de <code>redirect</code>?</li>
+<li>¿Hay un comentario o una comprobación sobre quién puede crear notas? Todavía no hay usuarios: debe quedar anotado como pendiente.</li>
+<li>¿El botón se desactiva mientras se envía?</li>
+<li>Crea una nota. ¿Aparece en <code>/notas</code> sin recargar a mano?</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>De memoria: escribe los tres pasos de una acción (validar, guardar, invalidar) y qué función se usa en el tercero.</li>
+<li>Copia <code>lib/validar.ts</code> y léelo. Agrégale una regla: el título no puede ser solo números.</li>
+<li>Haz el pedido al agente y pasa la lista de revisión.</li>
+<li>Ataca tu formulario: envía vacío, envía mil letras, envía dos veces seguidas.</li>
+<li>Cambia <code>updateTag</code> por <code>revalidateTag('notas', 'max')</code>. Crea una nota. ¿Qué diferencia notas al volver a la lista?</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Explicas por qué una Server Action necesita validar aunque el formulario ya lo haga.</li>
+<li>Escribes un formulario con <code>useActionState</code> que muestra errores.</li>
+<li>Dices cuándo usar <code>updateTag</code> y cuándo <code>revalidateTag</code>.</li>
+</ul>
+<p>Siguiente: <a href="#leccion7">7. Route handlers, estilos y acceso</a></p>
+</section>
+<section id="leccion7">
+<h1>7. Route handlers, estilos y acceso</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica. Son tres temas cortos.</p>
+<h2>Parte A: route handlers</h2>
+<h3>Qué es</h3>
+<p>Un <strong>route handler</strong> es una dirección que responde <strong>datos</strong>, no una página.
+Sirve cuando otro programa necesita hablar con tu aplicación: una app móvil, otro servidor, un aviso de pagos.</p>
+<p>Para tus propios formularios, usa Server Actions. Para que te llamen desde fuera, un route handler.</p>
+<h3>Ejemplo mínimo</h3>
+<p>Es un archivo <code>route.ts</code> dentro de <code>app/</code>. Exporta una función por cada método HTTP.</p>
+<pre><code class="language-ts">// app/api/saludo/route.ts
+export async function GET(request: Request) {
+  return Response.json({ mensaje: 'Hola' })
+}
+</code></pre>
+<p>Eso responde en <code>/api/saludo</code>.</p>
+<ul>
+<li>Métodos admitidos: <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code> y <code>OPTIONS</code>. Otro método recibe el código 405.</li>
+<li>En una misma carpeta <strong>no puede haber</strong> <code>route.ts</code> y <code>page.tsx</code>. Por eso se suelen poner bajo <code>app/api/</code>.</li>
+<li>No se guardan en caché por defecto. Con Cache Components, un <code>GET</code> sigue las mismas reglas que una página.
+  <code>'use cache'</code> no va dentro del handler: va en una función aparte que el handler llama.</li>
+<li>En una ruta dinámica, los parámetros también son una promesa: <code>const { id } = await ctx.params</code>.</li>
+</ul>
+<p>El ejemplo completo está en <code>ejercicios/app/api/notas/route.ts</code>: un <code>GET</code> que lista y un <code>POST</code> que valida y crea.</p>
+<p>Igual que una Server Action, un route handler es una puerta a la calle: valida y comprueba permisos.</p>
+<h2>Parte B: estilos con Tailwind</h2>
+<h3>Qué es</h3>
+<p><strong>Tailwind CSS</strong> es una forma de dar estilo escribiendo clases cortas en el mismo JSX.
+Cada clase hace una sola cosa. Los proyectos nuevos ya lo traen instalado.</p>
+<h3>Ejemplo mínimo</h3>
+<pre><code class="language-tsx">&lt;button className=&quot;rounded border px-3 py-2 font-bold&quot;&gt;
+  Guardar
+&lt;/button&gt;
+</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p-4</code>, <code>px-3</code>, <code>py-2</code></td>
+<td>Relleno: todo, horizontal, vertical</td>
+</tr>
+<tr>
+<td><code>m-4</code>, <code>mt-4</code>, <code>mx-auto</code></td>
+<td>Margen: todo, arriba, centrar</td>
+</tr>
+<tr>
+<td><code>flex</code>, <code>gap-4</code></td>
+<td>Elementos en fila, con separación</td>
+</tr>
+<tr>
+<td><code>text-2xl</code>, <code>font-bold</code></td>
+<td>Tamaño y grosor de letra</td>
+</tr>
+<tr>
+<td><code>rounded</code>, <code>border</code></td>
+<td>Esquinas redondas, borde</td>
+</tr>
+<tr>
+<td><code>md:flex</code></td>
+<td>Solo en pantallas medianas o más grandes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tailwind se carga en <code>app/globals.css</code> con la línea <code>@import 'tailwindcss';</code>, y ese archivo se importa en el layout raíz.
+La instalación a mano cambió entre versiones: si la necesitas, sigue la guía de CSS de la documentación, no un tutorial antiguo.</p>
+<p>Otras opciones que Next.js admite: CSS Modules (un archivo <code>.module.css</code> por componente), CSS global y Sass.</p>
+<p>No memorices clases. Aprende veinte y busca el resto en <a target="_blank" rel="noopener" href="https://tailwindcss.com/docs">tailwindcss.com/docs</a>.</p>
+<h2>Parte C: autenticación, qué opciones hay</h2>
+<p>Este curso no construye un inicio de sesión. Te da el mapa para pedirlo bien y revisarlo.</p>
+<h3>Tres palabras que no son lo mismo</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Pregunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Autenticación</strong></td>
+<td>¿Quién eres?</td>
+</tr>
+<tr>
+<td><strong>Gestión de sesión</strong></td>
+<td>¿Sigues siendo tú en la siguiente visita?</td>
+</tr>
+<tr>
+<td><strong>Autorización</strong></td>
+<td>¿Puedes hacer esto?</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Las opciones</h3>
+<ol>
+<li><strong>Una biblioteca o servicio de autenticación.</strong> Es lo recomendable. La guía oficial enumera varias. Entre ellas: Auth0, Better Auth, Clerk, NextAuth.js, Supabase y WorkOS. La lista cambia: mírala en la guía.</li>
+<li><strong>Hacerlo a mano</strong>, con una biblioteca de sesiones. La guía nombra <code>iron-session</code> y <code>jose</code>. Sirve para aprender. Para producción, solo si sabes bien lo que haces.</li>
+</ol>
+<p>No guardes contraseñas en texto plano ni inventes tu propio cifrado.</p>
+<h3>Dónde se comprueba</h3>
+<p>La guía oficial recomienda una <strong>capa de acceso a datos</strong>: un solo lugar con las funciones que leen y escriben datos,
+y que comprueban la sesión antes de hacerlo. Así ninguna página se olvida.</p>
+<p>Hay que comprobar en tres sitios:</p>
+<ul>
+<li>al leer datos en páginas y componentes de servidor;</li>
+<li>dentro de cada <strong>Server Action</strong>;</li>
+<li>dentro de cada <strong>route handler</strong>.</li>
+</ul>
+<p>Existe además el archivo <code>proxy.ts</code>, que se ejecuta antes de atender cada petición.
+En tutoriales anteriores a la versión 16 aparece con otro nombre: compruébalo en la documentación.
+Sirve para redirigir rápido a quien no entró. <strong>No es suficiente por sí solo</strong>: la comprobación real va junto a los datos.</p>
+<p>Ocultar un botón no es seguridad. La dirección sigue existiendo.</p>
+<h2>Pídeselo al agente</h2>
+<p>Para las partes A y B:</p>
+<blockquote>
+<p>Lee la guía de route handlers en node_modules/next/dist/docs/.
+Crea app/api/notas/route.ts con GET (lista las notas) y POST (crea una nota desde un cuerpo JSON).
+El POST valida con lib/validar.ts, responde 400 con los errores o 201 con la nota, e invalida la etiqueta «notas».
+Después, mejora el aspecto del menú y del formulario con clases de Tailwind. Sin instalar nada y sin cambiar el comportamiento.</p>
+</blockquote>
+<p>Para la parte C, pide un plan, no código:</p>
+<blockquote>
+<p>No escribas código. Lee la guía de autenticación en node_modules/next/dist/docs/.
+Propón dos formas de añadir inicio de sesión a este proyecto: una con una biblioteca y otra a mano.
+Para cada una: qué archivos se crean, dónde se comprueba el permiso y qué riesgos tiene.
+Di cuál elegirías para un proyecto pequeño y por qué.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿El <code>POST</code> valida en el servidor y responde 400 si falta algo? Pruébalo con <code>curl</code>. Las órdenes están en la página de ejercicios.</li>
+<li>¿Qué pasa si envías un cuerpo que no es JSON? No debe responder con un error 500.</li>
+<li>¿Usó <code>updateTag</code> en el route handler? Solo vale en Server Actions. Ahí va <code>revalidateTag</code>.</li>
+<li>¿Los estilos cambiaron solo <code>className</code>? Mira el <code>git diff</code>: no debe haber lógica tocada.</li>
+<li>En el plan de autenticación: ¿comprueba permisos dentro de las acciones y los handlers, o solo en <code>proxy.ts</code>?</li>
+<li>¿El plan dice dónde se guardan los secretos? Deben ir en variables de entorno sin <code>NEXT_PUBLIC_</code>.</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>De memoria: ¿cuándo usas una Server Action y cuándo un route handler?</li>
+<li>Haz el primer pedido. Prueba el <code>GET</code> en el navegador y el <code>POST</code> con <code>curl</code>.</li>
+<li>Envía un <code>POST</code> con el título vacío. Guarda la respuesta en tus notas.</li>
+<li>Da estilo a mano a un elemento con cinco clases de Tailwind. Reduce la ventana y agrega una clase con <code>md:</code>.</li>
+<li>Haz el segundo pedido. Lee el plan y escribe tres preguntas que le harías antes de aceptarlo.</li>
+</ol>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Creas un route handler con <code>GET</code> y <code>POST</code> y lo pruebas desde la terminal.</li>
+<li>Lees una línea de clases de Tailwind y dices qué hace cada una.</li>
+<li>Explicas la diferencia entre autenticación y autorización, y en qué tres sitios se comprueba.</li>
+</ul>
+<p>Siguiente: <a href="#leccion8">8. Pruebas y despliegue</a></p>
+</section>
+<section id="leccion8">
+<h1>8. Pruebas y despliegue</h1>
+<p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
+<h2>Parte A: pruebas</h2>
+<h3>Qué es</h3>
+<p>Una <strong>prueba</strong> es un programa pequeño que comprueba que otro hace lo que debe.
+Cuando un agente escribe el código, las pruebas son tu red: te dicen si el último cambio rompió algo.</p>
+<p>Este curso usa <strong>Vitest</strong>, una de las herramientas que documenta Next.js.</p>
+<h3>Instalarlo</h3>
+<p>Esta es la orden de la guía oficial. Compruébala allí antes de ejecutarla, porque los paquetes cambian:</p>
+<pre><code>npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths @types/node@24
+</code></pre>
+<p>La guía pide Node.js 24.15 o posterior para estas versiones.</p>
+<p>Después:</p>
+<ol>
+<li>Copia <code>ejercicios/vitest.config.mts</code> a la raíz de tu proyecto.</li>
+<li>En <code>package.json</code>, dentro de <code>"scripts"</code>, agrega <code>"test": "vitest"</code>.</li>
+<li>Ejecuta <code>npm run test</code>. Se queda vigilando: al guardar un archivo, repite las pruebas.</li>
+</ol>
+<h3>Ejemplo mínimo</h3>
+<pre><code class="language-ts">// __tests__/validar.test.ts
+import { expect, test } from 'vitest'
+import { validarNota } from '../lib/validar'
+
+test('rechaza un título corto', () =&gt; {
+  const { errores } = validarNota('ab', 'Texto')
+  expect(errores.titulo).toBeDefined()
+})
+</code></pre>
+<p>Se lee así: «espero que <code>errores.titulo</code> exista».</p>
+<h3>Qué probar y con qué</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Cómo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funciones sin Next.js (validar, calcular)</td>
+<td>Prueba directa. Lo más fácil y lo más útil</td>
+<td><code>__tests__/validar.test.ts</code></td>
+</tr>
+<tr>
+<td>Componentes de cliente</td>
+<td>Se dibujan, se hace clic, se mira el resultado</td>
+<td><code>__tests__/contador.test.tsx</code></td>
+</tr>
+<tr>
+<td>Componentes de servidor <code>async</code></td>
+<td>Vitest todavía no los admite, según la guía</td>
+<td>Pruebas de extremo a extremo</td>
+</tr>
+<tr>
+<td>El recorrido completo</td>
+<td>Un navegador automático. Mira las guías de pruebas de la documentación</td>
+<td>No se cubre aquí</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consecuencia práctica: <strong>saca la lógica a funciones simples</strong> en <code>lib/</code>. Lo que no depende de Next.js se prueba en segundos.</p>
+<h2>Parte B: despliegue</h2>
+<h3>Qué es</h3>
+<p><strong>Desplegar</strong> es poner la aplicación en un servidor para que otras personas la usen.</p>
+<p>Antes de desplegar, siempre:</p>
+<pre><code>npm run lint
+npm run test
+npm run build
+</code></pre>
+<p>Si <code>npm run build</code> falla en tu equipo, fallará en el servidor.</p>
+<h3>Las opciones</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué admite</th>
+<th>Para quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidor de Node.js</td>
+<td>Todo</td>
+<td>Tienes un servidor propio</td>
+</tr>
+<tr>
+<td>Contenedor de Docker</td>
+<td>Todo</td>
+<td>Quieres el mismo paquete en cualquier servidor o nube</td>
+</tr>
+<tr>
+<td>Exportación estática</td>
+<td>Limitado: nada que necesite servidor</td>
+<td>Sitios solo de contenido</td>
+</tr>
+<tr>
+<td>Plataformas con adaptador</td>
+<td>Depende de la plataforma</td>
+<td>No quieres administrar servidores</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Opción propia 1: Node.js</h3>
+<p>En el servidor, con el código ya copiado:</p>
+<pre><code>npm ci
+npm run build
+npm run start
+</code></pre>
+<p><code>npm run start</code> arranca el servidor de producción. La documentación recomienda poner delante un proxy inverso, como nginx,
+y no exponer Next.js directamente a internet. Necesitas además algo que mantenga el proceso encendido y lo reinicie si se cae.</p>
+<h3>Opción propia 2: Docker</h3>
+<p>Un <strong>Dockerfile</strong> es la receta para construir una imagen con tu aplicación dentro.
+En <code>ejercicios/Dockerfile</code> hay una versión corta y fácil de leer. Se usa así:</p>
+<pre><code>docker build -t mi-app .
+docker run -p 3000:3000 mi-app
+</code></pre>
+<p>La <a target="_blank" rel="noopener" href="https://github.com/vercel/next.js/tree/canary/examples/with-docker">plantilla oficial</a> usa la opción <code>output: "standalone"</code>.
+Para producción, parte de esa.</p>
+<p>El Dockerfile del curso no se probó: constrúyelo y revísalo con el agente.</p>
+<h3>Plataformas</h3>
+<p>Hay plataformas que construyen y publican el proyecto cada vez que subes cambios a git.
+Vercel es la empresa que hace Next.js. Otras plataformas funcionan mediante <strong>adaptadores</strong>.
+Antes de elegir, mira en la documentación qué funciones admite cada una.</p>
+<h3>Lo que cambia al salir de tu equipo</h3>
+<ul>
+<li><strong>Variables de entorno.</strong> <code>.env.local</code> no se sube. Configura cada variable en el servidor o en la plataforma.</li>
+<li><strong>Las <code>NEXT_PUBLIC_</code> se fijan al construir.</strong> Si cambian, hay que volver a construir.</li>
+<li><strong>El disco puede no conservarse.</strong> En contenedores y plataformas, lo que escribes en archivos puede perderse al reiniciar. El <code>datos/notas.json</code> del curso solo sirve para practicar: usa una base de datos.</li>
+<li><strong>Varias copias del servidor.</strong> La caché vive en la memoria y el disco de cada copia. Con más de una, hay que configurar una caché compartida. Mira la guía de alojamiento propio.</li>
+<li><strong>Actualizaciones de seguridad.</strong> Next.js publica correcciones de seguridad con frecuencia. Actualiza con <code>npx next upgrade</code> y vuelve a desplegar.</li>
+</ul>
+<h2>Pídeselo al agente</h2>
+<blockquote>
+<p>Lee la guía de pruebas con Vitest en node_modules/next/dist/docs/. Dime qué paquetes hay que instalar y espera mi permiso.
+Después escribe pruebas para lib/validar.ts: un caso correcto, título corto, texto vacío y un valor que no es texto.
+Ejecuta las pruebas y pégame la salida completa. Si alguna falla, no cambies la prueba para que pase: explícame la causa.</p>
+</blockquote>
+<p>Y para el despliegue:</p>
+<blockquote>
+<p>Lee la guía de despliegue y la de alojamiento propio en node_modules/next/dist/docs/.
+Revisa el Dockerfile de este proyecto contra la plantilla oficial with-docker.
+Dime qué le falta para producción. No lo cambies todavía.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿Pidió permiso antes de instalar?</li>
+<li>¿Las pruebas comprueban algo de verdad? Rompe a propósito <code>validar.ts</code>: alguna prueba debe fallar. Si ninguna falla, no sirven.</li>
+<li>¿Pegó la salida real de las pruebas, o solo dijo «todas pasan»? Ejecútalas tú.</li>
+<li>¿Cambió una prueba para que pasara, en vez de arreglar el código?</li>
+<li>En el Dockerfile: ¿hay <code>.dockerignore</code> con <code>node_modules</code> y <code>.next</code>? ¿Algún secreto copiado dentro de la imagen?</li>
+<li>¿<code>npm run build</code> termina sin errores?</li>
+</ul>
+<h2>Práctica</h2>
+<ol>
+<li>De memoria: las tres órdenes que se ejecutan antes de desplegar.</li>
+<li>Instala Vitest y copia las dos pruebas de <code>ejercicios/__tests__/</code>. Hazlas pasar.</li>
+<li>Escribe <strong>tú</strong> una prueba nueva para la regla que agregaste en la lección 6.</li>
+<li>Ejecuta <code>npm run build</code> y <code>npm run start</code>. Usa la aplicación en modo producción. Anota una diferencia con el modo desarrollo.</li>
+<li>Si tienes Docker: construye la imagen y ábrela en el navegador. Si no, lee el Dockerfile y explica cada línea en voz alta.</li>
+</ol>
+<h2>Proyecto final</h2>
+<p>Semana 5. Tres horas y media. Elige uno:</p>
+<ul>
+<li><strong>Lista de tareas</strong>: crear, marcar como hecha, borrar.</li>
+<li><strong>Agenda de contactos</strong>: lista, detalle, alta con validación.</li>
+<li><strong>Catálogo</strong>: productos con página de detalle y un route handler que los entrega en JSON.</li>
+</ul>
+<p>Condiciones:</p>
+<ul>
+<li>al menos tres rutas, una de ellas dinámica;</li>
+<li>un layout con menú;</li>
+<li>un componente de cliente con estado;</li>
+<li>datos leídos en el servidor, con <code>'use cache'</code> o <code>&lt;Suspense&gt;</code> según corresponda;</li>
+<li>un formulario con Server Action y validación en el servidor;</li>
+<li>tres pruebas que pasen;</li>
+<li><code>npm run build</code> sin errores.</li>
+</ul>
+<p>Trabaja con el agente, un pedido pequeño cada vez. Revisa cada cambio con la lista de su lección.</p>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Tienes pruebas que fallan cuando rompes el código y pasan cuando lo arreglas.</li>
+<li>Construyes y sirves la aplicación en modo producción.</li>
+<li>Explicas dos formas de desplegar por tu cuenta y qué cambia al salir de tu equipo.</li>
+</ul>
+<p>Vuelve a <a href="#progreso">Progreso</a> y marca lo que terminaste.</p>
+</section>
+<section id="ruta">
+<h1>Ruta semana a semana</h1>
+<p><strong>Total: 28 horas en 5 semanas.</strong> Unas 6 horas por semana.</p>
+<h2>Carga horaria</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Contenido</th>
+<th>Leer</th>
+<th>Practicar</th>
+<th>Repasar</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lecciones 1 y 2</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lecciones 3 y 4</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lecciones 5 y 6</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lecciones 7 y 8</td>
+<td>1 h 30</td>
+<td>4 h</td>
+<td>30 min</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Proyecto final</td>
+<td>—</td>
+<td>3 h 30</td>
+<td>30 min</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>6 h</strong></td>
+<td><strong>19 h 30</strong></td>
+<td><strong>2 h 30</strong></td>
+<td><strong>28 h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tiempo por lección:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Leer</th>
+<th>Practicar</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Por qué Next.js y lo justo de React</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>2. Crear el proyecto con el agente</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>3. App Router: páginas y layouts</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>4. Servidor y cliente</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>5. Datos y caché</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>6. Server Actions y formularios</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>7. Route handlers, estilos y acceso</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>8. Pruebas y despliegue</td>
+<td>45 min</td>
+<td>2 h</td>
+<td>2 h 45</td>
+</tr>
+<tr>
+<td>Repaso semanal (5 semanas)</td>
+<td>—</td>
+<td>—</td>
+<td>2 h 30</td>
+</tr>
+<tr>
+<td>Proyecto final</td>
+<td>—</td>
+<td>3 h 30</td>
+<td>3 h 30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Son estimaciones. Anota tus tiempos reales en <a href="#progreso">progreso</a> y ajusta.</p>
+<h2>Cómo estudiar para que rinda</h2>
+<p><strong>Sesiones de 30 a 45 minutos.</strong> Una meta por sesión, escrita antes de empezar. El botón «Estudiar» de la página tiene el reloj.
+Al terminar, cinco minutos de descanso lejos de la pantalla.</p>
+<p><strong>Empieza recordando.</strong> Los primeros cinco minutos, con todo cerrado: escribe lo que recuerdas de la sesión anterior.
+Después abre la lección y corrige. Cuesta, y por eso funciona. Releer no cuesta y casi no deja nada.</p>
+<p><strong>Más hacer que leer.</strong> De cada diez horas, siete son con las manos en el teclado.</p>
+<p><strong>Primero tú, después el agente.</strong> Intenta cada ejercicio a mano diez minutos. Luego pídeselo al agente y compara.
+Si empiezas por el agente, aprendes a leer código, no a escribirlo.</p>
+<p><strong>Explica en voz alta.</strong> Al cerrar cada sesión, di en una frase qué aprendiste. Si no sale, no lo sabes todavía.</p>
+<p><strong>Deja pasar días.</strong> Cinco sesiones repartidas en la semana valen más que una tarde larga.</p>
+<h2>Una semana tipo</h2>
+<p>Ocho sesiones. Por ejemplo, dos al día durante cuatro días, o una diaria y tres el fin de semana.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sesión</th>
+<th>Qué haces</th>
+<th>Minutos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leer la primera lección de la semana, con la narración si quieres</td>
+<td>45</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Práctica: puntos 1 y 2, a mano</td>
+<td>40</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Práctica: pedido al agente y lista de revisión</td>
+<td>40</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Práctica: los puntos que faltan. Comprobar «listo cuando…»</td>
+<td>40</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Leer la segunda lección</td>
+<td>45</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Práctica: puntos 1 y 2, a mano</td>
+<td>40</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Práctica: pedido al agente y lista de revisión</td>
+<td>40</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Práctica: lo que falta. Después, repaso semanal</td>
+<td>40 + 30</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Semana 1: React y el proyecto</h2>
+<p>Meta: tener un proyecto de Next.js corriendo y entender un componente.</p>
+<ul>
+<li><a href="#leccion1">Lección 1</a>: componentes, props, estado.</li>
+<li><a href="#leccion2">Lección 2</a>: <code>create-next-app</code>, carpetas, <code>AGENTS.md</code>, cómo pedir.</li>
+</ul>
+<p>Repaso (30 min), sin mirar:</p>
+<ol>
+<li>Escribe un componente con una prop y un estado.</li>
+<li>¿Qué órdenes arrancan, construyen y revisan el proyecto?</li>
+<li>¿Qué cuatro partes tiene un buen pedido al agente?</li>
+</ol>
+<h2>Semana 2: rutas y la frontera servidor-cliente</h2>
+<p>Meta: varias páginas con un menú, y un componente de cliente bien colocado.</p>
+<ul>
+<li><a href="#leccion3">Lección 3</a>: carpetas, <code>page</code>, <code>layout</code>, <code>Link</code>, rutas dinámicas.</li>
+<li><a href="#leccion4">Lección 4</a>: qué corre dónde.</li>
+</ul>
+<p>Repaso (30 min), sin mirar:</p>
+<ol>
+<li>Dibuja el árbol de carpetas de tu proyecto y la dirección de cada página.</li>
+<li>Lista de memoria cuándo hace falta <code>'use client'</code>.</li>
+<li>De la semana 1: escribe otra vez el contador.</li>
+</ol>
+<h2>Semana 3: datos y formularios</h2>
+<p>Meta: la aplicación de notas lee y guarda datos.</p>
+<ul>
+<li><a href="#leccion5">Lección 5</a>: leer datos, <code>'use cache'</code>, <code>&lt;Suspense&gt;</code>.</li>
+<li><a href="#leccion6">Lección 6</a>: Server Actions, validación, errores.</li>
+</ul>
+<p>Es la semana más densa. Si se alarga, toma dos días de la semana 5.</p>
+<p>Repaso (30 min), sin mirar:</p>
+<ol>
+<li>Los dos caminos para un dato lento y cuándo va cada uno.</li>
+<li>Los tres pasos de una Server Action.</li>
+<li>De la semana 2: ¿por qué <code>'use client'</code> va lo más abajo posible?</li>
+</ol>
+<h2>Semana 4: lo que rodea a la aplicación</h2>
+<p>Meta: una dirección que responde JSON, pruebas que pasan y la aplicación construida para producción.</p>
+<ul>
+<li><a href="#leccion7">Lección 7</a>: route handlers, Tailwind, opciones de autenticación.</li>
+<li><a href="#leccion8">Lección 8</a>: Vitest, Node.js, Docker, plataformas.</li>
+</ul>
+<p>Repaso (30 min), sin mirar:</p>
+<ol>
+<li>¿Server Action o route handler? Un ejemplo de cada uno.</li>
+<li>¿En qué tres sitios se comprueban los permisos?</li>
+<li>De la semana 3: <code>updateTag</code> frente a <code>revalidateTag</code>.</li>
+</ol>
+<h2>Semana 5: proyecto final</h2>
+<p>Meta: una aplicación pequeña tuya, completa. Las condiciones están al final de la <a href="#leccion8">lección 8</a>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sesión</th>
+<th>Qué haces</th>
+<th>Minutos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Elegir el proyecto. Escribir en papel las rutas, los datos y los cinco primeros pedidos</td>
+<td>40</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Proyecto nuevo, layout, páginas vacías</td>
+<td>40</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Datos y lista</td>
+<td>45</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Formulario con acción y validación</td>
+<td>45</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pruebas, <code>npm run build</code>, corregir</td>
+<td>40</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repaso final</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repaso final (30 min): explica el proyecto a otra persona, o grábate.
+Qué hace cada carpeta, qué corre en el servidor, dónde se valida. Lo que no puedas explicar, vuelve a estudiarlo.</p>
+<h2>Después del curso</h2>
+<p>En este orden:</p>
+<ol>
+<li>Una base de datos de verdad en lugar del archivo JSON.</li>
+<li>Inicio de sesión con una biblioteca.</li>
+<li>Pruebas de extremo a extremo.</li>
+<li>Desplegar con un dominio propio.</li>
+</ol>
+<p>Los enlaces están en <a href="#recursos">recursos</a>.</p>
+</section>
+<section id="chuleta">
+<h1>Chuleta</h1>
+<p>Lo esencial en una página. Para Next.js 16.5 con las opciones recomendadas.</p>
+<h2>Órdenes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npx create-next-app@latest mi-app --yes</code></td>
+<td>Crear un proyecto</td>
+</tr>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Servidor de desarrollo en <code>http://localhost:3000</code></td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Construir para producción</td>
+</tr>
+<tr>
+<td><code>npm run start</code></td>
+<td>Servir lo construido</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>Revisar el código</td>
+</tr>
+<tr>
+<td><code>npm run test</code></td>
+<td>Pruebas (después de instalar Vitest)</td>
+</tr>
+<tr>
+<td><code>npx next upgrade</code></td>
+<td>Actualizar Next.js</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Archivos de app/</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/page.tsx</code></td>
+<td>Página de <code>/</code></td>
+</tr>
+<tr>
+<td><code>app/notas/page.tsx</code></td>
+<td>Página de <code>/notas</code></td>
+</tr>
+<tr>
+<td><code>app/notas/[id]/page.tsx</code></td>
+<td>Página de <code>/notas/lo-que-sea</code></td>
+</tr>
+<tr>
+<td><code>layout.tsx</code></td>
+<td>Marco de esa carpeta y sus subcarpetas</td>
+</tr>
+<tr>
+<td><code>loading.tsx</code></td>
+<td>Texto de espera de esa ruta</td>
+</tr>
+<tr>
+<td><code>error.tsx</code></td>
+<td>Pantalla de error de esa ruta</td>
+</tr>
+<tr>
+<td><code>route.ts</code></td>
+<td>Responde datos. No convive con <code>page.tsx</code> en la misma carpeta</td>
+</tr>
+</tbody>
+</table></div>
+<h2>React en seis líneas</h2>
+<pre><code class="language-tsx">function Saludo({ nombre }: { nombre: string }) {   // componente con una prop
+  const [veces, setVeces] = useState(0)             // estado
+  return &lt;button onClick={() =&gt; setVeces(veces + 1)}&gt;{nombre}: {veces}&lt;/button&gt;
+}
+{lista.map((x) =&gt; &lt;li key={x.id}&gt;{x.titulo}&lt;/li&gt;)}  // lista con key
+{hay &amp;&amp; &lt;p&gt;Solo si hay&lt;/p&gt;}                         // condición
+</code></pre>
+<h2>¿Servidor o cliente?</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Necesito…</th>
+<th>Va en…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leer datos, usar claves, enviar menos JavaScript</td>
+<td>Servidor (por defecto)</td>
+</tr>
+<tr>
+<td><code>useState</code>, <code>onClick</code>, <code>useEffect</code>, <code>localStorage</code></td>
+<td>Cliente: <code>'use client'</code> en la primera línea</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>'use client'</code> lo más abajo posible. Lo secreto nunca cruza al cliente.</p>
+<h2>Página y layout</h2>
+<pre><code class="language-tsx">export default function Page() {
+  return &lt;h1&gt;Hola&lt;/h1&gt;
+}
+</code></pre>
+<pre><code class="language-tsx">export default function Layout({ children }: { children: React.ReactNode }) {
+  return &lt;section&gt;{children}&lt;/section&gt;
+}
+</code></pre>
+<pre><code class="language-tsx">import Link from 'next/link'
+&lt;Link href=&quot;/notas&quot;&gt;Notas&lt;/Link&gt;
+</code></pre>
+<h2>Ruta dinámica</h2>
+<pre><code class="language-tsx">export default async function Page({ params }: { params: Promise&lt;{ id: string }&gt; }) {
+  const { id } = await params
+  return &lt;h1&gt;{id}&lt;/h1&gt;
+}
+</code></pre>
+<p><code>params</code> y <code>searchParams</code> son promesas. Se leen con <code>await</code>, dentro de <code>&lt;Suspense&gt;</code>.</p>
+<h2>Datos</h2>
+<pre><code class="language-tsx">export default async function Page() {
+  const datos = await leer()
+  return &lt;p&gt;{datos.titulo}&lt;/p&gt;
+}
+</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>El dato…</th>
+<th>Se usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Es igual para todos y cambia poco</td>
+<td><code>'use cache'</code></td>
+</tr>
+<tr>
+<td>Debe ser fresco o depende de la persona</td>
+<td><code>&lt;Suspense fallback={…}&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-ts">import { cacheLife, cacheTag } from 'next/cache'
+
+export async function listar() {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('notas')
+  return leerArchivo()
+}
+</code></pre>
+<h2>Server Action</h2>
+<pre><code class="language-ts">'use server'
+import { updateTag } from 'next/cache'
+import { redirect } from 'next/navigation'
+
+export async function crear(estadoPrevio, formData: FormData) {
+  // 1. comprobar permiso  2. validar  3. guardar
+  updateTag('notas')
+  redirect('/notas')
+}
+</code></pre>
+<pre><code class="language-tsx">'use client'
+const [estado, accion, pendiente] = useActionState(crear, estadoInicial)
+&lt;form action={accion}&gt;…&lt;/form&gt;
+</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Después de guardar</th>
+<th>Efecto</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>updateTag('notas')</code></td>
+<td>Caduca ya</td>
+<td>Solo Server Actions</td>
+</tr>
+<tr>
+<td><code>revalidateTag('notas', 'max')</code></td>
+<td>Sirve la copia vieja mientras renueva</td>
+<td>Acciones y route handlers</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Route handler</h2>
+<pre><code class="language-ts">// app/api/notas/route.ts
+export async function GET() {
+  return Response.json(await listar())
+}
+
+export async function POST(request: Request) {
+  const cuerpo = await request.json()
+  return Response.json(cuerpo, { status: 201 })
+}
+</code></pre>
+<h2>Pedido al agente</h2>
+<ol>
+<li>Qué quiero, en una frase.</li>
+<li>Dónde: archivo o ruta.</li>
+<li>Límites: qué no tocar, qué no instalar.</li>
+<li>Cómo sabré que está bien.</li>
+</ol>
+<p>Siempre: «lee antes la guía en <code>node_modules/next/dist/docs/</code> y dime cuál leíste».</p>
+<h2>Revisión rápida de lo que hizo el agente</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-0"> <span><code>git diff</code>: solo tocó lo pedido</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-1"> <span>Dijo qué documentación leyó</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-2"> <span><code>'use client'</code> solo donde hay estado o eventos</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-3"> <span><code>params</code> y <code>searchParams</code> con <code>await</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-4"> <span>Cada dato lento: <code>'use cache'</code> o <code>&lt;Suspense&gt;</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-5"> <span>Nada personal guardado en caché compartida</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-6"> <span>Validación y permisos dentro de la acción o del handler</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-7"> <span>Sin secretos en variables <code>NEXT_PUBLIC_</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-8"> <span>No instaló nada sin permiso</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-9"> <span><code>npm run lint</code>, <code>npm run test</code> y <code>npm run build</code> sin errores</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-10"> <span>Entiendo cada línea que quedó</span></label></li>
+</ul>
+<h2>Señales de código antiguo</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Si ves…</th>
+<th>Es de…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carpeta <code>pages/</code>, <code>getServerSideProps</code>, <code>getStaticProps</code></td>
+<td>El enrutador anterior (Pages Router)</td>
+</tr>
+<tr>
+<td><code>params.id</code> sin <code>await</code></td>
+<td>Versiones anteriores: hoy <code>params</code> es una promesa</td>
+</tr>
+<tr>
+<td><code>export const revalidate</code>, <code>export const dynamic</code></td>
+<td>El modelo de caché anterior</td>
+</tr>
+<tr>
+<td><code>revalidateTag('x')</code> con un solo argumento</td>
+<td>Posiblemente una versión anterior: la documentación actual lo muestra con <code>'max'</code></td>
+</tr>
+<tr>
+<td>Componentes con <code>class … extends</code></td>
+<td>React antiguo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ante cualquiera de estas, pídele al agente que lo compare con la documentación de tu versión.</p>
+</section>
+<section id="ejercicios">
+<h1>Ejercicios</h1>
+<p>Código pequeño y real que acompaña las lecciones. Juntos forman una aplicación mínima de <strong>notas</strong>:
+una lista, el detalle de una nota, un formulario para crear y una dirección que responde JSON.</p>
+<p>No es un proyecto completo. Le faltan <code>package.json</code>, <code>node_modules/</code> y la configuración.
+Eso lo crea <code>create-next-app</code> en la lección 2. Después copias estos archivos encima.</p>
+<h2>Cómo usarlos</h2>
+<ol>
+<li>Crea tu proyecto con la lección 2. Queda en <code>practica/mi-app</code> (esa carpeta no se sube al repositorio).</li>
+<li>Copia el <strong>contenido</strong> de <code>ejercicios/</code> dentro de <code>practica/mi-app/</code>. Acepta reemplazar <code>app/layout.tsx</code> y <code>app/page.tsx</code>.</li>
+<li>Arranca con <code>npm run dev</code> y abre <code>http://localhost:3000</code>.</li>
+</ol>
+<p>Mejor todavía: no copies todo de golpe. En cada lección, <strong>escribe tú</strong> el archivo (o pídeselo al agente)
+y usa el de aquí para comparar.</p>
+<h2>Qué archivo va con qué lección</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué muestra</th>
+<th>Lección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/layout.tsx</code></td>
+<td>Layout raíz con menú</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>app/page.tsx</code></td>
+<td>Página de inicio</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>app/ui/contador.tsx</code></td>
+<td>Componente de cliente con estado</td>
+<td>1 y 4</td>
+</tr>
+<tr>
+<td><code>lib/notas.ts</code></td>
+<td>Lectura con caché y escritura</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>app/notas/page.tsx</code></td>
+<td>Componente de servidor que lee datos</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>app/notas/[id]/page.tsx</code></td>
+<td>Ruta dinámica y <code>&lt;Suspense&gt;</code></td>
+<td>3 y 5</td>
+</tr>
+<tr>
+<td><code>lib/validar.ts</code></td>
+<td>Validación sin dependencias</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>app/notas/acciones.ts</code></td>
+<td>Server Action</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>app/notas/nueva/formulario.tsx</code></td>
+<td>Formulario con errores y estado «enviando»</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>app/api/notas/route.ts</code></td>
+<td>Route handler con <code>GET</code> y <code>POST</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>__tests__/</code> y <code>vitest.config.mts</code></td>
+<td>Pruebas</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>Dockerfile</code> y <code>.dockerignore</code></td>
+<td>Despliegue propio</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lo que debes saber antes de fiarte</h2>
+<ul>
+<li>Están escritos para <strong>Next.js 16.5</strong> con las opciones recomendadas de <code>create-next-app</code>
+  (TypeScript, Tailwind, sin carpeta <code>src/</code>, Cache Components activado, alias <code>@/</code>).</li>
+<li>La validación (<code>lib/validar.ts</code>) se ejecutó y funciona. <strong>El resto no se ejecutó dentro de un proyecto
+  real</strong> en el equipo donde se escribió el curso: ahí no se instalaron dependencias.
+  Si algo falla, es un buen ejercicio: pásale el error al agente y pídele que lo compare con la documentación.</li>
+<li>Las notas se guardan en <code>datos/notas.json</code>. Sirve para practicar. En producción se usa una base de datos.</li>
+<li>Ningún ejercicio comprueba quién es la persona. La lección 7 explica qué falta.</li>
+</ul>
+<h2>Probar el route handler</h2>
+<p>Con el servidor de desarrollo encendido:</p>
+<pre><code>curl http://localhost:3000/api/notas
+curl -X POST http://localhost:3000/api/notas -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;titulo\&quot;:\&quot;Desde curl\&quot;,\&quot;texto\&quot;:\&quot;Hola\&quot;}&quot;
+</code></pre>
+<p>La segunda orden debe responder con la nota creada y el código 201.</p>
+<h2>El código, archivo por archivo</h2>
+<p>Ábrelos en el orden de las lecciones. Son cortos: léelos enteros.</p>
+<h3><code>app/layout.tsx</code></h3>
+<p class="nota">Lección 3.</p>
+<details><summary>Ver <code>ejercicios/app/layout.tsx</code></summary><pre><code>// Layout raíz: envuelve TODAS las páginas. Es obligatorio y lleva &lt;html&gt; y &lt;body&gt;.
+// Es un componente de servidor (no tiene &#x27;use client&#x27;).
+import Link from &#x27;next/link&#x27;
+import &#x27;./globals.css&#x27; // lo creó create-next-app; ahí se carga Tailwind
+
+export const metadata = {
+  title: &#x27;Notas&#x27;,
+  description: &#x27;Proyecto de práctica del curso de Next.js&#x27;,
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    &lt;html lang=&quot;es&quot;&gt;
+      &lt;body className=&quot;mx-auto max-w-2xl p-6&quot;&gt;
+        &lt;nav className=&quot;mb-6 flex gap-4 border-b pb-3&quot;&gt;
+          &lt;Link href=&quot;/&quot;&gt;Inicio&lt;/Link&gt;
+          &lt;Link href=&quot;/notas&quot;&gt;Notas&lt;/Link&gt;
+          &lt;Link href=&quot;/notas/nueva&quot;&gt;Nueva nota&lt;/Link&gt;
+        &lt;/nav&gt;
+        {/* Aquí se dibuja la página de la ruta que se visita */}
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  )
+}
+</code></pre></details>
+<h3><code>app/page.tsx</code></h3>
+<p class="nota">Lección 3.</p>
+<details><summary>Ver <code>ejercicios/app/page.tsx</code></summary><pre><code>// Página de la ruta &quot;/&quot;. Componente de servidor: no envía JavaScript propio al navegador.
+import Contador from &#x27;./ui/contador&#x27;
+
+export default function Page() {
+  return (
+    &lt;main&gt;
+      &lt;h1 className=&quot;text-2xl font-bold&quot;&gt;Inicio&lt;/h1&gt;
+      &lt;p&gt;Esta página se dibuja en el servidor. El botón de abajo, en el navegador.&lt;/p&gt;
+      {/* Un componente de servidor puede usar uno de cliente y pasarle props */}
+      &lt;Contador paso={1} /&gt;
+    &lt;/main&gt;
+  )
+}
+</code></pre></details>
+<h3><code>app/ui/contador.tsx</code></h3>
+<p class="nota">Lecciones 1 y 4.</p>
+<details><summary>Ver <code>ejercicios/app/ui/contador.tsx</code></summary><pre><code>&#x27;use client&#x27;
+// &#x27;use client&#x27; va en la primera línea: este componente necesita estado y eventos,
+// así que su código también viaja al navegador.
+import { useState } from &#x27;react&#x27;
+
+export default function Contador({ paso = 1 }: { paso?: number }) {
+  // cuenta: el valor actual. setCuenta: la función que lo cambia y vuelve a dibujar.
+  const [cuenta, setCuenta] = useState(0)
+
+  return (
+    &lt;div className=&quot;mt-4&quot;&gt;
+      &lt;p&gt;{cuenta} clic&lt;/p&gt;
+      &lt;button
+        className=&quot;rounded border px-3 py-2&quot;
+        onClick={() =&gt; setCuenta(cuenta + paso)}
+      &gt;
+        Sumar {paso}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></details>
+<h3><code>lib/notas.ts</code></h3>
+<p class="nota">Lección 5.</p>
+<details><summary>Ver <code>ejercicios/lib/notas.ts</code></summary><pre><code>// Capa de datos. Guarda las notas en un archivo JSON para no depender de una base de datos.
+// En un proyecto real, aquí irían las consultas a la base de datos.
+// Aviso: en muchas plataformas el disco no se conserva entre despliegues. Sirve para practicar.
+import { readFile, writeFile } from &#x27;node:fs/promises&#x27;
+import { join } from &#x27;node:path&#x27;
+import { cacheLife, cacheTag } from &#x27;next/cache&#x27;
+
+export type Nota = { id: string; titulo: string; texto: string }
+
+const ARCHIVO = join(process.cwd(), &#x27;datos&#x27;, &#x27;notas.json&#x27;)
+
+async function leerArchivo(): Promise&lt;Nota[]&gt; {
+  return JSON.parse(await readFile(ARCHIVO, &#x27;utf-8&#x27;))
+}
+
+// Lectura con caché: el resultado se guarda y se reutiliza entre visitas.
+export async function listarNotas(): Promise&lt;Nota[]&gt; {
+  &#x27;use cache&#x27;
+  cacheLife(&#x27;hours&#x27;) // cuánto dura como máximo sin volver a leer
+  cacheTag(&#x27;notas&#x27;) // etiqueta para poder invalidarla después de escribir
+  return leerArchivo()
+}
+
+export async function buscarNota(id: string): Promise&lt;Nota | undefined&gt; {
+  const notas = await listarNotas()
+  return notas.find((nota) =&gt; nota.id === id)
+}
+
+// Escritura: nunca se guarda en caché. Quien la llama debe invalidar la etiqueta &#x27;notas&#x27;.
+export async function crearNota(titulo: string, texto: string): Promise&lt;Nota&gt; {
+  const notas = await leerArchivo()
+  const nota: Nota = { id: Date.now().toString(36), titulo, texto }
+  notas.push(nota)
+  await writeFile(ARCHIVO, JSON.stringify(notas, null, 2), &#x27;utf-8&#x27;)
+  return nota
+}
+</code></pre></details>
+<h3><code>app/notas/page.tsx</code></h3>
+<p class="nota">Lección 5.</p>
+<details><summary>Ver <code>ejercicios/app/notas/page.tsx</code></summary><pre><code>// Ruta &quot;/notas&quot;. Componente de servidor asíncrono: lee los datos antes de dibujar.
+// listarNotas() usa &#x27;use cache&#x27;, así que esta lista entra en la parte estática de la página.
+import Link from &#x27;next/link&#x27;
+import { listarNotas } from &#x27;@/lib/notas&#x27;
+
+export default async function PaginaNotas() {
+  const notas = await listarNotas()
+
+  return (
+    &lt;main&gt;
+      &lt;h1 className=&quot;text-2xl font-bold&quot;&gt;Notas&lt;/h1&gt;
+      {notas.length === 0 &amp;&amp; &lt;p&gt;Todavía no hay notas.&lt;/p&gt;}
+      &lt;ul className=&quot;mt-4 list-disc pl-5&quot;&gt;
+        {notas.map((nota) =&gt; (
+          // key: un identificador único para que React distinga cada elemento de la lista
+          &lt;li key={nota.id}&gt;
+            &lt;Link className=&quot;underline&quot; href={`/notas/${nota.id}`}&gt;
+              {nota.titulo}
+            &lt;/Link&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  )
+}
+</code></pre></details>
+<h3><code>app/notas/[id]/page.tsx</code></h3>
+<p class="nota">Lecciones 3 y 5.</p>
+<details><summary>Ver <code>ejercicios/app/notas/[id]/page.tsx</code></summary><pre><code>// Ruta dinámica &quot;/notas/loquesea&quot;. La carpeta [id] captura ese trozo de la dirección.
+// params es una promesa: solo se conoce cuando llega la visita.
+// Por eso se lee dentro de &lt;Suspense&gt;: lo de fuera se envía al instante y la nota llega después.
+import { Suspense } from &#x27;react&#x27;
+import { buscarNota } from &#x27;@/lib/notas&#x27;
+
+type Props = { params: Promise&lt;{ id: string }&gt; }
+
+export default function PaginaNota({ params }: Props) {
+  return (
+    &lt;main&gt;
+      &lt;Suspense fallback={&lt;p&gt;Cargando la nota…&lt;/p&gt;}&gt;
+        &lt;Nota params={params} /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  )
+}
+
+async function Nota({ params }: Props) {
+  const { id } = await params
+  const nota = await buscarNota(id)
+
+  if (!nota) {
+    return &lt;p&gt;No existe una nota con ese identificador.&lt;/p&gt;
+  }
+
+  return (
+    &lt;article&gt;
+      &lt;h1 className=&quot;text-2xl font-bold&quot;&gt;{nota.titulo}&lt;/h1&gt;
+      &lt;p className=&quot;mt-2&quot;&gt;{nota.texto}&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}
+</code></pre></details>
+<h3><code>lib/validar.ts</code></h3>
+<p class="nota">Lección 6.</p>
+<details><summary>Ver <code>ejercicios/lib/validar.ts</code></summary><pre><code>// Validación pura: no usa Next.js ni React. Por eso es lo más fácil de probar.
+// Se usa en el servidor (Server Action y route handler). Nunca confíes solo en el navegador.
+
+export type Errores = { titulo?: string; texto?: string }
+
+export type Estado = {
+  errores: Errores
+  mensaje: string
+  valores: { titulo: string; texto: string }
+}
+
+export function validarNota(titulo: unknown, texto: unknown) {
+  // Lo que llega de un formulario puede no ser texto: se comprueba antes de usarlo.
+  const valores = {
+    titulo: typeof titulo === &#x27;string&#x27; ? titulo.trim() : &#x27;&#x27;,
+    texto: typeof texto === &#x27;string&#x27; ? texto.trim() : &#x27;&#x27;,
+  }
+  const errores: Errores = {}
+
+  if (valores.titulo.length &lt; 3) {
+    errores.titulo = &#x27;El título necesita al menos 3 letras.&#x27;
+  } else if (valores.titulo.length &gt; 60) {
+    errores.titulo = &#x27;El título admite 60 letras como máximo.&#x27;
+  }
+  if (valores.texto.length === 0) {
+    errores.texto = &#x27;Escribe el texto de la nota.&#x27;
+  } else if (valores.texto.length &gt; 500) {
+    errores.texto = &#x27;El texto admite 500 letras como máximo.&#x27;
+  }
+
+  return { errores, valores }
+}
+
+export function hayErrores(errores: Errores) {
+  return Object.keys(errores).length &gt; 0
+}
+</code></pre></details>
+<h3><code>app/notas/acciones.ts</code></h3>
+<p class="nota">Lección 6.</p>
+<details><summary>Ver <code>ejercicios/app/notas/acciones.ts</code></summary><pre><code>&#x27;use server&#x27;
+// &#x27;use server&#x27; al inicio del archivo: todas las funciones exportadas son Server Functions.
+// Se ejecutan en el servidor, pero el navegador puede llamarlas con una petición POST.
+// Por eso se tratan como una dirección pública: validar siempre y, en un proyecto real,
+// comprobar aquí mismo quién es la persona y si tiene permiso.
+import { updateTag } from &#x27;next/cache&#x27;
+import { redirect } from &#x27;next/navigation&#x27;
+import { crearNota } from &#x27;@/lib/notas&#x27;
+import { hayErrores, validarNota, type Estado } from &#x27;@/lib/validar&#x27;
+
+// Con useActionState, el primer parámetro es el estado anterior y el segundo, el formulario.
+export async function crearNotaAccion(
+  estadoPrevio: Estado,
+  formData: FormData
+): Promise&lt;Estado&gt; {
+  const { errores, valores } = validarNota(
+    formData.get(&#x27;titulo&#x27;),
+    formData.get(&#x27;texto&#x27;)
+  )
+
+  if (hayErrores(errores)) {
+    // No se guarda nada: se devuelve el estado para que el formulario muestre los errores.
+    return { errores, mensaje: &#x27;Revisa los campos marcados.&#x27;, valores }
+  }
+
+  await crearNota(valores.titulo, valores.texto)
+
+  updateTag(&#x27;notas&#x27;) // la lista en caché caduca ya: la persona ve su nota al instante
+  redirect(&#x27;/notas&#x27;) // nada de lo que siga a redirect se ejecuta
+}
+</code></pre></details>
+<h3><code>app/notas/nueva/page.tsx</code></h3>
+<p class="nota">Lección 6.</p>
+<details><summary>Ver <code>ejercicios/app/notas/nueva/page.tsx</code></summary><pre><code>// Ruta &quot;/notas/nueva&quot;. Página de servidor que muestra un formulario de cliente.
+import Formulario from &#x27;./formulario&#x27;
+
+export default function PaginaNueva() {
+  return (
+    &lt;main&gt;
+      &lt;h1 className=&quot;text-2xl font-bold&quot;&gt;Nueva nota&lt;/h1&gt;
+      &lt;Formulario /&gt;
+    &lt;/main&gt;
+  )
+}
+</code></pre></details>
+<h3><code>app/notas/nueva/formulario.tsx</code></h3>
+<p class="nota">Lección 6.</p>
+<details><summary>Ver <code>ejercicios/app/notas/nueva/formulario.tsx</code></summary><pre><code>&#x27;use client&#x27;
+// Es de cliente porque usa un hook (useActionState) para mostrar errores y el estado &quot;enviando&quot;.
+import { useActionState } from &#x27;react&#x27;
+import { crearNotaAccion } from &#x27;../acciones&#x27;
+import type { Estado } from &#x27;@/lib/validar&#x27;
+
+const estadoInicial: Estado = {
+  errores: {},
+  mensaje: &#x27;&#x27;,
+  valores: { titulo: &#x27;&#x27;, texto: &#x27;&#x27; },
+}
+
+export default function Formulario() {
+  // estado: lo último que devolvió la acción. accion: lo que se pone en &lt;form action&gt;.
+  // pendiente: true mientras el servidor trabaja.
+  const [estado, accion, pendiente] = useActionState(crearNotaAccion, estadoInicial)
+
+  return (
+    &lt;form action={accion} className=&quot;mt-4 flex flex-col gap-3&quot;&gt;
+      &lt;label htmlFor=&quot;titulo&quot;&gt;Título&lt;/label&gt;
+      &lt;input
+        id=&quot;titulo&quot;
+        name=&quot;titulo&quot;
+        type=&quot;text&quot;
+        defaultValue={estado.valores.titulo}
+        className=&quot;rounded border px-3 py-2&quot;
+      /&gt;
+      {estado.errores.titulo &amp;&amp; (
+        &lt;p className=&quot;text-red-700&quot;&gt;{estado.errores.titulo}&lt;/p&gt;
+      )}
+
+      &lt;label htmlFor=&quot;texto&quot;&gt;Texto&lt;/label&gt;
+      &lt;textarea
+        id=&quot;texto&quot;
+        name=&quot;texto&quot;
+        rows={4}
+        defaultValue={estado.valores.texto}
+        className=&quot;rounded border px-3 py-2&quot;
+      /&gt;
+      {estado.errores.texto &amp;&amp; (
+        &lt;p className=&quot;text-red-700&quot;&gt;{estado.errores.texto}&lt;/p&gt;
+      )}
+
+      &lt;p aria-live=&quot;polite&quot;&gt;{estado.mensaje}&lt;/p&gt;
+      &lt;button disabled={pendiente} className=&quot;rounded border px-3 py-2&quot;&gt;
+        {pendiente ? &#x27;Guardando…&#x27; : &#x27;Guardar&#x27;}
+      &lt;/button&gt;
+    &lt;/form&gt;
+  )
+}
+</code></pre></details>
+<h3><code>app/api/notas/route.ts</code></h3>
+<p class="nota">Lección 7.</p>
+<details><summary>Ver <code>ejercicios/app/api/notas/route.ts</code></summary><pre><code>// Route handler: una dirección que responde datos (JSON), no una página.
+// Ruta &quot;/api/notas&quot;. En una misma carpeta no puede haber route.ts y page.tsx a la vez.
+import { revalidateTag } from &#x27;next/cache&#x27;
+import { crearNota, listarNotas } from &#x27;@/lib/notas&#x27;
+import { hayErrores, validarNota } from &#x27;@/lib/validar&#x27;
+
+// GET /api/notas -&gt; lista de notas
+export async function GET() {
+  const notas = await listarNotas()
+  return Response.json(notas)
+}
+
+// POST /api/notas con un cuerpo JSON { &quot;titulo&quot;: &quot;...&quot;, &quot;texto&quot;: &quot;...&quot; }
+export async function POST(request: Request) {
+  // En un proyecto real: comprobar aquí la sesión y los permisos antes de seguir.
+  let cuerpo: { titulo?: unknown; texto?: unknown }
+  try {
+    cuerpo = await request.json()
+  } catch {
+    return Response.json({ error: &#x27;El cuerpo debe ser JSON.&#x27; }, { status: 400 })
+  }
+
+  const { errores, valores } = validarNota(cuerpo?.titulo, cuerpo?.texto)
+  if (hayErrores(errores)) {
+    return Response.json({ errores }, { status: 400 })
+  }
+
+  const nota = await crearNota(valores.titulo, valores.texto)
+
+  // Marca la lista como vieja. Con &#x27;max&#x27; se sirve la copia anterior mientras se prepara la nueva.
+  revalidateTag(&#x27;notas&#x27;, &#x27;max&#x27;)
+  return Response.json(nota, { status: 201 })
+}
+</code></pre></details>
+<h3><code>vitest.config.mts</code></h3>
+<p class="nota">Lección 8.</p>
+<details><summary>Ver <code>ejercicios/vitest.config.mts</code></summary><pre><code>import { defineConfig } from &#x27;vitest/config&#x27;
+import react from &#x27;@vitejs/plugin-react&#x27;
+import tsconfigPaths from &#x27;vite-tsconfig-paths&#x27;
+
+export default defineConfig({
+  plugins: [tsconfigPaths(), react()],
+  test: {
+    environment: &#x27;jsdom&#x27;,
+  },
+})
+</code></pre></details>
+<h3><code>__tests__/validar.test.ts</code></h3>
+<p class="nota">Lección 8.</p>
+<details><summary>Ver <code>ejercicios/__tests__/validar.test.ts</code></summary><pre><code>// Prueba de una función pura: entra un valor, se comprueba lo que sale.
+import { expect, test } from &#x27;vitest&#x27;
+import { hayErrores, validarNota } from &#x27;../lib/validar&#x27;
+
+test(&#x27;acepta una nota correcta y quita los espacios sobrantes&#x27;, () =&gt; {
+  const { errores, valores } = validarNota(&#x27;  Comprar pan  &#x27;, &#x27;Antes de las 8&#x27;)
+  expect(hayErrores(errores)).toBe(false)
+  expect(valores.titulo).toBe(&#x27;Comprar pan&#x27;)
+})
+
+test(&#x27;rechaza un título corto&#x27;, () =&gt; {
+  const { errores } = validarNota(&#x27;ab&#x27;, &#x27;Texto&#x27;)
+  expect(errores.titulo).toBeDefined()
+  expect(errores.texto).toBeUndefined()
+})
+
+test(&#x27;rechaza un texto vacío&#x27;, () =&gt; {
+  const { errores } = validarNota(&#x27;Título&#x27;, &#x27;   &#x27;)
+  expect(errores.texto).toBeDefined()
+})
+
+test(&#x27;no se rompe si llega algo que no es texto&#x27;, () =&gt; {
+  const { errores } = validarNota(null, 42)
+  expect(errores.titulo).toBeDefined()
+  expect(errores.texto).toBeDefined()
+})
+</code></pre></details>
+<h3><code>__tests__/contador.test.tsx</code></h3>
+<p class="nota">Lección 8.</p>
+<details><summary>Ver <code>ejercicios/__tests__/contador.test.tsx</code></summary><pre><code>// Prueba de un componente de cliente: se dibuja, se hace clic y se mira lo que aparece.
+import { expect, test } from &#x27;vitest&#x27;
+import { fireEvent, render, screen } from &#x27;@testing-library/react&#x27;
+import Contador from &#x27;../app/ui/contador&#x27;
+
+test(&#x27;el contador suma al hacer clic&#x27;, () =&gt; {
+  render(&lt;Contador paso={2} /&gt;)
+  expect(screen.getByText(&#x27;0 clic&#x27;)).toBeDefined()
+
+  fireEvent.click(screen.getByRole(&#x27;button&#x27;, { name: &#x27;Sumar 2&#x27; }))
+
+  expect(screen.getByText(&#x27;2 clic&#x27;)).toBeDefined()
+})
+</code></pre></details>
+<h3><code>datos/notas.json</code></h3>
+<p class="nota">Lección 5.</p>
+<details><summary>Ver <code>ejercicios/datos/notas.json</code></summary><pre><code>[
+  {
+    &quot;id&quot;: &quot;a1&quot;,
+    &quot;titulo&quot;: &quot;Primera nota&quot;,
+    &quot;texto&quot;: &quot;Esta nota viene del archivo datos/notas.json.&quot;
+  },
+  {
+    &quot;id&quot;: &quot;a2&quot;,
+    &quot;titulo&quot;: &quot;Segunda nota&quot;,
+    &quot;texto&quot;: &quot;La lee un componente de servidor.&quot;
+  }
+]
+</code></pre></details>
+<h3><code>Dockerfile</code></h3>
+<p class="nota">Lección 8.</p>
+<details><summary>Ver <code>ejercicios/Dockerfile</code></summary><pre><code># Dockerfile sencillo para servir la aplicación con el servidor de Node.js de Next.js.
+# Es la versión fácil de leer. La plantilla oficial usa &quot;output: standalone&quot; y da una imagen
+# más pequeña: https://github.com/vercel/next.js/tree/canary/examples/with-docker
+# No se probó en el equipo donde se escribió el curso: constrúyelo y revísalo con el agente.
+
+FROM node:24-slim
+WORKDIR /app
+
+# Primero las dependencias: esta capa se reutiliza mientras no cambie package.json
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# Después el código, y se construye para producción
+COPY . .
+RUN npm run build
+
+ENV NODE_ENV=production
+EXPOSE 3000
+CMD [&quot;npm&quot;, &quot;run&quot;, &quot;start&quot;]
+</code></pre></details>
+</section>
+<section id="recursos">
+<h1>Recursos</h1>
+<p>Documentación oficial. Todos los enlaces se abrieron en diciembre de 2026, salvo los que dicen lo contrario.</p>
+<p>Regla del curso: <strong>si un tutorial y la documentación no coinciden, gana la documentación.</strong></p>
+<h2>Next.js</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Enlace</th>
+<th>Lección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instalación y <code>create-next-app</code></td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/installation">nextjs.org/docs/app/getting-started/installation</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Layouts y páginas</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/layouts-and-pages">nextjs.org/docs/app/getting-started/layouts-and-pages</a></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Componentes de servidor y de cliente</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/server-and-client-components">nextjs.org/docs/app/getting-started/server-and-client-components</a></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Obtener datos</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/fetching-data">nextjs.org/docs/app/getting-started/fetching-data</a></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/caching">nextjs.org/docs/app/getting-started/caching</a></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Revalidar</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/revalidating">nextjs.org/docs/app/getting-started/revalidating</a></td>
+<td>5 y 6</td>
+</tr>
+<tr>
+<td>Cambiar datos (Server Functions)</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/mutating-data">nextjs.org/docs/app/getting-started/mutating-data</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td>Formularios</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/guides/forms">nextjs.org/docs/app/guides/forms</a></td>
+<td>6</td>
+</tr>
+<tr>
+<td>Route handlers</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/route-handlers">nextjs.org/docs/app/getting-started/route-handlers</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td>CSS y Tailwind</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/css">nextjs.org/docs/app/getting-started/css</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td>Autenticación</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/guides/authentication">nextjs.org/docs/app/guides/authentication</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td>Pruebas con Vitest</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/guides/testing/vitest">nextjs.org/docs/app/guides/testing/vitest</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td>Desplegar</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/getting-started/deploying">nextjs.org/docs/app/getting-started/deploying</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td>Alojamiento propio</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/guides/self-hosting">nextjs.org/docs/app/guides/self-hosting</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td>Trabajar con agentes de IA</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/docs/app/guides/ai-agents">nextjs.org/docs/app/guides/ai-agents</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Novedades y versiones</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/blog">nextjs.org/blog</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Next.js 16.5</td>
+<td><a target="_blank" rel="noopener" href="https://nextjs.org/blog/next-16-5">nextjs.org/blog/next-16-5</a></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>La documentación está en inglés. Si te cuesta, pídele al agente que te resuma una página en español
+y que te diga qué página fue.</p>
+<p>Dentro de tu proyecto hay una copia de la documentación de tu versión exacta: <code>node_modules/next/dist/docs/</code>.
+Es la que debe leer el agente.</p>
+<h2>React</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inicio rápido, con editor en la página</td>
+<td><a target="_blank" rel="noopener" href="https://react.dev/learn">react.dev/learn</a></td>
+</tr>
+<tr>
+<td>Versiones</td>
+<td><a target="_blank" rel="noopener" href="https://react.dev/versions">react.dev/versions</a></td>
+</tr>
+<tr>
+<td><code>useState</code></td>
+<td><a target="_blank" rel="noopener" href="https://react.dev/reference/react/useState">react.dev/reference/react/useState</a></td>
+</tr>
+<tr>
+<td><code>useActionState</code></td>
+<td><a target="_blank" rel="noopener" href="https://react.dev/reference/react/useActionState">react.dev/reference/react/useActionState</a></td>
+</tr>
+<tr>
+<td><code>&lt;Suspense&gt;</code></td>
+<td><a target="_blank" rel="noopener" href="https://react.dev/reference/react/Suspense">react.dev/reference/react/Suspense</a></td>
+</tr>
+<tr>
+<td>Server Functions</td>
+<td><a target="_blank" rel="noopener" href="https://react.dev/reference/rsc/server-functions">react.dev/reference/rsc/server-functions</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las cuatro últimas direcciones son las que enlaza la documentación de Next.js. No se abrieron una por una al escribir el curso.</p>
+<h2>Herramientas</h2>
+<p>Estas direcciones son las páginas principales de cada herramienta. No se revisó su contenido al escribir el curso.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><a target="_blank" rel="noopener" href="https://code.claude.com/docs">code.claude.com/docs</a></td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td><a target="_blank" rel="noopener" href="https://nodejs.org/">nodejs.org</a></td>
+</tr>
+<tr>
+<td>Tailwind CSS</td>
+<td><a target="_blank" rel="noopener" href="https://tailwindcss.com/docs">tailwindcss.com/docs</a></td>
+</tr>
+<tr>
+<td>Vitest</td>
+<td><a target="_blank" rel="noopener" href="https://vitest.dev/">vitest.dev</a></td>
+</tr>
+<tr>
+<td>Docker</td>
+<td><a target="_blank" rel="noopener" href="https://docs.docker.com/">docs.docker.com</a></td>
+</tr>
+<tr>
+<td>Plantilla oficial de Next.js con Docker</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vercel/next.js/tree/canary/examples/with-docker">github.com/vercel/next.js, ejemplo with-docker</a></td>
+</tr>
+<tr>
+<td>TypeScript</td>
+<td><a target="_blank" rel="noopener" href="https://www.typescriptlang.org/docs/">typescriptlang.org/docs</a></td>
+</tr>
+<tr>
+<td>Referencia de JavaScript y de la web</td>
+<td><a target="_blank" rel="noopener" href="https://developer.mozilla.org/es/">developer.mozilla.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Datos comprobados para este curso</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor en diciembre de 2026</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versión estable de Next.js</td>
+<td>16.5, del 2 de diciembre de 2026</td>
+<td>Blog de Next.js</td>
+</tr>
+<tr>
+<td>Versión de React</td>
+<td>19.3</td>
+<td>react.dev/versions</td>
+</tr>
+<tr>
+<td>Node.js mínimo</td>
+<td>20.9</td>
+<td>Página de instalación</td>
+</tr>
+<tr>
+<td>Orden de creación</td>
+<td><code>npx create-next-app@latest mi-app --yes</code></td>
+<td>Página de instalación</td>
+</tr>
+<tr>
+<td>Empaquetador por defecto</td>
+<td>Turbopack</td>
+<td>Página de instalación</td>
+</tr>
+<tr>
+<td><code>fetch</code> en caché por defecto</td>
+<td>No</td>
+<td>Página de obtención de datos</td>
+</tr>
+<tr>
+<td>Cache Components en proyectos nuevos</td>
+<td>Activado con las opciones recomendadas</td>
+<td>Páginas de instalación y de caché</td>
+</tr>
+<tr>
+<td><code>params</code> y <code>searchParams</code></td>
+<td>Son promesas</td>
+<td>Página de layouts y páginas</td>
+</tr>
+<tr>
+<td><code>updateTag</code></td>
+<td>Solo en Server Actions</td>
+<td>Página de revalidación</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si alguno ya no coincide con lo que ves en la documentación, la documentación tiene razón: el curso quedó atrás.</p>
+</section>
+<section id="progreso">
+<h1>Progreso</h1>
+<h2>Semana 1</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-0"> <span>1. React: escribí de memoria un contador con <code>useState</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-1"> <span>2. Proyecto: creado, arrancado y con un pedido al agente revisado con <code>git diff</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-2"> <span>Repaso de la semana 1 hecho sin mirar</span></label></li>
+</ul>
+<h2>Semana 2</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-3"> <span>3. App Router: menú, tres rutas y una ruta dinámica</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-4"> <span>4. Servidor y cliente: <code>'use client'</code> solo en la pieza que lo necesita</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-5"> <span>Repaso de la semana 2 hecho sin mirar</span></label></li>
+</ul>
+<h2>Semana 3</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-6"> <span>5. Datos y caché: lista leída en el servidor, sin avisos en desarrollo</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-7"> <span>6. Acciones: formulario que valida en el servidor y muestra errores</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-8"> <span>Repaso de la semana 3 hecho sin mirar</span></label></li>
+</ul>
+<h2>Semana 4</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-9"> <span>7. Route handler probado con <code>curl</code>, estilos con Tailwind y plan de acceso leído</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-10"> <span>8. Pruebas que pasan y <code>npm run build</code> sin errores</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-11"> <span>Repaso de la semana 4 hecho sin mirar</span></label></li>
+</ul>
+<h2>Semana 5</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-12"> <span>Proyecto final terminado y explicado en voz alta</span></label></li>
+</ul>
+<h2>Mi equipo</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versión de Node.js (<code>node --version</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión de Next.js (en <code>package.json</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>¿Cache Components activado? (en <code>next.config.ts</code>)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mis tiempos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Horas previstas</th>
+<th>Horas reales</th>
+<th>Qué me costó más</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lo que el agente hizo mal</h2>
+<p>Anótalo. Con el tiempo verás los errores que se repiten, y los convertirás en reglas de tu <code>CLAUDE.md</code>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Qué pedí</th>
+<th>Qué falló</th>
+<th>Cómo lo noté</th>
+<th>Regla que agregué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Notas</h2>
+<p>Fecha, qué hice, qué no entendí.</p><h2>Mis notas</h2><p class="nota">Las casillas y estas notas se guardan en este navegador (no en el archivo <code>progreso.md</code>).</p><textarea id="notas" rows="10" placeholder="Fecha, qué hice, qué no entendí..."></textarea>
+</section>
+</main>
+</div>
+<script>
+document.documentElement.classList.add("js");
+// Cambia el icono y el texto de un botón del menú.
+window.rotular = (boton, icono, texto) => {
+  boton.querySelector("use").setAttribute("href", "#i-" + icono);
+  boton.querySelector(".txt").textContent = texto;
+};
+const secciones = [...document.querySelectorAll("section")];
+const enlaces = [...document.querySelectorAll(".enlaces a")];
+function mostrar() {
+  const id = location.hash.slice(1);
+  const actual = secciones.find(s => s.id === id) || secciones[0];
+  secciones.forEach(s => s.classList.toggle("visible", s === actual));
+  enlaces.forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + actual.id));
+  window.scrollTo(0, 0);
+  const marcado = enlaces.find(a => a.classList.contains("activo"));
+  if (marcado && marcado.parentElement.scrollWidth > marcado.parentElement.clientWidth)
+    marcado.parentElement.scrollLeft = marcado.offsetLeft - marcado.parentElement.clientWidth / 2 + marcado.offsetWidth / 2;
+}
+addEventListener("hashchange", mostrar);
+mostrar();
+
+let datos = {};
+try { datos = JSON.parse(localStorage.getItem("nextjs") || "{}"); } catch (e) {}
+const guardar = () => { try { localStorage.setItem("nextjs", JSON.stringify(datos)); } catch (e) {} };
+const todas = [...document.querySelectorAll("input[data-id]")];
+const casillas = todas.filter(c => c.dataset.id.startsWith("progreso.md"));   // el avance cuenta solo la página Progreso
+function avance() {
+  const hechas = casillas.filter(c => c.checked).length;
+  document.getElementById("avance").textContent = hechas + " de " + casillas.length + " pasos";
+  document.getElementById("barra").style.width = (100 * hechas / casillas.length) + "%";
+}
+todas.forEach(c => {
+  c.checked = !!datos[c.dataset.id];
+  c.addEventListener("change", () => { datos[c.dataset.id] = c.checked; guardar(); avance(); });
+});
+avance();
+const notas = document.getElementById("notas");
+notas.value = datos.notas || "";
+notas.addEventListener("input", () => { datos.notas = notas.value; guardar(); });
+document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(b.dataset.copiar).then(() => {
+    b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1500);
+  });
+}));
+</script>
+<script>window.GRABADO = {};</script>
+<script>// Música de fondo opcional. Tres fuentes, que se eligen en una lista y se recuerdan:
+//   - "libre": pistas con licencia libre guardadas en musica/ (funcionan sin internet);
+//   - "compuesta": música generada en el navegador (Web Audio), sin archivos;
+//   - "youtube": un video incrustado de YouTube (necesita internet).
+// La pieza compuesta se compone una vez, se guarda en memoria como audio y la reproduce un <audio> en bucle:
+// así sigue sonando al cambiar de ventana o con el celular bloqueado, cosa que el navegador no
+// permite a un programa que va tocando nota por nota.
+// (window.sonido, al final, viene del sitio de origen y aquí no se usa.)
+(function () {
+  if (typeof document === "undefined") return;
+  const boton = document.getElementById("musica");
+  const Contexto = window.AudioContext || window.webkitAudioContext;
+  const Fuera = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!boton || !Contexto) { if (boton) boton.hidden = true; return; }
+
+  const frecuencia = midi => 440 * Math.pow(2, (midi - 69) / 12);
+  const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 59, 64], [55, 59, 62, 64]];
+  const PASO = 0.42;                                  // segundos; 16 pasos por acorde
+  const PASOS = 16 * ACORDES.length * 4;              // la pieza: cuatro vueltas a los acordes
+  const LARGO = PASOS * PASO, COLA = 4;               // la cola (ecos finales) se mezcla con el inicio
+  const VOLUMEN = 0.8;
+
+  let ctx, salida, eco, reloj, siguiente = 0, paso = 0;   // sonido en directo (laboratorio)
+  let activo = false, preparando = false, pista = null, grabada = false, enVivo = false, subida;
+
+  // Pistas libres: Kevin MacLeod (incompetech.com), licencia CC BY 4.0. Ver musica/CREDITOS.md.
+  const PISTAS = [
+    ["Deliberate Thought", "musica/deliberate-thought.mp3"],
+    ["Floating Cities", "musica/floating-cities.mp3"],
+    ["Dreamy Flashback", "musica/dreamy-flashback.mp3"],
+    ["Chill Wave", "musica/chill-wave.mp3"],
+    ["Ether Vox", "musica/ether-vox.mp3"],
+    ["Dream Culture", "musica/dream-culture.mp3"],
+  ];
+  const VIDEO = "xAR6N9N8e6U";                        // "Music for Work — Deep Focus Mix", Chill Music Lab
+  const FUENTES = ["libre", "compuesta", "youtube"];
+  const caja = document.getElementById("musica-caja"), lista = document.getElementById("musica-cual");
+  const credito = document.getElementById("musica-credito"), video = document.getElementById("musica-yt");
+  let fuente = "libre", libre = null, numero = Math.floor(Math.random() * PISTAS.length);
+  let cambiando = false, aviso = "";
+  try { fuente = localStorage.getItem("nextjs-musica") || fuente; } catch (e) {}
+  if (!FUENTES.includes(fuente)) fuente = "libre";
+  if (lista) lista.value = fuente;
+
+  // Volumen de la música (0 a 100), igual para las tres fuentes; se recuerda.
+  const barra = document.getElementById("musica-vol"), nivel = document.getElementById("musica-nivel");
+  const menos = document.getElementById("musica-menos"), mas = document.getElementById("musica-mas");
+  let volumen = 60;
+  try { const v = parseInt(localStorage.getItem("nextjs-volumen"), 10); if (v >= 0 && v <= 100) volumen = v; } catch (e) {}
+  // Al video de YouTube se le habla con mensajes: es la forma oficial de mandar su reproductor.
+  // Sin "id" y "channel" el reproductor no hace caso a la orden (comprobado con setVolume).
+  function alVideo(orden, datos) {
+    const marco = video && video.querySelector("iframe");
+    if (!marco || !marco.contentWindow) return;
+    try { marco.contentWindow.postMessage(JSON.stringify(Object.assign({ event: orden, id: 1, channel: "widget" }, datos)), "https://www.youtube-nocookie.com"); } catch (e) {}
+  }
+  function aplicarVolumen() {
+    if (libre) libre.volume = volumen / 100;
+    if (pista && grabada) { clearInterval(subida); pista.volume = volumen / 100; }
+    alVideo("command", { func: "setVolume", args: [volumen] });
+    if (!nivel) return;
+    nivel.textContent = volumen + "%";
+    menos.disabled = volumen <= 0;
+    mas.disabled = volumen >= 100;
+  }
+  function cambiarVolumen(paso) {
+    volumen = Math.max(0, Math.min(100, volumen + paso));
+    try { localStorage.setItem("nextjs-volumen", volumen); } catch (e) {}
+    aplicarVolumen();
+  }
+  if (menos) menos.addEventListener("click", () => cambiarVolumen(-10));
+  if (mas) mas.addEventListener("click", () => cambiarVolumen(10));
+
+  function nota(c, midi, cuando, dura, volumen, onda, ataque, destino) {
+    const osc = c.createOscillator(), gan = c.createGain();
+    osc.type = onda;
+    osc.frequency.value = frecuencia(midi);
+    gan.gain.setValueAtTime(0.0001, cuando);
+    gan.gain.linearRampToValueAtTime(volumen, cuando + ataque);
+    gan.gain.exponentialRampToValueAtTime(0.0001, cuando + dura);
+    osc.connect(gan);
+    gan.connect(destino);
+    osc.start(cuando);
+    osc.stop(cuando + dura + 0.05);
+  }
+
+  // Salida con una entrada de eco suave.
+  function cadena(c, volumen) {
+    const sal = c.createGain(), ent = c.createGain();
+    const retardo = c.createDelay(1), vuelta = c.createGain(), mezcla = c.createGain();
+    sal.gain.value = volumen;
+    sal.connect(c.destination);
+    retardo.delayTime.value = 0.33;
+    vuelta.gain.value = 0.35;
+    mezcla.gain.value = 0.5;
+    ent.connect(sal);
+    ent.connect(retardo);
+    retardo.connect(vuelta);
+    vuelta.connect(retardo);
+    retardo.connect(mezcla);
+    mezcla.connect(sal);
+    return { sal, ent };
+  }
+
+  // Las notas de un paso: el acorde de fondo al empezar cada compás y, a veces, una nota suelta.
+  function tocarPaso(c, k, cuando, sal, ent) {
+    const acorde = ACORDES[Math.floor(k / 16) % ACORDES.length], p = k % 16;
+    if (p === 0) acorde.forEach(m => nota(c, m, cuando, 16 * PASO + 1.5, 0.035, "sine", 1.6, sal));
+    if (Math.random() < (p % 2 === 0 ? 0.85 : 0.3)) {
+      const m = acorde[Math.floor(Math.random() * 4)] + (Math.random() < 0.5 ? 12 : 24);
+      nota(c, m, cuando, 1.4, 0.05, "triangle", 0.01, ent);
+    }
+  }
+
+  function wav(muestras, tasa) {
+    const datos = new DataView(new ArrayBuffer(44 + muestras.length * 2));
+    const letras = (pos, t) => { for (let i = 0; i < t.length; i++) datos.setUint8(pos + i, t.charCodeAt(i)); };
+    letras(0, "RIFF"); datos.setUint32(4, 36 + muestras.length * 2, true); letras(8, "WAVEfmt ");
+    datos.setUint32(16, 16, true); datos.setUint16(20, 1, true); datos.setUint16(22, 1, true);
+    datos.setUint32(24, tasa, true); datos.setUint32(28, tasa * 2, true);
+    datos.setUint16(32, 2, true); datos.setUint16(34, 16, true);
+    letras(36, "data"); datos.setUint32(40, muestras.length * 2, true);
+    for (let i = 0; i < muestras.length; i++)
+      datos.setInt16(44 + i * 2, Math.max(-1, Math.min(1, muestras[i])) * 32767, true);
+    return URL.createObjectURL(new Blob([datos], { type: "audio/wav" }));
+  }
+
+  // Compone la pieza entera fuera de línea y la devuelve como audio que empalma consigo mismo.
+  function grabar() {
+    let c, tasa = 24000;
+    try { c = new Fuera(1, Math.ceil((LARGO + COLA) * tasa), tasa); }
+    catch (e) { tasa = 44100; c = new Fuera(1, Math.ceil((LARGO + COLA) * tasa), tasa); }
+    const { sal, ent } = cadena(c, VOLUMEN);
+    for (let k = 0; k < PASOS; k++) tocarPaso(c, k, k * PASO, sal, ent);
+    return new Promise((bien, mal) => {
+      c.oncomplete = e => bien(e.renderedBuffer);
+      const promesa = c.startRendering();
+      if (promesa && promesa.catch) promesa.catch(mal);
+    }).then(bufer => {
+      const d = bufer.getChannelData(0), n = Math.round(LARGO * tasa);
+      for (let i = 0; i + n < d.length; i++) d[i] += d[n + i];
+      let pico = 0;
+      for (let i = 0; i < n; i++) pico = Math.max(pico, Math.abs(d[i]));
+      if (pico > 0) for (let i = 0; i < n; i++) d[i] *= 0.4 / pico;   // volumen parejo, sin saturar
+      return wav(d.subarray(0, n), tasa);
+    });
+  }
+
+  function pintar() {
+    window.rotular(boton, "nota", preparando && fuente === "compuesta" ? "Preparando…" : "Música");
+    boton.setAttribute("aria-pressed", activo);
+    boton.classList.toggle("elegido", activo);
+    if (barra) barra.hidden = !activo;
+    if (!caja) return;
+    caja.hidden = !activo && !aviso;
+    if (aviso) credito.textContent = aviso;
+    else if (fuente === "libre")
+      credito.innerHTML = "«" + PISTAS[numero][0] + "», de Kevin MacLeod (incompetech.com). Licencia " +
+        '<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.';
+    else if (fuente === "youtube")
+      credito.textContent = "Video de Chill Music Lab en YouTube. Necesita internet y se corta al bloquear la pantalla.";
+    else credito.textContent = "Música generada por la página. Funciona sin internet.";
+  }
+
+  // Pistas libres: un <audio> que pasa de una pista a la siguiente.
+  function ponerPista() {
+    cambiando = true;
+    libre.src = PISTAS[numero][1];
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: PISTAS[numero][0], artist: "Kevin MacLeod (incompetech.com)" });
+  }
+  function tocarLibre() {
+    if (!libre) {
+      libre = document.createElement("audio");
+      libre.preload = "none";
+      libre.volume = volumen / 100;
+      libre.addEventListener("ended", () => {
+        numero = (numero + 1) % PISTAS.length;
+        ponerPista();
+        libre.play().catch(() => {});
+        pintar();
+      });
+      libre.addEventListener("playing", () => { cambiando = false; });
+      libre.addEventListener("error", () => {
+        if (fuente !== "libre" || !activo) return;
+        apagar();
+        aviso = "No se pudo cargar la pista. Elige otra música o revisa la conexión.";
+        pintar();
+      });
+      libre.addEventListener("pause", () => {          // pausada desde fuera
+        if (activo && fuente === "libre" && !libre.ended && !cambiando) { activo = false; pintar(); }
+      });
+      libre.addEventListener("play", () => { if (!activo && fuente === "libre") { activo = true; pintar(); } });
+      document.body.append(libre);
+      ponerPista();
+    }
+    libre.play().catch(() => {});
+  }
+
+  // YouTube: el reproductor oficial, a la vista (no se descarga nada del video).
+  function tocarVideo() {
+    if (location.protocol === "file:" || navigator.onLine === false)
+      aviso = location.protocol === "file:"
+        ? "YouTube solo funciona en el sitio publicado, no al abrir el archivo desde el disco."
+        : "Sin internet: YouTube no está disponible. Elige otra música.";
+    video.hidden = false;
+    video.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO + "?autoplay=1&loop=1&playlist=" + VIDEO +
+      "&enablejsapi=1" + (location.origin && location.origin !== "null" ? "&origin=" + encodeURIComponent(location.origin) : "") +
+      '" title="Música para concentrarse (YouTube)" allow="autoplay; encrypted-media; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    // El reproductor tarda en estar listo: se le dice el volumen al cargar y un poco después.
+    const marco = video.querySelector("iframe"), decir = () => { if (marco.isConnected) { alVideo("listening"); aplicarVolumen(); } };
+    marco.addEventListener("load", () => [0, 1500, 4000].forEach(ms => setTimeout(decir, ms)));
+  }
+
+  // Calla la fuente que esté sonando, sin cambiar si la música está activada.
+  function callar() {
+    clearInterval(subida);
+    clearInterval(reloj);
+    enVivo = false;
+    if (pista) pista.pause();
+    if (libre) { cambiando = true; libre.pause(); }
+    if (video) { video.innerHTML = ""; video.hidden = true; }
+  }
+
+  // Respaldo (navegadores sin grabación fuera de línea): toca en directo, como antes.
+  function programar() {
+    while (siguiente < ctx.currentTime + 0.6) {
+      tocarPaso(ctx, paso, siguiente, salida, eco);
+      siguiente += PASO;
+      paso++;
+    }
+  }
+  function tocarEnVivo() {
+    enVivo = true;
+    siguiente = ctx.currentTime + 0.1;
+    programar();
+    reloj = setInterval(programar, 200);
+  }
+
+  function sonar() {
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: "Música ambiental", artist: "Next.js con agente" });
+    clearInterval(subida);
+    pista.volume = 0;
+    const tope = volumen / 100;
+    subida = setInterval(() => {                       // entrada suave
+      pista.volume = Math.min(tope, pista.volume + 0.05);
+      if (pista.volume >= tope) clearInterval(subida);
+    }, 75);
+    return pista.play();
+  }
+
+  function encender() {
+    activo = true;
+    if (!ctx) {
+      ctx = new Contexto();
+      const partes = cadena(ctx, VOLUMEN);
+      salida = partes.sal;
+      eco = partes.ent;
+    }
+    ctx.resume();
+    aviso = "";
+    if (fuente === "libre") return tocarLibre();
+    if (fuente === "youtube") return tocarVideo();
+    if (grabada) { sonar().catch(() => {}); return; }
+    if (!Fuera) { if (!enVivo) tocarEnVivo(); return; }
+    if (preparando) return;
+    preparando = true;
+    // El <audio> debe arrancar dentro del clic: empieza con un instante de silencio y luego cambia.
+    pista = document.createElement("audio");
+    pista.loop = true;
+    pista.src = wav(new Float32Array(2400), 24000);
+    pista.play().catch(() => {});
+    document.body.append(pista);
+    grabar().then(url => {
+      preparando = false;
+      grabada = true;
+      pista.src = url;
+      pista.addEventListener("pause", () => { if (activo && fuente === "compuesta") { activo = false; pintar(); } });   // pausada desde fuera
+      pista.addEventListener("play", () => { if (!activo && fuente === "compuesta") { activo = true; pintar(); } });
+      if (activo && fuente === "compuesta") return sonar();
+    }).catch(() => {                                   // no se pudo grabar o reproducir: en directo
+      preparando = false;
+      if (!grabada && activo && fuente === "compuesta" && !enVivo) tocarEnVivo();
+    }).then(pintar);
+  }
+
+  function apagar() {
+    activo = false;
+    aviso = "";
+    callar();
+    setTimeout(() => { if (!activo && ctx) ctx.suspend(); }, 1600);
+  }
+
+  boton.addEventListener("click", () => {
+    activo ? apagar() : encender();
+    pintar();
+  });
+  // Cambiar de música: se recuerda y, si estaba sonando, sigue con la nueva.
+  if (lista) lista.addEventListener("change", () => {
+    const sonaba = activo;
+    callar();
+    fuente = FUENTES.includes(lista.value) ? lista.value : "libre";
+    try { localStorage.setItem("nextjs-musica", fuente); } catch (e) {}
+    aviso = "";
+    if (sonaba) encender();
+    pintar();
+  });
+  // Al volver a la página, reactiva el sonido del laboratorio si el navegador lo había dormido.
+  document.addEventListener("visibilitychange", () => {
+    if (ctx && activo && !document.hidden) ctx.resume();
+  });
+  aplicarVolumen();
+  pintar();
+
+  // Sonido del laboratorio: una nota por resultado posible; más probable = más fuerte;
+  // amplitud negativa = una octava más grave.
+  const escala = n => (n === 2 ? [72, 79] : [72, 76, 79, 84]);
+  window.sonido = {
+    estado(est) {
+      if (!activo || !ctx) return;
+      const notas = escala(est.length);
+      est.forEach((a, i) => {
+        const p = a * a;
+        if (p > 0.001) nota(ctx, notas[i] - (a < 0 ? 12 : 0), ctx.currentTime + 0.02 + i * 0.07, 1.2,
+                            0.03 + 0.15 * p, a < 0 ? "triangle" : "sine", 0.01, eco);
+      });
+    },
+    medida(i, total) {
+      if (!activo || !ctx) return;
+      const m = escala(total)[i] + 12;
+      nota(ctx, m, ctx.currentTime + 0.02, 0.9, 0.16, "sine", 0.005, eco);
+      nota(ctx, m + 7, ctx.currentTime + 0.1, 0.9, 0.08, "sine", 0.005, eco);
+    },
+  };
+})();
+</script>
+<script>// Voz que lee las páginas. Usa la voz en español del propio navegador
+// (Web Speech API): no hay archivos de audio ni servicios externos.
+(function () {
+  if (typeof document === "undefined") return;
+  const boton = document.getElementById("voz");
+  if (!boton) return;
+  if (!("speechSynthesis" in window)) { boton.hidden = true; return; }
+
+  let activa = false, voz = null, muda = false;
+  const lista = document.getElementById("voz-cual");
+  const HOMBRE = /ra[uú]l|pablo|jorge|diego|[aá]lvaro|juan|carlos|enrique|miguel|andr[eé]s|(?<!fe)male/i;
+  const recordada = () => { try { return localStorage.getItem("nextjs-voz"); } catch (e) { return null; } };
+
+  // Orden: primero las voces de mujer (por nombre), luego por país. Si el usuario eligió una, esa.
+  function elegirVoz() {
+    const voces = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("es"));
+    const preferida = ["es-mx", "es-us", "es-419", "es-bo", "es-ar", "es-co", "es-es"];
+    const orden = v => {
+      const i = preferida.indexOf(v.lang.toLowerCase().replace("_", "-"));
+      return (HOMBRE.test(v.name) ? 100 : 0) + (i < 0 ? preferida.length : i);
+    };
+    voces.sort((a, b) => orden(a) - orden(b));
+    voz = voces.find(v => v.name === recordada()) || voces[0] || null;
+    if (!lista) return;
+    lista.replaceChildren(...voces.map(v => {
+      const o = document.createElement("option");
+      o.value = v.name;
+      o.textContent = v.name.replace(/^(Microsoft|Google) /, "").replace(/ Online \(Natural\)/, "") +
+        (v.name.includes(v.lang) ? "" : " · " + v.lang);
+      o.selected = v === voz;
+      return o;
+    }));
+    lista.hidden = !activa || voces.length < 2;
+  }
+  elegirVoz();
+  speechSynthesis.addEventListener("voiceschanged", elegirVoz);
+  if (lista) lista.addEventListener("change", () => {
+    try { localStorage.setItem("nextjs-voz", lista.value); } catch (e) {}
+    elegirVoz();
+    decir("Esta es la voz elegida.");
+  });
+
+  // Adapta el texto de pantalla para que se lea bien en voz alta.
+  // bits = true en el laboratorio: "01" se lee "cero uno" y no "uno".
+  const SOLO = "(?<![\\d.,])", SIGUE = "(?![.,]?\\d| ve[cz]| %)";
+  const PAR = new RegExp(SOLO + "\\b([01])([01])\\b" + SIGUE, "g");
+  const CERO = new RegExp(SOLO + "\\b0\\b" + SIGUE, "g"), UNO = new RegExp(SOLO + "\\b1\\b" + SIGUE, "g");
+  const paraVoz = (t, bits) => (bits ? t.replace(PAR, "$1 $2").replace(CERO, "cero").replace(UNO, "uno") : t)
+    .replace(/https?:\/\/\S+/g, "enlace en pantalla")
+    .replace(/\|([^|>\s]+)>/g, "ket $1")
+    .replace(/⊗/g, " tensor ").replace(/√/g, "raíz de ").replace(/²/g, " al cuadrado").replace(/†/g, " daga")
+    .replace(/[«»]/g, "")
+    .replace(/·/g, ", ")
+    .replace(/→/g, ", entonces, ")
+    .replace(/f\(x\)/g, "efe de equis")
+    .replace(/\.py\b/g, " punto pai").replace(/\.md\b/g, " punto eme de").replace(/\.jsonl?\b/g, " punto yeison")
+    .replace(/\*/g, " ").replace(/≥/g, " mayor o igual a ").replace(/≤/g, " menor o igual a ")
+    .replace(/\bCNOT\b/g, "ce not")
+    .replace(/\bq0\b/g, "q cero")
+    .replace(/\bq1\b/g, "q uno");
+
+  let pendiente = Promise.resolve();          // termina cuando acaba la frase en curso
+
+  let lectura = 0;
+
+  function decir(texto, bits) {
+    if (!activa || muda || !texto) return (pendiente = Promise.resolve());
+    speechSynthesis.cancel();                 // si pulsan rápido, se queda con lo último
+    const frase = new SpeechSynthesisUtterance(paraVoz(texto, bits));
+    frase.lang = voz ? voz.lang : "es-ES";
+    if (voz) frase.voice = voz;
+    frase.rate = 1.05;
+    pendiente = new Promise(listo => {
+      frase.onend = frase.onerror = listo;
+      setTimeout(listo, 5000 + texto.length * 110);   // por si el navegador no avisa del final
+    });
+    speechSynthesis.speak(frase);
+    return pendiente;
+  }
+
+  // Texto largo: frase por frase (algunos navegadores cortan las frases muy largas).
+  async function leer(texto, bits) {
+    const mia = ++lectura;
+    for (const trozo of texto.split(/(?<=[.!?:;])\s+/)) {
+      if (mia !== lectura || !activa) return;
+      await decir(trozo, bits);
+    }
+  }
+
+  function poner(valor) {
+    activa = valor;
+    boton.setAttribute("aria-pressed", activa);
+    boton.classList.toggle("elegido", activa);
+    if (!activa) speechSynthesis.cancel();
+    if (lista) lista.hidden = !activa || lista.options.length < 2;
+  }
+
+  boton.addEventListener("click", () => {
+    poner(!activa);
+    if (activa) decir("Voz activada. Pulsa Narración guiada y te leo esta página.");
+  });
+  addEventListener("pagehide", () => speechSynthesis.cancel());
+
+  window.narrador = {
+    decir, leer, paraVoz,
+    fin: () => pendiente,
+    activa: () => activa,
+    activar: () => { if (!activa) poner(true); },
+    callar: () => { lectura++; speechSynthesis.cancel(); },
+    silenciar: valor => { muda = valor; if (muda) { lectura++; speechSynthesis.cancel(); } },   // mientras suena la narración grabada
+  };
+})();
+</script>
+<script>// Narración guiada (controles en el menú): lee en voz alta la página que se está viendo, bloque
+// por bloque, resaltando lo que lee. Cuando llega a un simulador, ejecuta su recorrido y sigue.
+//
+// Dos formas de sonar:
+//  - Grabada: si existe audio/<sección>.mp3 (lo crea generar_audio.py) se reproduce ese archivo.
+//    Es audio normal, así que sigue sonando con el celular bloqueado; la página se pone al día
+//    (resaltado y botones del simulador) según el segundo por el que va.
+//  - Voz del navegador: si no hay grabación o el texto cambió desde que se grabó.
+(function () {
+  if (typeof document === "undefined") return;
+  const boton = document.getElementById("narrar");
+  const atras = document.getElementById("narra-atras"), adelante = document.getElementById("narra-adelante");
+  const pausaBoton = document.getElementById("narra-pausa");
+  if (!boton) return;
+  const pausa = ms => new Promise(listo => setTimeout(listo, ms));
+  const N = () => window.narrador;
+  const GRABADO = window.GRABADO || {};
+
+  let activo = false, lista = [], indice = 0, vuelta = 0, simulador = null, cortar = () => {};
+  let pausado = false, reanudar = () => {};
+  let candado = null, pidiendo = false, pausaSola = false;
+  let pista = null, grab = null, marcas = [], labActual = null, hechos = 0, reloj;   // narración grabada
+
+  function textoDe(el) {
+    if (el.tagName === "TR") return [...el.cells].map(c => c.textContent.trim()).filter(Boolean).join(". ");
+    return el.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  // En el laboratorio "10" es un resultado de dos qubits: se lee "uno cero", no "diez".
+  const conBits = el => !!el.closest("#laboratorio");
+
+  function bloques(seccion) {
+    return [...seccion.querySelectorAll("h1,h2,h3,p,li,tr,.lab")].filter(el => {
+      if (el.closest("details,.lab-guia")) return false;
+      if (el.matches(".lab")) return !!el.guia;
+      if (el.closest(".lab")) return false;
+      if (el.parentElement.closest("li,p,tr")) return false;      // ya se lee con su contenedor
+      return textoDe(el).length > 0;
+    });
+  }
+
+  // Huella del texto de una página: si cambia, la grabación ya no corresponde y no se usa.
+  function huella(bloquesDe) {
+    const texto = JSON.stringify(bloquesDe.map(el =>
+      el.matches(".lab") ? el.guia.pasos.map(p => p.di || "#" + p.pulsa) : textoDe(el)));
+    let h = 5381;
+    for (let i = 0; i < texto.length; i++) h = (Math.imul(h, 33) ^ texto.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  // En la grabación no se puede decir un resultado que sale al azar: se dice que se mire la pantalla.
+  function sinAzar(texto) {
+    if (texto.startsWith("100 mediciones"))
+      return "100 mediciones, cada una partiendo de este mismo estado. Mira en la pantalla cuántas veces salió cada resultado.";
+    if (texto.includes("al azar"))
+      return "Salió un resultado al azar: míralo en la pantalla. El estado quedó en ese valor y la superposición se perdió.";
+    return texto;
+  }
+
+  // Guion completo para grabar (lo usa generar_audio.py abriendo la página con ?guion).
+  function guion() {
+    const decir = (t, bits) => (N() ? N().paraVoz(t, bits) : t);
+    const todo = {};
+    document.querySelectorAll("main > section").forEach(seccion => {
+      const bs = bloques(seccion);
+      todo[seccion.id] = { h: huella(bs), clips: bs.map(el => {
+        if (!el.matches(".lab")) return decir(textoDe(el), conBits(el));
+        el.guia.reiniciar();
+        const pasos = el.guia.pasos.map((p, k) => {
+          if (p.di) return decir(p.di, true);
+          el.guia.aplicar(k);
+          return decir(sinAzar(el.querySelector(".lab-msg").textContent), true);
+        });
+        el.guia.reiniciar();
+        return pasos;
+      }) };
+    });
+    return todo;
+  }
+  if (/[?&]guion\b/.test(location.search)) {
+    const caja = document.createElement("pre");
+    caja.id = "guion";
+    caja.textContent = JSON.stringify(guion());
+    document.body.append(caja);
+    return;
+  }
+
+  // Con la voz del navegador, pide al celular que no apague la pantalla: bloqueada, se corta.
+  // (Solo funciona en páginas https.) Con la narración grabada no hace falta.
+  function vigilia() {
+    const hace = activo && !grab && !pausado && !document.hidden;
+    if (!hace) {
+      if (candado) { candado.release().catch(() => {}); candado = null; }
+    } else if (!candado && !pidiendo && navigator.wakeLock) {
+      pidiendo = true;
+      navigator.wakeLock.request("screen").then(c => {
+        pidiendo = false;
+        candado = c;
+        c.addEventListener("release", () => { if (candado === c) candado = null; });
+        vigilia();                    // por si se detuvo mientras se pedía
+      }, () => { pidiendo = false; });
+    }
+  }
+
+  function limpiar() {
+    document.querySelectorAll(".leyendo").forEach(el => el.classList.remove("leyendo"));
+    if (simulador) { simulador.guia.detener(); simulador = null; }
+  }
+
+  function pintar() {
+    window.rotular(boton, activo ? "stop" : "play", activo ? "Detener narración" : "Narración guiada");
+    boton.classList.toggle("elegido", activo);
+    boton.setAttribute("aria-pressed", activo);
+    atras.disabled = adelante.disabled = pausaBoton.disabled = !activo;
+    window.rotular(pausaBoton, pausado ? "play" : "pausa", pausado ? "Continuar" : "Pausa");
+    pausaBoton.setAttribute("aria-label", pausado ? "Continuar" : "Pausa");
+    pausaBoton.classList.toggle("elegido", pausado);
+    pausaBoton.setAttribute("aria-pressed", pausado);
+    vigilia();
+  }
+
+  // Deja marcado (sin leer) el bloque donde está la narración.
+  function marcar() {
+    const el = lista[indice];
+    if (!el) return;
+    if (!el.matches(".lab")) el.classList.add("leyendo");
+    el.scrollIntoView({ behavior: "smooth", block: el.matches(".lab") ? "start" : "center" });
+  }
+
+  // ---------- Narración grabada ----------
+  const inicioDe = b => (Array.isArray(b) ? b[0] : b);
+
+  // Pone la página al día con el segundo por el que va el audio.
+  function sincronizar() {
+    if (!activo || !grab) return;
+    const t = pista.currentTime + 0.05;
+    let i = 0;
+    while (i + 1 < grab.b.length && inicioDe(grab.b[i + 1]) <= t) i++;
+    const el = lista[i], esLab = el.matches(".lab");
+    if (i !== indice) {
+      document.querySelectorAll(".leyendo").forEach(x => x.classList.remove("leyendo"));
+      indice = i;
+      if (!esLab) el.classList.add("leyendo");
+      el.scrollIntoView({ behavior: "smooth", block: esLab ? "start" : "center" });
+    }
+    if (esLab) {
+      const tiempos = grab.b[i];
+      let k = 0;
+      while (k < tiempos.length && tiempos[k] <= t) k++;
+      if (labActual !== el || k < hechos) { el.guia.reiniciar(); labActual = el; hechos = 0; }
+      while (hechos < k) el.guia.aplicar(hechos++);
+    }
+  }
+
+  function soltarGrabado() {
+    clearInterval(reloj);
+    if (pista) pista.pause();
+    if (N()) N().silenciar(false);
+    grab = null;
+    labActual = null;
+  }
+
+  // Si el archivo no está o no se puede reproducir, sigue con la voz del navegador.
+  function alFallar(id) {
+    if (!activo || !grab) return;
+    delete GRABADO[id];
+    soltarGrabado();
+    limpiar();
+    indice = 0;
+    correrVoz();
+  }
+
+  function correrGrabado(id) {
+    grab = GRABADO[id];
+    indice = -1;
+    labActual = null;
+    marcas = [];                                       // puntos a los que saltan Atrás y Adelante
+    grab.b.forEach((b, i) => {
+      if (!Array.isArray(b)) marcas.push(b);
+      else b.forEach((t, k) => { if (k === 0 || lista[i].guia.pasos[k].di) marcas.push(t); });
+    });
+    if (!pista) {
+      pista = document.createElement("audio");
+      pista.preload = "auto";
+      document.body.append(pista);
+      pista.addEventListener("timeupdate", sincronizar);
+      pista.addEventListener("ended", detener);
+      pista.addEventListener("error", () => alFallar(pista.dataset.seccion));
+      // Pausa o reanudación hechas desde fuera (pantalla de bloqueo, auriculares).
+      pista.addEventListener("pause", () => { if (activo && grab && !pausado && !pista.ended) { pausado = true; pintar(); } });
+      pista.addEventListener("play", () => { if (activo && grab && pausado) { pausado = false; pintar(); } });
+    }
+    if (N()) N().silenciar(true);                      // los botones del simulador no hablan encima
+    pista.dataset.seccion = id;
+    if (pista.getAttribute("src") !== grab.a) pista.src = grab.a;
+    else pista.currentTime = 0;
+    pista.play().catch(e => { if (e && e.name !== "AbortError") alFallar(id); });
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      const titulo = lista[0] ? textoDe(lista[0]) : "Narración";
+      navigator.mediaSession.metadata = new MediaMetadata({ title: titulo, artist: "Next.js con agente" });
+    }
+    reloj = setInterval(sincronizar, 200);
+    sincronizar();
+  }
+
+  // ---------- Controles ----------
+  function alternarPausa() {
+    if (!activo) return;
+    pausado = !pausado;
+    if (grab) {                       // la grabación continúa en el mismo segundo
+      pausado ? pista.pause() : pista.play().catch(() => {});
+    } else if (pausado) {
+      vuelta++;                       // corta el bloque en curso; al continuar se repite desde su inicio
+      if (N()) N().callar();
+      limpiar();
+      cortar();
+      marcar();
+    } else {
+      limpiar();
+      reanudar();
+    }
+    pintar();
+  }
+
+  function detener() {
+    if (!activo) return;
+    activo = false;
+    pausado = false;
+    pausaSola = false;
+    if (grab) soltarGrabado();
+    reanudar();
+    vuelta++;
+    if (N()) N().callar();
+    limpiar();
+    cortar();
+    pintar();
+    if (window.detenerGuia === detener) window.detenerGuia = null;
+  }
+
+  function saltar(cuanto) {
+    if (!activo) return;
+    if (grab) {
+      const t = pista.currentTime;
+      const destino = cuanto > 0 ? marcas.find(m => m > t + 0.1)
+                                 : [...marcas].reverse().find(m => m < t - 2) || 0;
+      if (destino == null) { detener(); return; }
+      pista.currentTime = destino;
+      sincronizar();
+      return;
+    }
+    indice = Math.max(0, indice + cuanto);
+    vuelta++;                         // invalida el bloque en curso
+    if (N()) N().callar();
+    limpiar();
+    cortar();
+    if (pausado) marcar();
+  }
+
+  async function correrVoz() {
+    if (N()) N().activar();
+    pintar();
+    while (activo && indice < lista.length) {
+      if (pausado) { await new Promise(listo => (reanudar = listo)); continue; }
+      const el = lista[indice], mia = ++vuelta;
+      const corte = new Promise(listo => (cortar = listo));
+      let trabajo;
+      if (el.matches(".lab")) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        simulador = el;
+        trabajo = el.guia.correr(true).then(() => pausa(700));
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("leyendo");
+        const texto = textoDe(el);
+        trabajo = Promise.all([N() ? N().leer(texto, conBits(el)) : Promise.resolve(),
+          pausa(N() && N().activa() ? 350 : Math.max(1500, texto.length * 55))]);
+      }
+      await Promise.race([trabajo, corte]);
+      if (mia !== vuelta) continue;   // saltaron o detuvieron: el índice ya está donde debe
+      el.classList.remove("leyendo");
+      simulador = null;
+      indice++;
+    }
+    if (activo && !grab) detener();
+  }
+
+  function correr() {
+    if (window.detenerGuia) window.detenerGuia();
+    const seccion = document.querySelector("main > section.visible") || document.querySelector("main > section");
+    lista = bloques(seccion);
+    indice = 0;
+    activo = true;
+    window.detenerGuia = detener;
+    const g = GRABADO[seccion.id];
+    if (g && g.b.length === lista.length && g.h === huella(lista)) correrGrabado(seccion.id);
+    pintar();
+    if (!grab) correrVoz();
+  }
+
+  boton.addEventListener("click", () => (activo ? detener() : correr()));
+  atras.addEventListener("click", () => saltar(-1));
+  pausaBoton.addEventListener("click", () => { pausaSola = false; alternarPausa(); });
+  adelante.addEventListener("click", () => saltar(1));
+  // Con la voz del navegador, si bloquean el celular o cambian de aplicación la voz se corta:
+  // se pausa sola en ese párrafo y continúa al volver. La grabación sigue sonando.
+  document.addEventListener("visibilitychange", () => {
+    if (!activo) return;
+    if (grab) { if (!document.hidden) sincronizar(); return; }
+    if (document.hidden && !pausado) { pausaSola = true; alternarPausa(); }
+    else if (!document.hidden && pausado && pausaSola) { pausaSola = false; alternarPausa(); }
+    else vigilia();
+  });
+  addEventListener("hashchange", detener);
+  pintar();
+})();
+</script>
+<script>// Temporizador de estudio: bloques de 25 a 45 minutos con una meta, descanso de 5 minutos y consejos para no
+// adormecerse. El botón del menú abre y cierra el panel; con el reloj en marcha, el botón muestra
+// el tiempo que falta. Todo se guarda en el navegador: si se recarga la página, el reloj sigue.
+(function () {
+  if (typeof document === "undefined") return;
+  const $ = id => document.getElementById(id);
+  const boton = $("estudio"), caja = $("estudio-caja");
+  if (!boton || !caja) return;
+  const reloj = $("estudio-reloj"), rotulo = $("estudio-fase"), meta = $("estudio-meta"), largo = $("estudio-largo");
+  const accion = $("estudio-accion"), parar = $("estudio-parar"), consejo = $("estudio-consejo"), cuenta = $("estudio-cuenta");
+
+  const DESCANSO = 5, CLAVE = "nextjs-estudio", TITULO = document.title;
+  const CONSEJOS = [
+    "Lee un párrafo, tapa la pantalla y explícalo con tus palabras.",
+    "Antes de ver un resultado, intenta adivinarlo.",
+    "¿Bostezas? El paso es muy grande: vuelve a algo más simple.",
+    "Haz algo con las manos: escribe el componente o avanza en el ejercicio.",
+    "Falta poco. Piensa qué frase dirás al terminar.",
+  ];
+  // fase: "quieto", "estudio", "descanso" o "listo" (terminó el descanso y espera otro bloque).
+  let e = { fase: "quieto", fin: 0, resto: 0, pausado: false, minutos: 30, meta: "", dia: "", bloques: 0 };
+  let abierta = false, tictac = null, ctx = null;
+
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(e)); } catch (x) {} };
+  try { e = Object.assign(e, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (x) {}
+  if (![25, 30, 45].includes(e.minutos)) e.minutos = 30;
+  if (!["quieto", "estudio", "descanso", "listo"].includes(e.fase)) e.fase = "quieto";
+  meta.value = e.meta || "";
+  largo.value = e.minutos;
+
+  const enMarcha = () => e.fase === "estudio" || e.fase === "descanso";
+  const falta = () => (e.pausado ? e.resto : Math.max(0, e.fin - Date.now()));
+  const total = () => (e.fase === "descanso" ? DESCANSO : e.minutos) * 60000;
+  const texto = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+  // Aviso suave de tres notas (y vibración en el celular) al terminar un bloque o un descanso.
+  function avisar() {
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (x) {}
+    if (!ctx) return;
+    ctx.resume();
+    [72, 76, 79].forEach((m, i) => {
+      const osc = ctx.createOscillator(), gan = ctx.createGain(), t = ctx.currentTime + 0.05 + i * 0.28;
+      osc.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+      gan.gain.setValueAtTime(0.0001, t);
+      gan.gain.linearRampToValueAtTime(0.25, t + 0.02);
+      gan.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      osc.connect(gan); gan.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 1);
+    });
+  }
+
+  function empezar(fase) {
+    e.fase = fase;
+    e.pausado = false;
+    e.fin = Date.now() + total();
+  }
+
+  function pintar() {
+    const marcha = enMarcha(), ms = marcha ? falta() : e.minutos * 60000;
+    reloj.textContent = texto(ms);
+    rotulo.textContent = e.pausado ? "En pausa" : e.fase === "estudio" ? "Estudio" : e.fase === "descanso" ? "Descanso" : "Listo para empezar";
+    window.rotular(boton, "reloj", marcha ? texto(ms) : "Estudiar");
+    boton.classList.toggle("elegido", marcha);
+    boton.classList.toggle("quieto", !marcha);
+    boton.setAttribute("aria-expanded", abierta);
+    caja.hidden = !abierta;
+    accion.textContent = !marcha ? (e.fase === "listo" ? "Empezar otro bloque" : "Empezar") : e.pausado ? "Seguir" : "Pausa";
+    parar.hidden = !marcha;
+    largo.disabled = marcha;
+    if (e.fase === "estudio")
+      consejo.textContent = CONSEJOS[Math.floor((total() - ms) / 300000) % CONSEJOS.length];
+    else if (e.fase === "descanso")
+      consejo.textContent = "Bloque terminado. Di en voz alta, en una frase, qué aprendiste. Ahora párate, toma agua y deja el celular.";
+    else if (e.fase === "listo")
+      consejo.textContent = "Se acabó el descanso. Escribe la meta del siguiente bloque y empieza.";
+    else consejo.textContent = "Escribe una meta pequeña y empieza. Estudia sentado derecho o de pie, con agua cerca.";
+    cuenta.textContent = "Bloques de hoy: " + e.bloques;
+    document.title = marcha ? texto(ms) + " · " + (e.fase === "estudio" ? "Estudio" : "Descanso") + " — " + TITULO : TITULO;
+  }
+
+  function tic() {
+    if (e.dia !== hoy()) { e.dia = hoy(); e.bloques = 0; guardar(); }
+    if (enMarcha() && !e.pausado && falta() <= 0) {
+      if (e.fase === "estudio") { e.bloques++; empezar("descanso"); }   // el descanso empieza solo
+      else e.fase = "listo";                                            // el estudio no: espera a la persona
+      abierta = true;
+      guardar();
+      avisar();
+    }
+    if (enMarcha() && !e.pausado) { if (!tictac) tictac = setInterval(tic, 500); }
+    else { clearInterval(tictac); tictac = null; }
+    pintar();
+  }
+
+  boton.addEventListener("click", () => { abierta = !abierta; pintar(); });
+  accion.addEventListener("click", () => {
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!ctx && Contexto) ctx = new Contexto();          // se crea dentro de un clic para que pueda sonar después
+    if (!enMarcha()) empezar("estudio");
+    else if (e.pausado) { e.pausado = false; e.fin = Date.now() + e.resto; }
+    else { e.resto = falta(); e.pausado = true; }
+    guardar();
+    tic();
+  });
+  parar.addEventListener("click", () => { e.fase = "quieto"; e.pausado = false; guardar(); tic(); });
+  meta.addEventListener("input", () => { e.meta = meta.value; guardar(); });
+  largo.addEventListener("change", () => { e.minutos = parseInt(largo.value, 10) || 30; guardar(); pintar(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tic(); });
+  tic();
+})();
+</script>
+</body>
+</html>
