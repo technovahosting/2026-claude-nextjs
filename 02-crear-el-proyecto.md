@@ -69,6 +69,8 @@ Si ejecutas la orden sin `--yes`, pregunta cada cosa. Para este curso, usa las r
 
 Para detener el servidor: `Ctrl + C` en la terminal.
 
+<!-- capitulo -->
+
 ## Qué dice AGENTS.md
 
 El archivo que crea `create-next-app` le dice al agente, en resumen:

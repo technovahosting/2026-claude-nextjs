@@ -89,6 +89,8 @@ import Link from 'next/link'
 Con `<Link>` el cambio de página es rápido: no se recarga todo el sitio.
 Para enlaces a otros sitios, sigue usando `<a>`.
 
+<!-- capitulo -->
+
 ## Rutas dinámicas
 
 Una carpeta entre corchetes captura un trozo de la dirección. `app/notas/[id]/page.tsx` responde a `/notas/a1`.

@@ -1,0 +1,672 @@
+{
+ "leccion1": [
+  {
+   "p": "¿Por qué un proyecto nuevo de Next.js trae la documentación dentro de node_modules?",
+   "ops": [
+    "Para que el agente lea la documentación de esa misma versión",
+    "Para que la página cargue más rápido",
+    "Para no necesitar internet nunca"
+   ],
+   "ok": "Para que el agente lea la documentación de esa misma versión",
+   "bien": "Correcto. Así el agente lee la documentación correcta y no escribe código viejo de memoria.",
+   "mal": "No. Piensa en el agente: ¿qué pasa si escribe Next.js de memoria?",
+   "repaso": "Por qué aprenderlo ahora"
+  },
+  {
+   "p": "¿Qué relación hay entre React y Next.js?",
+   "ops": [
+    "Next.js usa React para dibujar y le agrega rutas, servidor y datos",
+    "React usa Next.js para dibujar",
+    "Son lo mismo con dos nombres"
+   ],
+   "ok": "Next.js usa React para dibujar y le agrega rutas, servidor y datos",
+   "bien": "Correcto. React construye la pantalla con componentes; Next.js añade lo demás.",
+   "mal": "No. Repasa quién dibuja y quién agrega rutas, servidor y datos.",
+   "repaso": "Qué es React"
+  },
+  {
+   "p": "Un componente recibe la prop nombre. ¿Puede cambiarla él mismo?",
+   "ops": [
+    "Sí, cuando quiera",
+    "No, las props bajan de quien lo usa y el que las recibe no las cambia",
+    "Solo si su nombre empieza con mayúscula"
+   ],
+   "ok": "No, las props bajan de quien lo usa y el que las recibe no las cambia",
+   "bien": "Correcto. Las props van de arriba hacia abajo, como los atributos de HTML, y no se cambian.",
+   "mal": "No. Piensa en hacia dónde van las props y quién las decide.",
+   "repaso": "Props"
+  }
+ ],
+ "leccion1-2": [
+  {
+   "p": "¿Por qué no funciona escribir cuenta = cuenta + 1?",
+   "ops": [
+    "Porque setCuenta es la única forma de cambiar el estado y avisar a React",
+    "Porque falta un punto y coma",
+    "Porque cuenta es un texto"
+   ],
+   "ok": "Porque setCuenta es la única forma de cambiar el estado y avisar a React",
+   "bien": "Correcto. Al llamar a setCuenta, React sabe que el dato cambió y vuelve a dibujar.",
+   "mal": "No. Repasa cuál es la única forma de cambiar el valor que crea useState.",
+   "repaso": "Estado"
+  },
+  {
+   "p": "¿Dónde se llama a un hook como useState?",
+   "ops": [
+    "Dentro de un if, cuando haga falta",
+    "Siempre al inicio del componente",
+    "Fuera de cualquier componente"
+   ],
+   "ok": "Siempre al inicio del componente",
+   "bien": "Correcto. Los hooks se llaman al inicio del componente, nunca dentro de un if.",
+   "mal": "No. La lección dice dónde se llaman y dónde nunca.",
+   "repaso": "Estado"
+  },
+  {
+   "p": "Al mostrar una lista con map, ¿qué necesita cada elemento?",
+   "ops": [
+    "Una key única",
+    "Un className",
+    "Un useState propio"
+   ],
+   "ok": "Una key única",
+   "bien": "Correcto. Cada elemento de la lista lleva una key única, por ejemplo el id de la nota.",
+   "mal": "No. Mira el ejemplo de la lista: hay un atributo que va en cada li.",
+   "repaso": "Listas y condiciones"
+  }
+ ],
+ "leccion2": [
+  {
+   "p": "¿Qué hace la opción --yes de create-next-app?",
+   "ops": [
+    "Acepta las opciones recomendadas sin preguntar",
+    "Borra el proyecto anterior",
+    "Sube el proyecto a internet"
+   ],
+   "ok": "Acepta las opciones recomendadas sin preguntar",
+   "bien": "Correcto. Sin --yes, el programa pregunta cada opción.",
+   "mal": "No. Repasa qué pasa si ejecutas la orden sin --yes.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Qué significa @/lib/notas en un import?",
+   "ops": [
+    "Desde la raíz del proyecto",
+    "Desde internet",
+    "Desde la carpeta node_modules"
+   ],
+   "ok": "Desde la raíz del proyecto",
+   "bien": "Correcto. El alias @/ apunta a la raíz del proyecto.",
+   "mal": "No. Busca «Alias de importación» en la tabla de opciones.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Qué haces con las carpetas node_modules/ y .next/?",
+   "ops": [
+    "Las editas a mano y las subes a git",
+    "No las editas ni las subes a git",
+    "Las borras después de cada cambio"
+   ],
+   "ok": "No las editas ni las subes a git",
+   "bien": "Correcto. Una tiene dependencias descargadas y la otra archivos generados.",
+   "mal": "No. Mira qué dice la tabla de carpetas sobre esas dos.",
+   "repaso": "Qué carpetas quedan"
+  }
+ ],
+ "leccion2-2": [
+  {
+   "p": "¿Por qué importa la regla de AGENTS.md de leer la documentación antes de escribir código?",
+   "ops": [
+    "Porque el modelo aprendió con código viejo y sin esa regla escribe Next.js antiguo",
+    "Porque así el código ocupa menos",
+    "Porque Next.js no funciona sin ese archivo"
+   ],
+   "ok": "Porque el modelo aprendió con código viejo y sin esa regla escribe Next.js antiguo",
+   "bien": "Correcto. Un modelo aprendió con código de hace meses o años; la regla lo obliga a leer la versión actual.",
+   "mal": "No. Piensa en con qué código aprendió el modelo de lenguaje.",
+   "repaso": "Qué dice AGENTS.md"
+  },
+  {
+   "p": "¿Qué archivo lee Claude Code para sus instrucciones?",
+   "ops": [
+    "CLAUDE.md",
+    "package.json",
+    "next.config.ts"
+   ],
+   "ok": "CLAUDE.md",
+   "bien": "Correcto. Si no existe, creas uno que remita a AGENTS.md y añades tus reglas.",
+   "mal": "No. Repasa la parte sobre Claude Code dentro de la sección de AGENTS.md.",
+   "repaso": "Qué dice AGENTS.md"
+  },
+  {
+   "p": "¿Cuál de estos es un buen pedido al agente?",
+   "ops": [
+    "Hazme una página de contacto bonita",
+    "Crea /contacto con un título y un párrafo, solo en app/contacto/page.tsx, sin instalar nada, y debe verse en localhost:3000/contacto"
+   ],
+   "ok": "Crea /contacto con un título y un párrafo, solo en app/contacto/page.tsx, sin instalar nada, y debe verse en localhost:3000/contacto",
+   "bien": "Correcto. Dice qué quieres, dónde, los límites y cómo sabrás que está bien.",
+   "mal": "No. Un buen pedido tiene cuatro partes. Cuenta cuántas tiene cada opción.",
+   "repaso": "Cómo pedirle algo al agente"
+  }
+ ],
+ "leccion3": [
+  {
+   "p": "¿Qué archivo atiende la dirección /notas/nueva?",
+   "ops": [
+    "app/notas/nueva/page.tsx",
+    "app/notas-nueva.tsx",
+    "app/notas/page.tsx"
+   ],
+   "ok": "app/notas/nueva/page.tsx",
+   "bien": "Correcto. Las carpetas dentro de app/ son las rutas, y page.tsx es lo que se ve.",
+   "mal": "No. Recuerda la regla: las carpetas dentro de app/ son las rutas.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Qué es children en un layout?",
+   "ops": [
+    "La página que toca mostrar",
+    "La lista de subcarpetas",
+    "El menú del sitio"
+   ],
+   "ok": "La página que toca mostrar",
+   "bien": "Correcto. El layout la recibe como prop y decide dónde ponerla.",
+   "mal": "No. Repasa el ejemplo del layout raíz y qué recibe como prop.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Por qué se usa Link y no a para ir a otra página del mismo sitio?",
+   "ops": [
+    "Porque con Link no se recarga todo el sitio y el cambio es rápido",
+    "Porque a está prohibido en Next.js",
+    "Porque Link funciona sin servidor"
+   ],
+   "ok": "Porque con Link no se recarga todo el sitio y el cambio es rápido",
+   "bien": "Correcto. Para enlaces a otros sitios sigues usando a.",
+   "mal": "No. Piensa en qué pasa con el resto del sitio al cambiar de página.",
+   "repaso": "Enlaces"
+  }
+ ],
+ "leccion3-2": [
+  {
+   "p": "¿Qué dirección atiende la carpeta app/notas/[id]?",
+   "ops": [
+    "Solo /notas/id",
+    "/notas/a1, /notas/42 o cualquier otro valor",
+    "Ninguna, los corchetes la ocultan"
+   ],
+   "ok": "/notas/a1, /notas/42 o cualquier otro valor",
+   "bien": "Correcto. La carpeta entre corchetes captura ese trozo de la dirección.",
+   "mal": "No. Repasa qué hacen los corchetes en el nombre de una carpeta.",
+   "repaso": "Rutas dinámicas"
+  },
+  {
+   "p": "¿Cómo se lee hoy el valor id de params?",
+   "ops": [
+    "const { id } = await params",
+    "params.id, sin nada más",
+    "Con useState"
+   ],
+   "ok": "const { id } = await params",
+   "bien": "Correcto. params es una promesa y hay que esperarla con await. params.id directo es código antiguo.",
+   "mal": "No. La lección dice qué es params y qué hay que hacer con eso.",
+   "repaso": "Rutas dinámicas"
+  },
+  {
+   "p": "Al revisar al agente, ves params.id sin await. ¿Qué significa?",
+   "ops": [
+    "Que es código antiguo",
+    "Que es la forma más moderna",
+    "Que la ruta no es dinámica"
+   ],
+   "ok": "Que es código antiguo",
+   "bien": "Correcto. Así era antes; hoy params es una promesa.",
+   "mal": "No. Repasa la lista de revisión: habla justo de esto.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion4": [
+  {
+   "p": "Si no escribes nada especial, ¿qué clase de componente es?",
+   "ops": [
+    "De servidor",
+    "De cliente",
+    "Ninguna de las dos"
+   ],
+   "ok": "De servidor",
+   "bien": "Correcto. El de servidor es la clase por defecto; para el de cliente escribes 'use client'.",
+   "mal": "No. Repasa cuál de las dos clases es la que viene por defecto.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "Necesitas un botón que cuente clics con useState. ¿Qué clase de componente es?",
+   "ops": [
+    "De servidor",
+    "De cliente"
+   ],
+   "ok": "De cliente",
+   "bien": "Correcto. El estado y los eventos necesitan un componente de cliente.",
+   "mal": "No. Mira la lista de cuándo usar cada uno: ¿dónde aparece useState?",
+   "repaso": "Cuándo usar cada uno"
+  },
+  {
+   "p": "¿Por qué 'use client' se pone lo más abajo posible, en el botón y no en la página?",
+   "ops": [
+    "Porque todo lo que importa ese archivo pasa también al cliente",
+    "Porque si no, el botón no se ve",
+    "Porque solo se permite un archivo de cliente"
+   ],
+   "ok": "Porque todo lo que importa ese archivo pasa también al cliente",
+   "bien": "Correcto. 'use client' marca una frontera; cuanto más abajo, menos JavaScript va al navegador.",
+   "mal": "No. Repasa qué pasa con lo que importa un archivo que tiene 'use client'.",
+   "repaso": "La frontera"
+  }
+ ],
+ "leccion4-2": [
+  {
+   "p": "¿Dónde termina una variable de entorno que empieza con NEXT_PUBLIC_?",
+   "ops": [
+    "Solo en el servidor",
+    "Copiada dentro del JavaScript del navegador",
+    "En git"
+   ],
+   "ok": "Copiada dentro del JavaScript del navegador",
+   "bien": "Correcto. Por eso nunca se pone un secreto en una variable NEXT_PUBLIC_.",
+   "mal": "No. Repasa la diferencia entre una variable normal y una NEXT_PUBLIC_.",
+   "repaso": "Variables de entorno"
+  },
+  {
+   "p": "Sale un error al usar useState. ¿Cuál es la causa probable?",
+   "ops": [
+    "Falta 'use client' en ese archivo",
+    "Falta un archivo .env.local",
+    "La página no tiene layout"
+   ],
+   "ok": "Falta 'use client' en ese archivo",
+   "bien": "Correcto. useState solo funciona en un componente de cliente.",
+   "mal": "No. Busca ese síntoma en la tabla de errores típicos.",
+   "repaso": "Errores típicos"
+  },
+  {
+   "p": "El agente puso 'use client' en app/page.tsx «para que funcione». ¿Qué problema tiene?",
+   "ops": [
+    "Ninguno, es lo recomendado",
+    "Toda la página pasa a ser de cliente"
+   ],
+   "ok": "Toda la página pasa a ser de cliente",
+   "bien": "Correcto. La página debe seguir siendo de servidor y solo la pieza interactiva va al cliente.",
+   "mal": "No. Mira la tabla de errores típicos y la lista de revisión.",
+   "repaso": "Errores típicos"
+  }
+ ],
+ "leccion5": [
+  {
+   "p": "Con el modelo actual, ¿una petición con fetch se guarda en caché por defecto?",
+   "ops": [
+    "Sí, siempre",
+    "No"
+   ],
+   "ok": "No",
+   "bien": "Correcto. La documentación lo dice: fetch no se guarda en caché por defecto.",
+   "mal": "No. Repasa la primera frase de la regla actual de la caché.",
+   "repaso": "La regla actual de la caché"
+  },
+  {
+   "p": "Un dato es igual para todos y cambia poco. ¿Qué camino eliges?",
+   "ops": [
+    "'use cache'",
+    "<Suspense>"
+   ],
+   "ok": "'use cache'",
+   "bien": "Correcto. Se guarda y entra en la parte ya preparada de la página.",
+   "mal": "No. Mira la tabla de los dos caminos: ¿cuál es para datos iguales para todos?",
+   "repaso": "La regla actual de la caché"
+  },
+  {
+   "p": "¿Qué ve la persona cuando un dato está dentro de <Suspense>?",
+   "ops": [
+    "Una página en blanco hasta que todo llega",
+    "La página al instante con un texto de espera, y el dato después",
+    "Un error"
+   ],
+   "ok": "La página al instante con un texto de espera, y el dato después",
+   "bien": "Correcto. El resto se envía de inmediato y el dato llega cuando está listo.",
+   "mal": "No. Repasa qué se envía de inmediato en el ejemplo del blog.",
+   "repaso": "Camino 2"
+  }
+ ],
+ "leccion5-2": [
+  {
+   "p": "¿Cuál de estos datos solo se conoce al llegar la visita?",
+   "ops": [
+    "cookies()",
+    "Un título fijo",
+    "El nombre del sitio"
+   ],
+   "ok": "cookies()",
+   "bien": "Correcto. cookies(), headers(), searchParams y params dependen de quién visita.",
+   "mal": "No. Busca la lista de cosas que dependen de quién visita.",
+   "repaso": "Datos que solo existen"
+  },
+  {
+   "p": "¿Por qué no se guarda con 'use cache' normal algo distinto para cada persona?",
+   "ops": [
+    "Porque otra persona podría verlo",
+    "Porque ocupa mucha memoria",
+    "Porque Next.js lo borra enseguida"
+   ],
+   "ok": "Porque otra persona podría verlo",
+   "bien": "Correcto. Lo guardado se comparte. Para esos casos hay variantes como 'use cache: private'.",
+   "mal": "No. Lee el aviso de «Cuidado» de esa sección.",
+   "repaso": "Datos que solo existen"
+  },
+  {
+   "p": "¿Dónde miras si tu proyecto usa Cache Components?",
+   "ops": [
+    "En next.config.ts, si dice cacheComponents: true",
+    "En package.json",
+    "En app/page.tsx"
+   ],
+   "ok": "En next.config.ts, si dice cacheComponents: true",
+   "bien": "Correcto. Si no lo dice, el proyecto usa el modelo anterior y las reglas son otras.",
+   "mal": "No. Repasa la sección sobre proyectos sin Cache Components.",
+   "repaso": "Si tu proyecto no tiene Cache Components"
+  }
+ ],
+ "leccion6": [
+  {
+   "p": "¿Qué marca una función como Server Function?",
+   "ops": [
+    "'use server'",
+    "'use client'",
+    "'use cache'"
+   ],
+   "ok": "'use server'",
+   "bien": "Correcto. Al inicio del archivo, convierte todas sus funciones exportadas en Server Functions.",
+   "mal": "No. Repasa con qué se marca una función que corre en el servidor.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "El formulario ya tiene required. ¿Hace falta validar en la Server Action?",
+   "ops": [
+    "No, el navegador ya lo valida",
+    "Sí, porque la función se puede llamar directamente sin pasar por el formulario"
+   ],
+   "ok": "Sí, porque la función se puede llamar directamente sin pasar por el formulario",
+   "bien": "Correcto. Es una puerta a la calle: valida todo y comprueba quién llama.",
+   "mal": "No. Repasa la regla de seguridad: ¿se puede llamar sin tu formulario?",
+   "repaso": "La regla de seguridad"
+  },
+  {
+   "p": "¿Por qué va redirect al final?",
+   "ops": [
+    "Porque nada de lo que sigue a redirect se ejecuta",
+    "Porque es más lento",
+    "Porque borra la caché"
+   ],
+   "ok": "Porque nada de lo que sigue a redirect se ejecuta",
+   "bien": "Correcto. Por eso se invalida la caché antes de redirect.",
+   "mal": "No. Repasa qué pasa con el código que va después de redirect.",
+   "repaso": "Después de guardar"
+  }
+ ],
+ "leccion6-2": [
+  {
+   "p": "En el ejemplo completo, ¿qué archivo comprueba el título y el texto sin usar Next.js?",
+   "ops": [
+    "lib/validar.ts",
+    "app/notas/acciones.ts",
+    "app/notas/nueva/formulario.tsx"
+   ],
+   "ok": "lib/validar.ts",
+   "bien": "Correcto. La acción lo usa para validar, y el formulario muestra los errores.",
+   "mal": "No. Repasa la lista de los tres archivos del ejemplo completo.",
+   "repaso": "El ejemplo completo"
+  },
+  {
+   "p": "Al revisar la acción, ¿cuál debe ser su primer parámetro si se usa useActionState?",
+   "ops": [
+    "El estado anterior",
+    "El formData",
+    "La dirección de la página"
+   ],
+   "ok": "El estado anterior",
+   "bien": "Correcto. Con useActionState la acción recibe el estado anterior al principio.",
+   "mal": "No. Mira la lista de revisión: hay una pregunta sobre el primer parámetro.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Cómo compruebas que la validación está de verdad en el servidor?",
+   "ops": [
+    "Le quitas required al campo y envías vacío: debe salir el error",
+    "Miras si el botón cambia de color",
+    "Recargas la página"
+   ],
+   "ok": "Le quitas required al campo y envías vacío: debe salir el error",
+   "bien": "Correcto. Sin la ayuda del navegador, solo el servidor puede rechazar el envío.",
+   "mal": "No. Repasa el primer punto de la lista de revisión.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion7": [
+  {
+   "p": "Otro programa, como una app móvil, necesita pedir datos a tu aplicación. ¿Qué usas?",
+   "ops": [
+    "Un route handler",
+    "Una Server Action",
+    "Un layout"
+   ],
+   "ok": "Un route handler",
+   "bien": "Correcto. Para que te llamen desde fuera, un route handler; para tus formularios, Server Actions.",
+   "mal": "No. Repasa para qué sirve cada uno en la Parte A.",
+   "repaso": "Parte A"
+  },
+  {
+   "p": "¿Puede haber route.ts y page.tsx en la misma carpeta?",
+   "ops": [
+    "Sí",
+    "No"
+   ],
+   "ok": "No",
+   "bien": "Correcto. Por eso los route handlers se suelen poner bajo app/api/.",
+   "mal": "No. Repasa las reglas del ejemplo mínimo de route handlers.",
+   "repaso": "Parte A"
+  },
+  {
+   "p": "¿Qué hace la clase de Tailwind md:flex?",
+   "ops": [
+    "Pone flex solo en pantallas medianas o más grandes",
+    "Pone el texto en tamaño mediano",
+    "Pone flex solo en celulares"
+   ],
+   "ok": "Pone flex solo en pantallas medianas o más grandes",
+   "bien": "Correcto. El prefijo md: aplica la clase desde pantallas medianas.",
+   "mal": "No. Busca md:flex en la tabla de clases.",
+   "repaso": "Parte B"
+  }
+ ],
+ "leccion7-2": [
+  {
+   "p": "¿Qué pregunta responde la autorización?",
+   "ops": [
+    "¿Quién eres?",
+    "¿Puedes hacer esto?",
+    "¿Sigues siendo tú?"
+   ],
+   "ok": "¿Puedes hacer esto?",
+   "bien": "Correcto. La autenticación responde «¿quién eres?» y la sesión «¿sigues siendo tú?».",
+   "mal": "No. Repasa la tabla de las tres palabras.",
+   "repaso": "Tres palabras"
+  },
+  {
+   "p": "¿Basta con proxy.ts para proteger los datos?",
+   "ops": [
+    "Sí, es suficiente",
+    "No, la comprobación real va junto a los datos"
+   ],
+   "ok": "No, la comprobación real va junto a los datos",
+   "bien": "Correcto. proxy.ts redirige rápido, pero hay que comprobar al leer datos, en cada Server Action y en cada route handler.",
+   "mal": "No. Repasa qué dice la lección sobre proxy.ts.",
+   "repaso": "Dónde se comprueba"
+  },
+  {
+   "p": "¿Ocultar un botón protege una acción?",
+   "ops": [
+    "Sí",
+    "No, la dirección sigue existiendo"
+   ],
+   "ok": "No, la dirección sigue existiendo",
+   "bien": "Correcto. Ocultar un botón no es seguridad.",
+   "mal": "No. Lee la última frase de la Parte C.",
+   "repaso": "Dónde se comprueba"
+  }
+ ],
+ "leccion7-3": [
+  {
+   "p": "Para la parte de autenticación, ¿qué le pides al agente?",
+   "ops": [
+    "Un plan, sin código",
+    "El código completo del inicio de sesión",
+    "Que instale una biblioteca"
+   ],
+   "ok": "Un plan, sin código",
+   "bien": "Correcto. Le pides dos formas, con archivos, dónde se comprueba el permiso y riesgos.",
+   "mal": "No. Repasa el segundo pedido de esta sección.",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "El agente usó updateTag dentro de un route handler. ¿Está bien?",
+   "ops": [
+    "Sí",
+    "No, ahí va revalidateTag"
+   ],
+   "ok": "No, ahí va revalidateTag",
+   "bien": "Correcto. updateTag solo vale en Server Actions.",
+   "mal": "No. Mira la lista de revisión: hay un punto sobre updateTag.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Qué debe responder el POST si le envías un cuerpo que no es JSON?",
+   "ops": [
+    "Un error 500",
+    "Un error controlado, no un 500"
+   ],
+   "ok": "Un error controlado, no un 500",
+   "bien": "Correcto. Un 500 indica que el código no esperaba ese caso.",
+   "mal": "No. Repasa la lista de revisión de los route handlers.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion8": [
+  {
+   "p": "¿Para qué sirven las pruebas cuando el agente escribe el código?",
+   "ops": [
+    "Te dicen si el último cambio rompió algo",
+    "Hacen que el código cargue más rápido",
+    "Reemplazan a npm run build"
+   ],
+   "ok": "Te dicen si el último cambio rompió algo",
+   "bien": "Correcto. Son tu red de seguridad.",
+   "mal": "No. Repasa qué es una prueba en la Parte A.",
+   "repaso": "Parte A"
+  },
+  {
+   "p": "¿Qué es lo más fácil y útil de probar con Vitest?",
+   "ops": [
+    "Funciones sin Next.js, como validar",
+    "Componentes de servidor async",
+    "El recorrido completo en un navegador"
+   ],
+   "ok": "Funciones sin Next.js, como validar",
+   "bien": "Correcto. Por eso conviene sacar la lógica a funciones simples en lib/.",
+   "mal": "No. Mira la tabla «Qué probar y con qué».",
+   "repaso": "Parte A"
+  },
+  {
+   "p": "Según la guía, ¿Vitest admite componentes de servidor async?",
+   "ops": [
+    "Sí",
+    "Todavía no"
+   ],
+   "ok": "Todavía no",
+   "bien": "Correcto. Para esos se usan pruebas de extremo a extremo.",
+   "mal": "No. Busca esa fila en la tabla de qué probar.",
+   "repaso": "Parte A"
+  }
+ ],
+ "leccion8-2": [
+  {
+   "p": "¿Qué tres órdenes ejecutas antes de desplegar?",
+   "ops": [
+    "npm run lint, npm run test y npm run build",
+    "npm run dev, npm install y git push",
+    "npx create-next-app y npm run start"
+   ],
+   "ok": "npm run lint, npm run test y npm run build",
+   "bien": "Correcto. Si npm run build falla en tu equipo, fallará en el servidor.",
+   "mal": "No. Repasa lo que se hace siempre antes de desplegar.",
+   "repaso": "Parte B"
+  },
+  {
+   "p": "Cambias una variable NEXT_PUBLIC_ en el servidor. ¿Qué hace falta?",
+   "ops": [
+    "Nada, se aplica sola",
+    "Volver a construir"
+   ],
+   "ok": "Volver a construir",
+   "bien": "Correcto. Las NEXT_PUBLIC_ se fijan al construir.",
+   "mal": "No. Repasa la lista de lo que cambia al salir de tu equipo.",
+   "repaso": "Lo que cambia al salir"
+  },
+  {
+   "p": "¿Por qué datos/notas.json no sirve en un contenedor o plataforma?",
+   "ops": [
+    "Porque el disco puede no conservarse al reiniciar",
+    "Porque JSON no se admite",
+    "Porque es muy grande"
+   ],
+   "ok": "Porque el disco puede no conservarse al reiniciar",
+   "bien": "Correcto. Lo escrito en archivos puede perderse; usa una base de datos.",
+   "mal": "No. Repasa qué pasa con el disco al salir de tu equipo.",
+   "repaso": "Lo que cambia al salir"
+  }
+ ],
+ "leccion8-3": [
+  {
+   "p": "Una prueba falla. ¿Qué le pides al agente?",
+   "ops": [
+    "Que cambie la prueba para que pase",
+    "Que no cambie la prueba y explique la causa"
+   ],
+   "ok": "Que no cambie la prueba y explique la causa",
+   "bien": "Correcto. Cambiar la prueba para que pase esconde el error.",
+   "mal": "No. Repasa el primer pedido de esta sección.",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "¿Cómo sabes que tus pruebas sirven de verdad?",
+   "ops": [
+    "Rompes validar.ts a propósito y alguna prueba falla",
+    "Todas pasan siempre",
+    "El agente dice que pasan"
+   ],
+   "ok": "Rompes validar.ts a propósito y alguna prueba falla",
+   "bien": "Correcto. Si ninguna falla al romper el código, no sirven.",
+   "mal": "No. Repasa la lista de revisión.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Cuál es una condición del proyecto final?",
+   "ops": [
+    "Al menos tres rutas, una de ellas dinámica",
+    "Usar una base de datos en la nube",
+    "No usar componentes de cliente"
+   ],
+   "ok": "Al menos tres rutas, una de ellas dinámica",
+   "bien": "Correcto. También pide layout con menú, formulario con Server Action, tres pruebas y build sin errores.",
+   "mal": "No. Repasa la lista de condiciones del proyecto final.",
+   "repaso": "Proyecto final"
+  }
+ ]
+}

@@ -61,6 +61,8 @@ function Saludo({ nombre }) {
 
 Las props van de arriba hacia abajo: del componente que contiene al contenido. El que las recibe no las cambia.
 
+<!-- capitulo -->
+
 ## Estado
 
 El **estado** es un dato que el componente recuerda y que puede cambiar. Cuando cambia, React vuelve a dibujar.

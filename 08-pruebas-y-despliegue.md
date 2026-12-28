@@ -53,6 +53,8 @@ Se lee así: «espero que `errores.titulo` exista».
 
 Consecuencia práctica: **saca la lógica a funciones simples** en `lib/`. Lo que no depende de Next.js se prueba en segundos.
 
+<!-- capitulo -->
+
 ## Parte B: despliegue
 
 ### Qué es
@@ -119,6 +121,8 @@ Antes de elegir, mira en la documentación qué funciones admite cada una.
 - **El disco puede no conservarse.** En contenedores y plataformas, lo que escribes en archivos puede perderse al reiniciar. El `datos/notas.json` del curso solo sirve para practicar: usa una base de datos.
 - **Varias copias del servidor.** La caché vive en la memoria y el disco de cada copia. Con más de una, hay que configurar una caché compartida. Mira la guía de alojamiento propio.
 - **Actualizaciones de seguridad.** Next.js publica correcciones de seguridad con frecuencia. Actualiza con `npx next upgrade` y vuelve a desplegar.
+
+<!-- capitulo -->
 
 ## Pídeselo al agente
 

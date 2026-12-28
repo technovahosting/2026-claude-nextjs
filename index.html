@@ -231,14 +231,24 @@ textarea { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
   </div>
   <div class="enlaces">
   <a href="#inicio">Inicio</a>
-  <a href="#leccion1">1 · Por qué y lo justo de React</a>
-  <a href="#leccion2">2 · Crear el proyecto</a>
-  <a href="#leccion3">3 · App Router</a>
-  <a href="#leccion4">4 · Servidor y cliente</a>
-  <a href="#leccion5">5 · Datos y caché</a>
-  <a href="#leccion6">6 · Acciones y formularios</a>
-  <a href="#leccion7">7 · Rutas, estilos y acceso</a>
-  <a href="#leccion8">8 · Pruebas y despliegue</a>
+  <a href="#leccion1">1 · Por qué y lo justo de React (1/2)</a>
+  <a href="#leccion1-2">1 · Por qué y lo justo de React (2/2)</a>
+  <a href="#leccion2">2 · Crear el proyecto (1/2)</a>
+  <a href="#leccion2-2">2 · Crear el proyecto (2/2)</a>
+  <a href="#leccion3">3 · App Router (1/2)</a>
+  <a href="#leccion3-2">3 · App Router (2/2)</a>
+  <a href="#leccion4">4 · Servidor y cliente (1/2)</a>
+  <a href="#leccion4-2">4 · Servidor y cliente (2/2)</a>
+  <a href="#leccion5">5 · Datos y caché (1/2)</a>
+  <a href="#leccion5-2">5 · Datos y caché (2/2)</a>
+  <a href="#leccion6">6 · Acciones y formularios (1/2)</a>
+  <a href="#leccion6-2">6 · Acciones y formularios (2/2)</a>
+  <a href="#leccion7">7 · Rutas, estilos y acceso (1/3)</a>
+  <a href="#leccion7-2">7 · Rutas, estilos y acceso (2/3)</a>
+  <a href="#leccion7-3">7 · Rutas, estilos y acceso (3/3)</a>
+  <a href="#leccion8">8 · Pruebas y despliegue (1/3)</a>
+  <a href="#leccion8-2">8 · Pruebas y despliegue (2/3)</a>
+  <a href="#leccion8-3">8 · Pruebas y despliegue (3/3)</a>
   <a href="#ruta">Ruta semana a semana</a>
   <a href="#chuleta">Chuleta</a>
   <a href="#ejercicios">Ejercicios</a>
@@ -258,6 +268,9 @@ No hace falta saber TypeScript: se explica lo mínimo cuando aparece.</p>
 <h2>Leerlo como página</h2>
 <p>Abre <code>index.html</code> en el navegador. Tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
 música de fondo opcional y un temporizador de estudio. Funciona sin internet.</p>
+<p>Cada lección está partida en <strong>capítulos de unos 4 minutos</strong>. Cada capítulo se puede escuchar con voz grabada
+y termina con un examen de 3 preguntas: el siguiente capítulo se abre al acertarlas todas. Si fallas, el botón
+«Repasar» te lleva a la parte que lo explica.</p>
 <h2>La idea en una frase</h2>
 <p>Next.js es un marco de trabajo para hacer sitios y aplicaciones web con React.
 Las páginas se arman <strong>en el servidor</strong> y solo se envía al navegador el JavaScript que hace falta.</p>
@@ -479,6 +492,9 @@ El código de <code>ejercicios/</code> todavía no se ejecutó dentro de un proy
 </section>
 <section id="leccion1">
 <h1>1. Por qué Next.js y lo justo de React</h1>
+<p class="cap-info">Capítulo 1 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <h2>Por qué aprenderlo ahora</h2>
 <p>Tres razones, las tres comprobadas en el sitio oficial en diciembre de 2026.</p>
@@ -520,6 +536,21 @@ Next.js usa React para dibujar y le agrega lo demás: rutas, servidor, datos.</p
 &lt;Saludo nombre=&quot;Ana&quot; /&gt;
 </code></pre>
 <p>Las props van de arriba hacia abajo: del componente que contiene al contenido. El que las recibe no las cambia.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion1" data-sigue="leccion1-2" data-titulo="1 · Por qué y lo justo de React (2/2)">
+<div class="pregunta" data-correcta="Para que el agente lea la documentación de esa misma versión" data-opciones="Para que el agente lea la documentación de esa misma versión|Para que la página cargue más rápido|Para no necesitar internet nunca" data-bien="Correcto. Así el agente lee la documentación correcta y no escribe código viejo de memoria." data-mal="No. Piensa en el agente: ¿qué pasa si escribe Next.js de memoria?" data-repaso="Por qué aprenderlo ahora"><p><strong>Pregunta 1:</strong> ¿Por qué un proyecto nuevo de Next.js trae la documentación dentro de node_modules?</p></div>
+<div class="pregunta" data-correcta="Next.js usa React para dibujar y le agrega rutas, servidor y datos" data-opciones="Next.js usa React para dibujar y le agrega rutas, servidor y datos|React usa Next.js para dibujar|Son lo mismo con dos nombres" data-bien="Correcto. React construye la pantalla con componentes; Next.js añade lo demás." data-mal="No. Repasa quién dibuja y quién agrega rutas, servidor y datos." data-repaso="Qué es React"><p><strong>Pregunta 2:</strong> ¿Qué relación hay entre React y Next.js?</p></div>
+<div class="pregunta" data-correcta="No, las props bajan de quien lo usa y el que las recibe no las cambia" data-opciones="Sí, cuando quiera|No, las props bajan de quien lo usa y el que las recibe no las cambia|Solo si su nombre empieza con mayúscula" data-bien="Correcto. Las props van de arriba hacia abajo, como los atributos de HTML, y no se cambian." data-mal="No. Piensa en hacia dónde van las props y quién las decide." data-repaso="Props"><p><strong>Pregunta 3:</strong> Un componente recibe la prop nombre. ¿Puede cambiarla él mismo?</p></div>
+</div>
+</section>
+<section id="leccion1-2">
+<h1>1. Por qué Next.js y lo justo de React <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 2 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Estado</h2>
 <p>El <strong>estado</strong> es un dato que el componente recuerda y que puede cambiar. Cuando cambia, React vuelve a dibujar.
 Se crea con <code>useState</code>.</p>
@@ -593,9 +624,18 @@ No me des la respuesta hasta que yo conteste. Si fallo, explícame con un ejempl
 <li>Sabes decir por qué <code>cuenta = cuenta + 1</code> no funciona y <code>setCuenta(cuenta + 1)</code> sí.</li>
 </ul>
 <p>Siguiente: <a href="#leccion2">2. Crear el proyecto con el agente</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion1-2" data-sigue="leccion2" data-titulo="2 · Crear el proyecto (1/2)">
+<div class="pregunta" data-correcta="Porque setCuenta es la única forma de cambiar el estado y avisar a React" data-opciones="Porque setCuenta es la única forma de cambiar el estado y avisar a React|Porque falta un punto y coma|Porque cuenta es un texto" data-bien="Correcto. Al llamar a setCuenta, React sabe que el dato cambió y vuelve a dibujar." data-mal="No. Repasa cuál es la única forma de cambiar el valor que crea useState." data-repaso="Estado"><p><strong>Pregunta 1:</strong> ¿Por qué no funciona escribir cuenta = cuenta + 1?</p></div>
+<div class="pregunta" data-correcta="Siempre al inicio del componente" data-opciones="Dentro de un if, cuando haga falta|Siempre al inicio del componente|Fuera de cualquier componente" data-bien="Correcto. Los hooks se llaman al inicio del componente, nunca dentro de un if." data-mal="No. La lección dice dónde se llaman y dónde nunca." data-repaso="Estado"><p><strong>Pregunta 2:</strong> ¿Dónde se llama a un hook como useState?</p></div>
+<div class="pregunta" data-correcta="Una key única" data-opciones="Una key única|Un className|Un useState propio" data-bien="Correcto. Cada elemento de la lista lleva una key única, por ejemplo el id de la nota." data-mal="No. Mira el ejemplo de la lista: hay un atributo que va en cada li." data-repaso="Listas y condiciones"><p><strong>Pregunta 3:</strong> Al mostrar una lista con map, ¿qué necesita cada elemento?</p></div>
+</div>
 </section>
 <section id="leccion2">
 <h1>2. Crear el proyecto con el agente</h1>
+<p class="cap-info">Capítulo 3 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <h2>Qué es</h2>
 <p><code>create-next-app</code> es el programa oficial que crea un proyecto de Next.js listo para usar.
@@ -751,6 +791,21 @@ npm run dev
 </tbody>
 </table></div>
 <p>Para detener el servidor: <code>Ctrl + C</code> en la terminal.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion2" data-sigue="leccion2-2" data-titulo="2 · Crear el proyecto (2/2)">
+<div class="pregunta" data-correcta="Acepta las opciones recomendadas sin preguntar" data-opciones="Acepta las opciones recomendadas sin preguntar|Borra el proyecto anterior|Sube el proyecto a internet" data-bien="Correcto. Sin --yes, el programa pregunta cada opción." data-mal="No. Repasa qué pasa si ejecutas la orden sin --yes." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 1:</strong> ¿Qué hace la opción --yes de create-next-app?</p></div>
+<div class="pregunta" data-correcta="Desde la raíz del proyecto" data-opciones="Desde la raíz del proyecto|Desde internet|Desde la carpeta node_modules" data-bien="Correcto. El alias @/ apunta a la raíz del proyecto." data-mal="No. Busca «Alias de importación» en la tabla de opciones." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 2:</strong> ¿Qué significa @/lib/notas en un import?</p></div>
+<div class="pregunta" data-correcta="No las editas ni las subes a git" data-opciones="Las editas a mano y las subes a git|No las editas ni las subes a git|Las borras después de cada cambio" data-bien="Correcto. Una tiene dependencias descargadas y la otra archivos generados." data-mal="No. Mira qué dice la tabla de carpetas sobre esas dos." data-repaso="Qué carpetas quedan"><p><strong>Pregunta 3:</strong> ¿Qué haces con las carpetas node_modules/ y .next/?</p></div>
+</div>
+</section>
+<section id="leccion2-2">
+<h1>2. Crear el proyecto con el agente <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 4 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Qué dice AGENTS.md</h2>
 <p>El archivo que crea <code>create-next-app</code> le dice al agente, en resumen:</p>
 <ul>
@@ -815,9 +870,18 @@ Quita lo que sobre. No toques otros archivos. Dime qué guía de node_modules/ne
 <li>Hiciste un pedido con las cuatro partes y revisaste el cambio con <code>git diff</code>.</li>
 </ul>
 <p>Siguiente: <a href="#leccion3">3. App Router: páginas y layouts</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion2-2" data-sigue="leccion3" data-titulo="3 · App Router (1/2)">
+<div class="pregunta" data-correcta="Porque el modelo aprendió con código viejo y sin esa regla escribe Next.js antiguo" data-opciones="Porque el modelo aprendió con código viejo y sin esa regla escribe Next.js antiguo|Porque así el código ocupa menos|Porque Next.js no funciona sin ese archivo" data-bien="Correcto. Un modelo aprendió con código de hace meses o años; la regla lo obliga a leer la versión actual." data-mal="No. Piensa en con qué código aprendió el modelo de lenguaje." data-repaso="Qué dice AGENTS.md"><p><strong>Pregunta 1:</strong> ¿Por qué importa la regla de AGENTS.md de leer la documentación antes de escribir código?</p></div>
+<div class="pregunta" data-correcta="CLAUDE.md" data-opciones="CLAUDE.md|package.json|next.config.ts" data-bien="Correcto. Si no existe, creas uno que remita a AGENTS.md y añades tus reglas." data-mal="No. Repasa la parte sobre Claude Code dentro de la sección de AGENTS.md." data-repaso="Qué dice AGENTS.md"><p><strong>Pregunta 2:</strong> ¿Qué archivo lee Claude Code para sus instrucciones?</p></div>
+<div class="pregunta" data-correcta="Crea /contacto con un título y un párrafo, solo en app/contacto/page.tsx, sin instalar nada, y debe verse en localhost:3000/contacto" data-opciones="Hazme una página de contacto bonita|Crea /contacto con un título y un párrafo, solo en app/contacto/page.tsx, sin instalar nada, y debe verse en localhost:3000/contacto" data-bien="Correcto. Dice qué quieres, dónde, los límites y cómo sabrás que está bien." data-mal="No. Un buen pedido tiene cuatro partes. Cuenta cuántas tiene cada opción." data-repaso="Cómo pedirle algo al agente"><p><strong>Pregunta 3:</strong> ¿Cuál de estos es un buen pedido al agente?</p></div>
+</div>
 </section>
 <section id="leccion3">
 <h1>3. App Router: páginas y layouts</h1>
+<p class="cap-info">Capítulo 5 de 18. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <h2>Qué es</h2>
 <p>El <strong>App Router</strong> es la forma en que Next.js decide qué mostrar en cada dirección.
@@ -927,6 +991,21 @@ export default function LayoutNotas({
 </code></pre>
 <p>Con <code>&lt;Link&gt;</code> el cambio de página es rápido: no se recarga todo el sitio.
 Para enlaces a otros sitios, sigue usando <code>&lt;a&gt;</code>.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion3" data-sigue="leccion3-2" data-titulo="3 · App Router (2/2)">
+<div class="pregunta" data-correcta="app/notas/nueva/page.tsx" data-opciones="app/notas/nueva/page.tsx|app/notas-nueva.tsx|app/notas/page.tsx" data-bien="Correcto. Las carpetas dentro de app/ son las rutas, y page.tsx es lo que se ve." data-mal="No. Recuerda la regla: las carpetas dentro de app/ son las rutas." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Qué archivo atiende la dirección /notas/nueva?</p></div>
+<div class="pregunta" data-correcta="La página que toca mostrar" data-opciones="La página que toca mostrar|La lista de subcarpetas|El menú del sitio" data-bien="Correcto. El layout la recibe como prop y decide dónde ponerla." data-mal="No. Repasa el ejemplo del layout raíz y qué recibe como prop." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 2:</strong> ¿Qué es children en un layout?</p></div>
+<div class="pregunta" data-correcta="Porque con Link no se recarga todo el sitio y el cambio es rápido" data-opciones="Porque con Link no se recarga todo el sitio y el cambio es rápido|Porque a está prohibido en Next.js|Porque Link funciona sin servidor" data-bien="Correcto. Para enlaces a otros sitios sigues usando a." data-mal="No. Piensa en qué pasa con el resto del sitio al cambiar de página." data-repaso="Enlaces"><p><strong>Pregunta 3:</strong> ¿Por qué se usa Link y no a para ir a otra página del mismo sitio?</p></div>
+</div>
+</section>
+<section id="leccion3-2">
+<h1>3. App Router: páginas y layouts <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 6 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Rutas dinámicas</h2>
 <p>Una carpeta entre corchetes captura un trozo de la dirección. <code>app/notas/[id]/page.tsx</code> responde a <code>/notas/a1</code>.</p>
 <p>El valor llega en la prop <code>params</code>. <strong>Es una promesa</strong>: hay que esperarla con <code>await</code>.</p>
@@ -978,9 +1057,18 @@ No instales nada. No agregues estilos todavía. Dime qué archivos creaste y cu�
 <li>Creas una ruta dinámica y lees su parámetro con <code>await</code>.</li>
 </ul>
 <p>Siguiente: <a href="#leccion4">4. Servidor y cliente</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion3-2" data-sigue="leccion4" data-titulo="4 · Servidor y cliente (1/2)">
+<div class="pregunta" data-correcta="/notas/a1, /notas/42 o cualquier otro valor" data-opciones="Solo /notas/id|/notas/a1, /notas/42 o cualquier otro valor|Ninguna, los corchetes la ocultan" data-bien="Correcto. La carpeta entre corchetes captura ese trozo de la dirección." data-mal="No. Repasa qué hacen los corchetes en el nombre de una carpeta." data-repaso="Rutas dinámicas"><p><strong>Pregunta 1:</strong> ¿Qué dirección atiende la carpeta app/notas/[id]?</p></div>
+<div class="pregunta" data-correcta="const { id } = await params" data-opciones="const { id } = await params|params.id, sin nada más|Con useState" data-bien="Correcto. params es una promesa y hay que esperarla con await. params.id directo es código antiguo." data-mal="No. La lección dice qué es params y qué hay que hacer con eso." data-repaso="Rutas dinámicas"><p><strong>Pregunta 2:</strong> ¿Cómo se lee hoy el valor id de params?</p></div>
+<div class="pregunta" data-correcta="Que es código antiguo" data-opciones="Que es código antiguo|Que es la forma más moderna|Que la ruta no es dinámica" data-bien="Correcto. Así era antes; hoy params es una promesa." data-mal="No. Repasa la lista de revisión: habla justo de esto." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> Al revisar al agente, ves params.id sin await. ¿Qué significa?</p></div>
+</div>
 </section>
 <section id="leccion4">
 <h1>4. Servidor y cliente</h1>
+<p class="cap-info">Capítulo 7 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <p>Esta es la idea más importante del curso. Léela despacio.</p>
 <h2>Qué es</h2>
@@ -1045,6 +1133,21 @@ Por eso se pone lo más abajo posible: en el botón, no en la página entera.</p
 </ol>
 <p>Para la tercera regla existe el paquete <code>server-only</code>. Se escribe <code>import 'server-only'</code> en el archivo que nunca debe llegar al cliente.
 Si alguien lo importa desde un componente de cliente, la construcción falla con un error claro.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion4" data-sigue="leccion4-2" data-titulo="4 · Servidor y cliente (2/2)">
+<div class="pregunta" data-correcta="De servidor" data-opciones="De servidor|De cliente|Ninguna de las dos" data-bien="Correcto. El de servidor es la clase por defecto; para el de cliente escribes &#x27;use client&#x27;." data-mal="No. Repasa cuál de las dos clases es la que viene por defecto." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> Si no escribes nada especial, ¿qué clase de componente es?</p></div>
+<div class="pregunta" data-correcta="De cliente" data-opciones="De servidor|De cliente" data-bien="Correcto. El estado y los eventos necesitan un componente de cliente." data-mal="No. Mira la lista de cuándo usar cada uno: ¿dónde aparece useState?" data-repaso="Cuándo usar cada uno"><p><strong>Pregunta 2:</strong> Necesitas un botón que cuente clics con useState. ¿Qué clase de componente es?</p></div>
+<div class="pregunta" data-correcta="Porque todo lo que importa ese archivo pasa también al cliente" data-opciones="Porque todo lo que importa ese archivo pasa también al cliente|Porque si no, el botón no se ve|Porque solo se permite un archivo de cliente" data-bien="Correcto. &#x27;use client&#x27; marca una frontera; cuanto más abajo, menos JavaScript va al navegador." data-mal="No. Repasa qué pasa con lo que importa un archivo que tiene &#x27;use client&#x27;." data-repaso="La frontera"><p><strong>Pregunta 3:</strong> ¿Por qué &#x27;use client&#x27; se pone lo más abajo posible, en el botón y no en la página?</p></div>
+</div>
+</section>
+<section id="leccion4-2">
+<h1>4. Servidor y cliente <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 8 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Variables de entorno</h2>
 <p>Las claves se guardan en un archivo <code>.env.local</code>, que no se sube a git.</p>
 <ul>
@@ -1109,9 +1212,18 @@ Al terminar, dime qué archivos son de cliente y por qué.</p>
 <li>Reconoces el error de <code>useState</code> sin <code>'use client'</code> y lo arreglas sin ayuda.</li>
 </ul>
 <p>Siguiente: <a href="#leccion5">5. Datos y caché</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion4-2" data-sigue="leccion5" data-titulo="5 · Datos y caché (1/2)">
+<div class="pregunta" data-correcta="Copiada dentro del JavaScript del navegador" data-opciones="Solo en el servidor|Copiada dentro del JavaScript del navegador|En git" data-bien="Correcto. Por eso nunca se pone un secreto en una variable NEXT_PUBLIC_." data-mal="No. Repasa la diferencia entre una variable normal y una NEXT_PUBLIC_." data-repaso="Variables de entorno"><p><strong>Pregunta 1:</strong> ¿Dónde termina una variable de entorno que empieza con NEXT_PUBLIC_?</p></div>
+<div class="pregunta" data-correcta="Falta &#x27;use client&#x27; en ese archivo" data-opciones="Falta &#x27;use client&#x27; en ese archivo|Falta un archivo .env.local|La página no tiene layout" data-bien="Correcto. useState solo funciona en un componente de cliente." data-mal="No. Busca ese síntoma en la tabla de errores típicos." data-repaso="Errores típicos"><p><strong>Pregunta 2:</strong> Sale un error al usar useState. ¿Cuál es la causa probable?</p></div>
+<div class="pregunta" data-correcta="Toda la página pasa a ser de cliente" data-opciones="Ninguno, es lo recomendado|Toda la página pasa a ser de cliente" data-bien="Correcto. La página debe seguir siendo de servidor y solo la pieza interactiva va al cliente." data-mal="No. Mira la tabla de errores típicos y la lista de revisión." data-repaso="Errores típicos"><p><strong>Pregunta 3:</strong> El agente puso &#x27;use client&#x27; en app/page.tsx «para que funcione». ¿Qué problema tiene?</p></div>
+</div>
 </section>
 <section id="leccion5">
 <h1>5. Datos y caché</h1>
+<p class="cap-info">Capítulo 9 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <p>Aquí es donde más cambió Next.js. Casi todo tutorial anterior a la versión 16 explica otro modelo.</p>
 <h2>Qué es</h2>
@@ -1197,6 +1309,21 @@ export default function Page() {
 <p><code>UltimasEntradas</code> es un componente <code>async</code> que lee datos sin caché.
 El título y el texto «Cargando entradas…» se envían de inmediato. La lista llega cuando está lista.</p>
 <p>Un archivo <code>loading.tsx</code> hace lo mismo para la página entera: Next.js la envuelve en un <code>&lt;Suspense&gt;</code> por ti.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion5" data-sigue="leccion5-2" data-titulo="5 · Datos y caché (2/2)">
+<div class="pregunta" data-correcta="No" data-opciones="Sí, siempre|No" data-bien="Correcto. La documentación lo dice: fetch no se guarda en caché por defecto." data-mal="No. Repasa la primera frase de la regla actual de la caché." data-repaso="La regla actual de la caché"><p><strong>Pregunta 1:</strong> Con el modelo actual, ¿una petición con fetch se guarda en caché por defecto?</p></div>
+<div class="pregunta" data-correcta="&#x27;use cache&#x27;" data-opciones="&#x27;use cache&#x27;|&lt;Suspense&gt;" data-bien="Correcto. Se guarda y entra en la parte ya preparada de la página." data-mal="No. Mira la tabla de los dos caminos: ¿cuál es para datos iguales para todos?" data-repaso="La regla actual de la caché"><p><strong>Pregunta 2:</strong> Un dato es igual para todos y cambia poco. ¿Qué camino eliges?</p></div>
+<div class="pregunta" data-correcta="La página al instante con un texto de espera, y el dato después" data-opciones="Una página en blanco hasta que todo llega|La página al instante con un texto de espera, y el dato después|Un error" data-bien="Correcto. El resto se envía de inmediato y el dato llega cuando está listo." data-mal="No. Repasa qué se envía de inmediato en el ejemplo del blog." data-repaso="Camino 2"><p><strong>Pregunta 3:</strong> ¿Qué ve la persona cuando un dato está dentro de &lt;Suspense&gt;?</p></div>
+</div>
+</section>
+<section id="leccion5-2">
+<h1>5. Datos y caché <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 10 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Datos que solo existen al llegar la visita</h2>
 <p>Algunas cosas no se pueden preparar por adelantado, porque dependen de quién visita:</p>
 <ul>
@@ -1244,9 +1371,18 @@ No instales ninguna base de datos.</p>
 <li>Lees un aviso del servidor de desarrollo y aplicas la solución que propone.</li>
 </ul>
 <p>Siguiente: <a href="#leccion6">6. Server Actions y formularios</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion5-2" data-sigue="leccion6" data-titulo="6 · Acciones y formularios (1/2)">
+<div class="pregunta" data-correcta="cookies()" data-opciones="cookies()|Un título fijo|El nombre del sitio" data-bien="Correcto. cookies(), headers(), searchParams y params dependen de quién visita." data-mal="No. Busca la lista de cosas que dependen de quién visita." data-repaso="Datos que solo existen"><p><strong>Pregunta 1:</strong> ¿Cuál de estos datos solo se conoce al llegar la visita?</p></div>
+<div class="pregunta" data-correcta="Porque otra persona podría verlo" data-opciones="Porque otra persona podría verlo|Porque ocupa mucha memoria|Porque Next.js lo borra enseguida" data-bien="Correcto. Lo guardado se comparte. Para esos casos hay variantes como &#x27;use cache: private&#x27;." data-mal="No. Lee el aviso de «Cuidado» de esa sección." data-repaso="Datos que solo existen"><p><strong>Pregunta 2:</strong> ¿Por qué no se guarda con &#x27;use cache&#x27; normal algo distinto para cada persona?</p></div>
+<div class="pregunta" data-correcta="En next.config.ts, si dice cacheComponents: true" data-opciones="En next.config.ts, si dice cacheComponents: true|En package.json|En app/page.tsx" data-bien="Correcto. Si no lo dice, el proyecto usa el modelo anterior y las reglas son otras." data-mal="No. Repasa la sección sobre proyectos sin Cache Components." data-repaso="Si tu proyecto no tiene Cache Components"><p><strong>Pregunta 3:</strong> ¿Dónde miras si tu proyecto usa Cache Components?</p></div>
+</div>
 </section>
 <section id="leccion6">
 <h1>6. Server Actions y formularios</h1>
+<p class="cap-info">Capítulo 11 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <h2>Qué es</h2>
 <p>Una <strong>Server Function</strong> es una función asíncrona que se ejecuta en el servidor y que el navegador puede llamar.
@@ -1358,6 +1494,21 @@ import { redirect } from 'next/navigation'
 updateTag('notas')
 redirect('/notas')
 </code></pre>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion6" data-sigue="leccion6-2" data-titulo="6 · Acciones y formularios (2/2)">
+<div class="pregunta" data-correcta="&#x27;use server&#x27;" data-opciones="&#x27;use server&#x27;|&#x27;use client&#x27;|&#x27;use cache&#x27;" data-bien="Correcto. Al inicio del archivo, convierte todas sus funciones exportadas en Server Functions." data-mal="No. Repasa con qué se marca una función que corre en el servidor." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Qué marca una función como Server Function?</p></div>
+<div class="pregunta" data-correcta="Sí, porque la función se puede llamar directamente sin pasar por el formulario" data-opciones="No, el navegador ya lo valida|Sí, porque la función se puede llamar directamente sin pasar por el formulario" data-bien="Correcto. Es una puerta a la calle: valida todo y comprueba quién llama." data-mal="No. Repasa la regla de seguridad: ¿se puede llamar sin tu formulario?" data-repaso="La regla de seguridad"><p><strong>Pregunta 2:</strong> El formulario ya tiene required. ¿Hace falta validar en la Server Action?</p></div>
+<div class="pregunta" data-correcta="Porque nada de lo que sigue a redirect se ejecuta" data-opciones="Porque nada de lo que sigue a redirect se ejecuta|Porque es más lento|Porque borra la caché" data-bien="Correcto. Por eso se invalida la caché antes de redirect." data-mal="No. Repasa qué pasa con el código que va después de redirect." data-repaso="Después de guardar"><p><strong>Pregunta 3:</strong> ¿Por qué va redirect al final?</p></div>
+</div>
+</section>
+<section id="leccion6-2">
+<h1>6. Server Actions y formularios <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 12 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>El ejemplo completo</h2>
 <p>Está en tres archivos de <code>ejercicios/</code>:</p>
 <ul>
@@ -1399,9 +1550,18 @@ Usa useActionState. No instales bibliotecas. Pon la validación en lib/validar.t
 <li>Dices cuándo usar <code>updateTag</code> y cuándo <code>revalidateTag</code>.</li>
 </ul>
 <p>Siguiente: <a href="#leccion7">7. Route handlers, estilos y acceso</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion6-2" data-sigue="leccion7" data-titulo="7 · Rutas, estilos y acceso (1/3)">
+<div class="pregunta" data-correcta="lib/validar.ts" data-opciones="lib/validar.ts|app/notas/acciones.ts|app/notas/nueva/formulario.tsx" data-bien="Correcto. La acción lo usa para validar, y el formulario muestra los errores." data-mal="No. Repasa la lista de los tres archivos del ejemplo completo." data-repaso="El ejemplo completo"><p><strong>Pregunta 1:</strong> En el ejemplo completo, ¿qué archivo comprueba el título y el texto sin usar Next.js?</p></div>
+<div class="pregunta" data-correcta="El estado anterior" data-opciones="El estado anterior|El formData|La dirección de la página" data-bien="Correcto. Con useActionState la acción recibe el estado anterior al principio." data-mal="No. Mira la lista de revisión: hay una pregunta sobre el primer parámetro." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> Al revisar la acción, ¿cuál debe ser su primer parámetro si se usa useActionState?</p></div>
+<div class="pregunta" data-correcta="Le quitas required al campo y envías vacío: debe salir el error" data-opciones="Le quitas required al campo y envías vacío: debe salir el error|Miras si el botón cambia de color|Recargas la página" data-bien="Correcto. Sin la ayuda del navegador, solo el servidor puede rechazar el envío." data-mal="No. Repasa el primer punto de la lista de revisión." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Cómo compruebas que la validación está de verdad en el servidor?</p></div>
+</div>
 </section>
 <section id="leccion7">
 <h1>7. Route handlers, estilos y acceso</h1>
+<p class="cap-info">Capítulo 13 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica. Son tres temas cortos.</p>
 <h2>Parte A: route handlers</h2>
 <h3>Qué es</h3>
@@ -1472,6 +1632,21 @@ Cada clase hace una sola cosa. Los proyectos nuevos ya lo traen instalado.</p>
 La instalación a mano cambió entre versiones: si la necesitas, sigue la guía de CSS de la documentación, no un tutorial antiguo.</p>
 <p>Otras opciones que Next.js admite: CSS Modules (un archivo <code>.module.css</code> por componente), CSS global y Sass.</p>
 <p>No memorices clases. Aprende veinte y busca el resto en <a target="_blank" rel="noopener" href="https://tailwindcss.com/docs">tailwindcss.com/docs</a>.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion7" data-sigue="leccion7-2" data-titulo="7 · Rutas, estilos y acceso (2/3)">
+<div class="pregunta" data-correcta="Un route handler" data-opciones="Un route handler|Una Server Action|Un layout" data-bien="Correcto. Para que te llamen desde fuera, un route handler; para tus formularios, Server Actions." data-mal="No. Repasa para qué sirve cada uno en la Parte A." data-repaso="Parte A"><p><strong>Pregunta 1:</strong> Otro programa, como una app móvil, necesita pedir datos a tu aplicación. ¿Qué usas?</p></div>
+<div class="pregunta" data-correcta="No" data-opciones="Sí|No" data-bien="Correcto. Por eso los route handlers se suelen poner bajo app/api/." data-mal="No. Repasa las reglas del ejemplo mínimo de route handlers." data-repaso="Parte A"><p><strong>Pregunta 2:</strong> ¿Puede haber route.ts y page.tsx en la misma carpeta?</p></div>
+<div class="pregunta" data-correcta="Pone flex solo en pantallas medianas o más grandes" data-opciones="Pone flex solo en pantallas medianas o más grandes|Pone el texto en tamaño mediano|Pone flex solo en celulares" data-bien="Correcto. El prefijo md: aplica la clase desde pantallas medianas." data-mal="No. Busca md:flex en la tabla de clases." data-repaso="Parte B"><p><strong>Pregunta 3:</strong> ¿Qué hace la clase de Tailwind md:flex?</p></div>
+</div>
+</section>
+<section id="leccion7-2">
+<h1>7. Route handlers, estilos y acceso <small>(2 de 3)</small></h1>
+<p class="cap-info">Capítulo 14 de 18. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Parte C: autenticación, qué opciones hay</h2>
 <p>Este curso no construye un inicio de sesión. Te da el mapa para pedirlo bien y revisarlo.</p>
 <h3>Tres palabras que no son lo mismo</h3>
@@ -1516,6 +1691,21 @@ y que comprueban la sesión antes de hacerlo. Así ninguna página se olvida.</p
 En tutoriales anteriores a la versión 16 aparece con otro nombre: compruébalo en la documentación.
 Sirve para redirigir rápido a quien no entró. <strong>No es suficiente por sí solo</strong>: la comprobación real va junto a los datos.</p>
 <p>Ocultar un botón no es seguridad. La dirección sigue existiendo.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion7-2" data-sigue="leccion7-3" data-titulo="7 · Rutas, estilos y acceso (3/3)">
+<div class="pregunta" data-correcta="¿Puedes hacer esto?" data-opciones="¿Quién eres?|¿Puedes hacer esto?|¿Sigues siendo tú?" data-bien="Correcto. La autenticación responde «¿quién eres?» y la sesión «¿sigues siendo tú?»." data-mal="No. Repasa la tabla de las tres palabras." data-repaso="Tres palabras"><p><strong>Pregunta 1:</strong> ¿Qué pregunta responde la autorización?</p></div>
+<div class="pregunta" data-correcta="No, la comprobación real va junto a los datos" data-opciones="Sí, es suficiente|No, la comprobación real va junto a los datos" data-bien="Correcto. proxy.ts redirige rápido, pero hay que comprobar al leer datos, en cada Server Action y en cada route handler." data-mal="No. Repasa qué dice la lección sobre proxy.ts." data-repaso="Dónde se comprueba"><p><strong>Pregunta 2:</strong> ¿Basta con proxy.ts para proteger los datos?</p></div>
+<div class="pregunta" data-correcta="No, la dirección sigue existiendo" data-opciones="Sí|No, la dirección sigue existiendo" data-bien="Correcto. Ocultar un botón no es seguridad." data-mal="No. Lee la última frase de la Parte C." data-repaso="Dónde se comprueba"><p><strong>Pregunta 3:</strong> ¿Ocultar un botón protege una acción?</p></div>
+</div>
+</section>
+<section id="leccion7-3">
+<h1>7. Route handlers, estilos y acceso <small>(3 de 3)</small></h1>
+<p class="cap-info">Capítulo 15 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <p>Para las partes A y B:</p>
 <blockquote>
@@ -1555,9 +1745,18 @@ Di cuál elegirías para un proyecto pequeño y por qué.</p>
 <li>Explicas la diferencia entre autenticación y autorización, y en qué tres sitios se comprueba.</li>
 </ul>
 <p>Siguiente: <a href="#leccion8">8. Pruebas y despliegue</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion7-3" data-sigue="leccion8" data-titulo="8 · Pruebas y despliegue (1/3)">
+<div class="pregunta" data-correcta="Un plan, sin código" data-opciones="Un plan, sin código|El código completo del inicio de sesión|Que instale una biblioteca" data-bien="Correcto. Le pides dos formas, con archivos, dónde se comprueba el permiso y riesgos." data-mal="No. Repasa el segundo pedido de esta sección." data-repaso="Pídeselo al agente"><p><strong>Pregunta 1:</strong> Para la parte de autenticación, ¿qué le pides al agente?</p></div>
+<div class="pregunta" data-correcta="No, ahí va revalidateTag" data-opciones="Sí|No, ahí va revalidateTag" data-bien="Correcto. updateTag solo vale en Server Actions." data-mal="No. Mira la lista de revisión: hay un punto sobre updateTag." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> El agente usó updateTag dentro de un route handler. ¿Está bien?</p></div>
+<div class="pregunta" data-correcta="Un error controlado, no un 500" data-opciones="Un error 500|Un error controlado, no un 500" data-bien="Correcto. Un 500 indica que el código no esperaba ese caso." data-mal="No. Repasa la lista de revisión de los route handlers." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Qué debe responder el POST si le envías un cuerpo que no es JSON?</p></div>
+</div>
 </section>
 <section id="leccion8">
 <h1>8. Pruebas y despliegue</h1>
+<p class="cap-info">Capítulo 16 de 18. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
 <h2>Parte A: pruebas</h2>
 <h3>Qué es</h3>
@@ -1619,6 +1818,21 @@ test('rechaza un título corto', () =&gt; {
 </tbody>
 </table></div>
 <p>Consecuencia práctica: <strong>saca la lógica a funciones simples</strong> en <code>lib/</code>. Lo que no depende de Next.js se prueba en segundos.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8" data-sigue="leccion8-2" data-titulo="8 · Pruebas y despliegue (2/3)">
+<div class="pregunta" data-correcta="Te dicen si el último cambio rompió algo" data-opciones="Te dicen si el último cambio rompió algo|Hacen que el código cargue más rápido|Reemplazan a npm run build" data-bien="Correcto. Son tu red de seguridad." data-mal="No. Repasa qué es una prueba en la Parte A." data-repaso="Parte A"><p><strong>Pregunta 1:</strong> ¿Para qué sirven las pruebas cuando el agente escribe el código?</p></div>
+<div class="pregunta" data-correcta="Funciones sin Next.js, como validar" data-opciones="Funciones sin Next.js, como validar|Componentes de servidor async|El recorrido completo en un navegador" data-bien="Correcto. Por eso conviene sacar la lógica a funciones simples en lib/." data-mal="No. Mira la tabla «Qué probar y con qué»." data-repaso="Parte A"><p><strong>Pregunta 2:</strong> ¿Qué es lo más fácil y útil de probar con Vitest?</p></div>
+<div class="pregunta" data-correcta="Todavía no" data-opciones="Sí|Todavía no" data-bien="Correcto. Para esos se usan pruebas de extremo a extremo." data-mal="No. Busca esa fila en la tabla de qué probar." data-repaso="Parte A"><p><strong>Pregunta 3:</strong> Según la guía, ¿Vitest admite componentes de servidor async?</p></div>
+</div>
+</section>
+<section id="leccion8-2">
+<h1>8. Pruebas y despliegue <small>(2 de 3)</small></h1>
+<p class="cap-info">Capítulo 17 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Parte B: despliegue</h2>
 <h3>Qué es</h3>
 <p><strong>Desplegar</strong> es poner la aplicación en un servidor para que otras personas la usen.</p>
@@ -1689,6 +1903,21 @@ Antes de elegir, mira en la documentación qué funciones admite cada una.</p>
 <li><strong>Varias copias del servidor.</strong> La caché vive en la memoria y el disco de cada copia. Con más de una, hay que configurar una caché compartida. Mira la guía de alojamiento propio.</li>
 <li><strong>Actualizaciones de seguridad.</strong> Next.js publica correcciones de seguridad con frecuencia. Actualiza con <code>npx next upgrade</code> y vuelve a desplegar.</li>
 </ul>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8-2" data-sigue="leccion8-3" data-titulo="8 · Pruebas y despliegue (3/3)">
+<div class="pregunta" data-correcta="npm run lint, npm run test y npm run build" data-opciones="npm run lint, npm run test y npm run build|npm run dev, npm install y git push|npx create-next-app y npm run start" data-bien="Correcto. Si npm run build falla en tu equipo, fallará en el servidor." data-mal="No. Repasa lo que se hace siempre antes de desplegar." data-repaso="Parte B"><p><strong>Pregunta 1:</strong> ¿Qué tres órdenes ejecutas antes de desplegar?</p></div>
+<div class="pregunta" data-correcta="Volver a construir" data-opciones="Nada, se aplica sola|Volver a construir" data-bien="Correcto. Las NEXT_PUBLIC_ se fijan al construir." data-mal="No. Repasa la lista de lo que cambia al salir de tu equipo." data-repaso="Lo que cambia al salir"><p><strong>Pregunta 2:</strong> Cambias una variable NEXT_PUBLIC_ en el servidor. ¿Qué hace falta?</p></div>
+<div class="pregunta" data-correcta="Porque el disco puede no conservarse al reiniciar" data-opciones="Porque el disco puede no conservarse al reiniciar|Porque JSON no se admite|Porque es muy grande" data-bien="Correcto. Lo escrito en archivos puede perderse; usa una base de datos." data-mal="No. Repasa qué pasa con el disco al salir de tu equipo." data-repaso="Lo que cambia al salir"><p><strong>Pregunta 3:</strong> ¿Por qué datos/notas.json no sirve en un contenedor o plataforma?</p></div>
+</div>
+</section>
+<section id="leccion8-3">
+<h1>8. Pruebas y despliegue <small>(3 de 3)</small></h1>
+<p class="cap-info">Capítulo 18 de 18. Unos 4 minutos. Al final hay un examen corto.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Lee la guía de pruebas con Vitest en node_modules/next/dist/docs/. Dime qué paquetes hay que instalar y espera mi permiso.
@@ -1743,6 +1972,12 @@ Dime qué le falta para producción. No lo cambies todavía.</p>
 <li>Explicas dos formas de desplegar por tu cuenta y qué cambia al salir de tu equipo.</li>
 </ul>
 <p>Vuelve a <a href="#progreso">Progreso</a> y marca lo que terminaste.</p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8-3" data-sigue="" data-titulo="">
+<div class="pregunta" data-correcta="Que no cambie la prueba y explique la causa" data-opciones="Que cambie la prueba para que pase|Que no cambie la prueba y explique la causa" data-bien="Correcto. Cambiar la prueba para que pase esconde el error." data-mal="No. Repasa el primer pedido de esta sección." data-repaso="Pídeselo al agente"><p><strong>Pregunta 1:</strong> Una prueba falla. ¿Qué le pides al agente?</p></div>
+<div class="pregunta" data-correcta="Rompes validar.ts a propósito y alguna prueba falla" data-opciones="Rompes validar.ts a propósito y alguna prueba falla|Todas pasan siempre|El agente dice que pasan" data-bien="Correcto. Si ninguna falla al romper el código, no sirven." data-mal="No. Repasa la lista de revisión." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> ¿Cómo sabes que tus pruebas sirven de verdad?</p></div>
+<div class="pregunta" data-correcta="Al menos tres rutas, una de ellas dinámica" data-opciones="Al menos tres rutas, una de ellas dinámica|Usar una base de datos en la nube|No usar componentes de cliente" data-bien="Correcto. También pide layout con menú, formulario con Server Action, tres pruebas y build sin errores." data-mal="No. Repasa la lista de condiciones del proyecto final." data-repaso="Proyecto final"><p><strong>Pregunta 3:</strong> ¿Cuál es una condición del proyecto final?</p></div>
+</div>
 </section>
 <section id="ruta">
 <h1>Ruta semana a semana</h1>
@@ -3277,7 +3512,210 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   });
 }));
 </script>
-<script>window.GRABADO = {};</script>
+<script>window.GRABADO = {"inicio":{"h":"sd2tvz","a":"audio/inicio.mp3","d":443.66,"b":[0.0,3.98,8.62,23.18,34.2,36.55,51.22,68.74,71.14,82.34,90.43,93.07,97.82,100.68,107.45,111.36,123.43,131.45,133.32,141.82,154.54,166.08,177.26,186.31,195.65,206.09,217.13,227.04,233.54,235.58,244.61,254.23,262.18,270.19,278.21,286.22,293.52,302.02,304.66,315.12,326.76,336.98,345.17,357.74,360.17,364.08,369.91,380.98,390.5,397.99,406.54,409.1,419.38,421.61,425.76,427.63]},"leccion1":{"h":"qnvkmq","a":"audio/leccion1.mp3","d":200.38,"b":[0.0,4.18,13.18,17.98,20.42,26.38,51.12,71.3,83.5,97.92,99.84,112.87,117.58,119.45,125.81,134.45,137.4,142.63,148.85,157.27,162.41,164.28,171.55,179.54,181.85,189.31,194.04]},"leccion1-2":{"h":"1fatt3p","a":"audio/leccion1-2.mp3","d":226.44,"b":[0.0,4.8,13.78,15.65,25.61,27.5,31.9,34.18,40.32,45.6,53.86,56.3,62.09,64.94,67.46,80.5,94.46,96.53,111.34,113.59,119.06,138.98,141.19,146.88,154.03,160.25,162.12,167.64,175.94,181.66,186.7,188.57,194.42,197.95,204.55,208.63,210.94,216.31,220.73]},"leccion2":{"h":"1e7q0nl","a":"audio/leccion2.mp3","d":270.89,"b":[0.0,3.26,12.19,16.99,18.86,31.73,33.72,44.57,46.87,51.79,53.86,57.67,63.36,70.49,75.29,81.74,89.45,96.53,104.69,110.78,117.62,127.58,133.97,141.84,144.07,148.01,155.66,162.38,168.12,173.93,179.47,185.59,190.39,194.95,203.38,210.65,213.5,216.53,223.63,232.08,236.76,241.3,246.79,250.9,253.2,257.57,263.78]},"leccion2-2":{"h":"11wyy0q","a":"audio/leccion2-2.mp3","d":257.26,"b":[0.0,4.18,13.27,16.06,20.74,25.49,34.78,38.28,50.14,65.52,73.44,76.13,79.08,81.79,84.91,88.01,92.09,96.26,111.65,113.9,118.56,132.6,134.47,153.58,155.78,161.64,166.87,174.22,182.71,184.58,187.85,196.54,204.5,208.63,216.26,218.14,221.9,229.18,233.93,238.42,240.72,247.92,252.89]},"leccion3":{"h":"1na2s5j","a":"audio/leccion3.mp3","d":181.06,"b":[0.0,3.6,12.58,17.38,19.25,30.17,33.48,38.86,45.86,54.96,68.45,73.8,76.46,79.87,83.59,89.06,93.84,97.92,103.03,108.05,111.96,114.02,115.9,122.83,129.65,132.02,139.87,148.13,150.02,154.39,163.37,165.67,171.74,175.39]},"leccion3-2":{"h":"16fo96h","a":"audio/leccion3-2.mp3","d":252.7,"b":[0.0,4.58,13.58,15.84,28.97,35.26,43.46,72.1,82.7,84.96,130.82,133.03,139.03,144.0,150.58,157.58,167.54,169.42,183.82,187.87,191.69,204.05,213.5,215.38,221.18,224.28,228.29,231.84,234.14,240.67,245.26]},"leccion4":{"h":"19y88hq","a":"audio/leccion4.mp3","d":196.92,"b":[0.0,2.66,11.76,16.56,21.89,23.76,27.79,44.23,56.74,59.09,62.66,66.38,70.42,74.98,78.5,83.09,85.63,90.6,98.38,100.44,102.89,105.82,112.34,114.22,126.91,130.61,142.03,150.02,159.74,174.84,177.14,182.59,189.86]},"leccion4-2":{"h":"bi4nih","a":"audio/leccion4-2.mp3","d":212.52,"b":[0.0,3.58,12.6,14.83,19.94,23.66,30.86,35.78,38.04,41.59,47.86,54.77,61.7,67.51,69.77,91.44,93.65,98.81,103.44,110.38,115.13,123.36,125.23,137.98,146.35,153.41,157.3,167.47,169.34,174.65,179.42,184.75,188.16,190.46,196.94,203.26]},"leccion5":{"h":"17ucooa","a":"audio/leccion5.mp3","d":207.7,"b":[0.0,2.52,11.59,16.39,24.82,26.69,38.74,43.9,47.06,61.37,63.91,69.79,89.11,94.18,102.82,114.98,124.2,128.02,133.87,142.92,150.41,158.4,164.02,167.38,179.18,187.37,189.67,195.91,202.46]},"leccion5-2":{"h":"7zm9yu","a":"audio/leccion5-2.mp3","d":261.07,"b":[0.0,3.55,12.53,15.86,21.24,23.69,25.78,28.63,39.7,56.98,60.24,80.45,82.7,127.2,129.41,136.87,141.67,151.44,155.3,161.54,168.7,170.57,175.42,186.19,194.83,212.11,219.26,221.14,227.4,232.78,237.84,242.21,244.51,249.55,256.3]},"leccion6":{"h":"flfe10","a":"audio/leccion6.mp3","d":221.23,"b":[0.0,3.46,12.58,17.38,19.25,32.3,41.11,43.18,46.15,49.1,55.42,61.9,64.25,76.66,79.66,86.42,90.84,95.28,97.99,104.28,106.7,110.26,113.81,117.43,124.18,140.26,142.34,150.84,156.12,166.2,178.66,187.75,191.98,203.86,206.16,210.58,217.54]},"leccion6-2":{"h":"1nujbnz","a":"audio/leccion6-2.mp3","d":214.97,"b":[0.0,4.37,13.37,15.6,19.22,26.95,34.25,42.53,44.78,95.26,97.46,105.19,108.89,112.9,115.94,125.11,128.23,134.02,135.89,144.22,152.74,156.62,163.32,172.8,174.67,180.12,184.63,188.47,193.13,195.43,202.82,209.52]},"leccion7":{"h":"8m646c","a":"audio/leccion7.mp3","d":233.18,"b":[0.0,3.82,12.84,20.11,22.92,24.79,37.08,44.45,46.51,54.38,58.73,69.1,78.53,91.94,99.84,110.16,116.9,120.12,121.99,134.45,136.51,139.58,147.7,155.47,161.11,166.58,171.38,176.93,194.95,204.29,211.46,213.77,222.22,228.26]},"leccion7-2":{"h":"19dncnp","a":"audio/leccion7-2.mp3","d":150.82,"b":[0.0,4.85,13.97,17.98,24.91,27.65,31.39,35.21,40.27,44.18,46.2,65.02,77.88,82.68,84.72,96.65,99.36,103.25,105.96,108.6,129.62,135.14,137.45,141.62,146.64]},"leccion7-3":{"h":"1qwd6gm","a":"audio/leccion7-3.mp3","d":206.71,"b":[0.0,4.85,13.92,16.18,18.62,54.82,58.92,85.37,87.58,97.82,104.35,112.3,119.09,126.34,134.14,136.01,140.57,146.28,152.14,160.15,166.82,168.7,173.09,177.6,183.5,187.1,189.41,194.76,201.26]},"leccion8":{"h":"8wp30y","a":"audio/leccion8.mp3","d":160.1,"b":[0.0,2.64,11.86,16.66,19.27,21.14,32.11,37.78,39.65,47.18,53.04,54.91,60.6,65.88,73.8,75.86,80.23,82.39,86.62,100.99,113.5,122.54,132.43,142.06,144.36,149.57,154.3]},"leccion8-2":{"h":"j472es","a":"audio/leccion8-2.mp3","d":219.89,"b":[0.0,3.65,12.98,15.6,17.47,22.49,25.3,30.12,32.14,36.91,43.56,50.71,59.11,67.13,70.7,74.21,91.49,94.42,106.56,113.93,119.47,121.49,139.27,142.2,150.84,158.35,173.69,187.15,198.38,200.69,205.37,213.12]},"leccion8-3":{"h":"1wbdc7t","a":"audio/leccion8-3.mp3","d":237.22,"b":[0.0,3.65,11.45,13.7,43.82,45.89,64.8,67.01,69.77,80.4,86.83,91.25,99.74,103.2,105.07,109.75,119.26,124.2,134.64,144.26,146.28,152.11,156.91,162.02,167.71,169.68,173.4,175.49,178.37,184.46,188.71,190.97,194.09,201.55,203.42,208.2,212.18,217.42,220.78,223.08,228.48,232.87]},"ruta":{"h":"1pdncxy","a":"audio/ruta.mp3","d":522.24,"b":[0.0,2.57,8.81,10.85,20.47,28.42,36.43,44.45,52.46,59.76,68.26,70.3,76.56,84.89,92.3,100.06,106.85,113.5,121.1,129.07,135.86,141.22,147.19,153.02,155.5,170.59,187.82,194.38,209.04,218.81,225.77,227.86,235.68,240.67,247.58,253.37,259.27,266.5,271.46,277.25,283.32,291.17,294.46,299.9,304.27,310.58,314.28,317.86,322.34,325.94,330.12,335.81,342.0,345.05,348.74,353.52,357.29,361.39,364.94,369.07,374.02,378.96,385.15,388.85,392.95,396.05,401.09,404.81,411.53,416.83,422.4,426.1,431.02,434.3,438.7,441.89,449.33,454.32,463.32,469.44,473.74,479.02,484.97,488.98,502.78,504.96,506.95,510.79,513.89,516.53,519.38]},"chuleta":{"h":"1ibz7k3","a":"audio/chuleta.mp3","d":295.66,"b":[0.0,1.87,9.38,11.26,14.28,19.97,25.8,30.58,35.33,39.89,45.58,51.12,53.9,57.17,62.95,70.34,80.69,85.73,90.07,94.37,101.62,104.11,106.25,109.56,116.78,124.68,130.8,132.94,135.05,141.65,143.52,146.76,151.54,157.39,159.36,164.45,171.19,180.07,181.99,184.08,186.72,189.6,193.49,195.79,205.03,208.22,211.32,213.91,217.97,220.82,224.83,228.36,232.3,236.54,239.4,244.85,247.54,250.13,253.27,261.86,268.46,275.33,284.9,289.92]},"ejercicios":{"h":"emsvuw","a":"audio/ejercicios.mp3","d":353.76,"b":[0.0,1.97,15.02,29.83,31.82,40.34,53.33,57.36,67.97,70.54,75.31,82.63,89.52,98.69,106.18,115.32,126.12,133.61,141.34,151.97,161.26,170.38,176.86,179.59,193.54,214.1,224.06,230.45,232.66,235.82,241.1,244.27,250.44,254.02,256.01,259.49,261.48,266.18,268.66,271.87,273.86,278.45,280.44,286.73,289.22,292.51,294.55,298.97,301.01,306.72,308.76,314.74,316.78,322.01,323.98,326.95,328.87,334.56,336.48,342.6,344.52,347.98,349.97,351.84]},"recursos":{"h":"x9mvch","a":"audio/recursos.mp3","d":405.89,"b":[0.0,1.9,10.22,16.68,18.98,23.66,34.01,44.71,56.95,66.91,75.84,85.73,96.94,105.5,115.42,125.62,134.74,144.12,153.24,162.55,172.08,178.78,188.69,197.76,210.79,212.66,215.83,222.24,227.38,234.72,242.66,250.08,258.65,267.48,269.47,277.32,280.87,286.15,289.63,294.94,298.54,302.57,311.74,316.66,322.56,325.54,331.61,342.17,348.74,354.94,362.88,369.31,375.67,384.82,391.97,398.5]},"progreso":{"h":"13nzrq6","a":"audio/progreso.mp3","d":140.59,"b":[0.0,1.87,3.86,8.62,14.83,18.07,19.99,24.74,30.31,33.58,35.57,41.52,47.04,50.33,52.27,58.13,62.4,65.74,67.7,71.64,73.51,76.39,80.11,84.29,88.63,90.55,98.14,100.15,102.29,104.35,106.42,108.48,110.98,118.92,127.06,128.93,132.31,134.21]}};</script>
+<script>window.CAPITULOS = {"clave": "nextjs-capitulos", "requisitos": {"leccion1-2": "leccion1", "leccion2": "leccion1-2", "leccion2-2": "leccion2", "leccion3": "leccion2-2", "leccion3-2": "leccion3", "leccion4": "leccion3-2", "leccion4-2": "leccion4", "leccion5": "leccion4-2", "leccion5-2": "leccion5", "leccion6": "leccion5-2", "leccion6-2": "leccion6", "leccion7": "leccion6-2", "leccion7-2": "leccion7", "leccion7-3": "leccion7-2", "leccion8": "leccion7-3", "leccion8-2": "leccion8", "leccion8-3": "leccion8-2"}};</script>
+<script>// Capítulos con examen (mismo archivo en todos los cursos; viene de 2026-claude-computacioncuantica).
+//
+// Cada capítulo dura unos 4 minutos de narración y termina en un examen corto. El siguiente capítulo
+// queda cerrado hasta acertar todas las preguntas. Si fallas una, la respuesta explica por qué y
+// ofrece un repaso: lleva a la parte del capítulo que lo explica, o lo vuelve a narrar.
+//
+// Marcado que usa (lo arma generar_html.py / capitulos.py, o se escribe a mano):
+//   <div class="cap-escuchar"></div>                               botones Escuchar y Música
+//   <div class="examen" data-cap="id" data-sigue="id" data-titulo="Título del siguiente">
+//     <div class="pregunta" data-correcta="B" data-opciones="A|B|C" data-bien="..." data-mal="..."
+//          data-repaso="Texto de un título del capítulo"><p>Pregunta</p></div>
+//   </div>
+// Configuración (opcional): window.CAPITULOS = { clave: "curso-practica", requisitos: {id: idPrevio} }.
+// Si la página ya trae su propio sistema de candados (window.cerrado), solo se guarda lo aprobado.
+(function () {
+  if (typeof document === "undefined") return;
+  const CONF = window.CAPITULOS || {};
+  const CLAVE = CONF.clave || "cuantica-practica";
+  const GUION = /[?&]guion\b/.test(location.search);
+
+  function leer() {
+    let d = {};
+    try { d = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) {}
+    d.hechos = d.hechos || {}; d.completas = d.completas || {}; d.libre = d.libre || {};
+    return d;
+  }
+  function guardar(d) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) {}
+    if (window.candados) window.candados();
+  }
+  const crear = (tag, clase, texto) => {
+    const el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto != null) el.textContent = texto;
+    return el;
+  };
+  const boton = (padre, texto, clase, accion, titulo) => {
+    const b = crear("button", clase, texto);
+    b.type = "button";
+    if (titulo) b.title = titulo;
+    b.addEventListener("click", accion);
+    padre.append(b);
+    return b;
+  };
+
+  // ---------- Candados (si la página no trae los suyos) ----------
+  if (!window.cerrado && CONF.requisitos) {
+    const REQ = CONF.requisitos;
+    const enlaces = [...document.querySelectorAll(".enlaces a")];
+    window.cerrado = id => {
+      const falta = REQ[id], d = leer();
+      return falta && !d.completas[falta] ? falta : null;
+    };
+    window.candados = () => enlaces.forEach(a => {
+      const id = a.getAttribute("href").slice(1);
+      a.classList.toggle("cerrado", !!window.cerrado(id));
+      a.classList.toggle("hecho", !!leer().completas[id]);
+      a.title = window.cerrado(id) ? "Se abre al aprobar el examen del capítulo anterior" : "";
+    });
+    // Si piden un capítulo cerrado, se muestra el primero que falta aprobar.
+    const vigilar = () => {
+      if (GUION) return;
+      let id = location.hash.slice(1), falta = window.cerrado(id), vueltas = 0;
+      while (falta && vueltas++ < 200) { id = falta; falta = window.cerrado(id); }
+      if (id !== location.hash.slice(1)) location.replace("#" + id);
+    };
+    addEventListener("hashchange", vigilar);
+    window.candados();
+    vigilar();
+    const estilo = crear("style");
+    estilo.textContent = `.enlaces a.cerrado { color: var(--suave); }
+.enlaces a.cerrado::after { content: " 🔒"; font-size: 12px; }
+.enlaces a.hecho::after { content: " ✓"; font-weight: 700; }`;
+    document.head.append(estilo);
+  }
+
+  // ---------- Botones de arriba: narrar el capítulo y música de fondo ----------
+  const narrarCapitulo = () => {
+    const menu = document.getElementById("narrar");
+    if (menu && menu.getAttribute("aria-pressed") !== "true") menu.click();
+  };
+  document.querySelectorAll(".cap-escuchar").forEach(caja => {
+    boton(caja, "▶ Escuchar el capítulo", "principal", narrarCapitulo,
+      "Una voz grabada lee el capítulo; sigue sonando con el celular bloqueado");
+    boton(caja, "♪ Música de fondo", "", () => {
+      const menu = document.getElementById("musica");
+      if (menu) menu.click();
+    }, "Música tranquila mientras estudias (elige la pista en el menú)");
+  });
+
+  // ---------- Repaso: lleva a la parte del capítulo que explica la pregunta ----------
+  function repasar(seccion, titulo) {
+    const objetivo = titulo && [...seccion.querySelectorAll("h1,h2,h3")]
+      .find(h => h.textContent.trim().toLowerCase().startsWith(titulo.trim().toLowerCase()));
+    const destino = objetivo || seccion.querySelector("h1") || seccion;
+    destino.scrollIntoView({ behavior: "smooth", block: "start" });
+    destino.classList.add("repaso");
+    setTimeout(() => destino.classList.remove("repaso"), 2500);
+  }
+
+  // ---------- Preguntas (si nadie más las armó) ----------
+  document.querySelectorAll(".examen .pregunta").forEach(caja => {
+    if (caja.querySelector("button")) return;            // ya las armó otro guion (laboratorio.js)
+    const fila = crear("div", "lab-botones"), resp = crear("p", "resp");
+    resp.setAttribute("aria-live", "polite");
+    caja.dataset.opciones.split("|").forEach(op => boton(fila, op, "", e => {
+      [...fila.children].forEach(b => b.classList.toggle("elegido", b === e.currentTarget));
+      const bien = op === caja.dataset.correcta;
+      resp.textContent = bien ? caja.dataset.bien : caja.dataset.mal;
+      if (window.narrador && window.narrador.decir) window.narrador.decir(resp.textContent, true);
+      caja.dispatchEvent(new CustomEvent("respuesta", { bubbles: true, detail: { bien } }));
+    }));
+    caja.append(fila, resp);
+  });
+
+  // ---------- Exámenes ----------
+  document.querySelectorAll(".examen").forEach(examen => {
+    const cap = examen.dataset.cap, sigue = examen.dataset.sigue, titulo = examen.dataset.titulo;
+    const seccion = examen.closest("section") || document.body;
+    const preguntas = [...examen.querySelectorAll(".pregunta")];
+    const estado = crear("p", "examen-estado"), fin = crear("div", "examen-fin");
+    estado.setAttribute("aria-live", "polite");
+    examen.append(estado, fin);
+    const bien = new Set();
+
+    // Debajo de cada pregunta, un lugar para el repaso cuando se falla.
+    preguntas.forEach(caja => caja.append(crear("div", "repaso-caja")));
+
+    function pintar() {
+      const aprobado = !!leer().completas[cap];
+      estado.hidden = aprobado;
+      estado.textContent = aprobado ? "" : "Llevas " + bien.size + " de " + preguntas.length +
+        " respuestas correctas." + (sigue ? " Acierta todas para abrir " + titulo + "." : "");
+      fin.hidden = !aprobado;
+      fin.replaceChildren();
+      if (aprobado) {
+        fin.append(crear("strong", "", "Capítulo aprobado. "));
+        if (sigue) {
+          const a = crear("a", "", "Sigue con " + titulo + " →");
+          a.href = "#" + sigue;
+          fin.append(a);
+        } else fin.append("Terminaste todos los capítulos.");
+      }
+    }
+
+    examen.addEventListener("respuesta", e => {
+      const caja = e.target.closest(".pregunta");
+      const acierto = e.detail.bien;
+      caja.classList.toggle("ok", acierto);
+      caja.classList.toggle("mal", !acierto);
+      acierto ? bien.add(caja) : bien.delete(caja);
+      const repaso = caja.querySelector(".repaso-caja");
+      repaso.replaceChildren();
+      if (!acierto) {
+        const tema = caja.dataset.repaso;
+        boton(repaso, tema ? "Repasar: " + tema : "Repasar el capítulo", "", () => repasar(seccion, tema),
+          "Vuelve a la parte del capítulo que lo explica");
+        boton(repaso, "▶ Escucharlo otra vez", "", () => { window.scrollTo(0, 0); narrarCapitulo(); },
+          "Vuelve a narrar el capítulo desde el principio");
+      }
+      if (bien.size === preguntas.length) {
+        const d = leer();
+        if (!d.completas[cap]) {
+          d.completas[cap] = true;
+          guardar(d);
+          if (window.narrador && window.narrador.decir)
+            window.narrador.decir(sigue ? "Capítulo aprobado. Ya puedes seguir con " + titulo + "." : "Capítulo aprobado.");
+        }
+      }
+      pintar();
+    });
+    addEventListener("hashchange", pintar);
+    pintar();
+  });
+
+  const estilo = crear("style");
+  estilo.textContent = `.cap-info { color: var(--suave); font-size: 15px; margin: -8px 0 6px; }
+.cap-escuchar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.cap-escuchar button { font-weight: 600; }
+.cap-escuchar button.principal { border-color: var(--acento); color: var(--acento); }
+.examen { border: 1px solid var(--borde); border-radius: 14px; padding: 6px 18px 14px; background: var(--papel); }
+.examen .pregunta { border-left: 4px solid var(--acento); background: var(--acento-suave); border-radius: 0 10px 10px 0;
+  padding: 12px 18px; margin: 14px 0; }
+.examen .pregunta p { margin: 0 0 10px; }
+.examen .pregunta .lab-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.examen .pregunta .lab-botones button.elegido { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+.examen .pregunta .resp { margin: 10px 0 0; }
+.examen .pregunta.ok { border-left-color: #1f8a4c; }
+.examen .pregunta.mal { border-left-color: #c2410c; }
+.repaso-caja { display: flex; flex-wrap: wrap; gap: 8px; }
+.repaso-caja:not(:empty) { margin-top: 10px; }
+.examen-estado { margin: 12px 0 0; font-size: 15px; color: var(--suave); }
+.examen-fin { margin: 14px 0 4px; padding: 12px 16px; border-left: 4px solid #1f8a4c; background: var(--acento-suave);
+  border-radius: 0 10px 10px 0; }
+.repaso { background: var(--acento-suave); box-shadow: 0 0 0 8px var(--acento-suave); border-radius: 4px; transition: background .4s; }
+@media (prefers-color-scheme: dark) {
+  .examen .pregunta.ok, .examen-fin { border-left-color: #5fd08f; }
+  .examen .pregunta.mal { border-left-color: #f59e0b; }
+}`;
+  document.head.append(estilo);
+})();
+</script>
 <script>// Música de fondo opcional. Tres fuentes, que se eligen en una lista y se recuerdan:
 //   - "libre": pistas con licencia libre guardadas en musica/ (funcionan sin internet);
 //   - "compuesta": música generada en el navegador (Web Audio), sin archivos;
@@ -3762,7 +4200,9 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
 
   function bloques(seccion) {
     return [...seccion.querySelectorAll("h1,h2,h3,p,li,tr,.lab")].filter(el => {
-      if (el.closest("details,.lab-guia")) return false;
+      // Lo que cambia al responder (respuestas, avance del examen) no se narra: si no, la página
+      // dejaría de coincidir con la grabación.
+      if (el.closest("details,.lab-guia,.resp,.examen-estado,.examen-fin,.repaso-caja")) return false;
       if (el.matches(".lab")) return !!el.guia;
       if (el.closest(".lab")) return false;
       if (el.parentElement.closest("li,p,tr")) return false;      // ya se lee con su contenedor

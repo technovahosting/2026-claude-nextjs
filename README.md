@@ -13,6 +13,10 @@ No hace falta saber TypeScript: se explica lo mínimo cuando aparece.
 Abre `index.html` en el navegador. Tiene todas las lecciones, **narración guiada** (te lee la página en voz alta),
 música de fondo opcional y un temporizador de estudio. Funciona sin internet.
 
+Cada lección está partida en **capítulos de unos 4 minutos**. Cada capítulo se puede escuchar con voz grabada
+y termina con un examen de 3 preguntas: el siguiente capítulo se abre al acertarlas todas. Si fallas, el botón
+«Repasar» te lleva a la parte que lo explica.
+
 ## La idea en una frase
 
 Next.js es un marco de trabajo para hacer sitios y aplicaciones web con React.

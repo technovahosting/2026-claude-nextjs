@@ -120,6 +120,8 @@ updateTag('notas')
 redirect('/notas')
 ```
 
+<!-- capitulo -->
+
 ## El ejemplo completo
 
 Está en tres archivos de `ejercicios/`:

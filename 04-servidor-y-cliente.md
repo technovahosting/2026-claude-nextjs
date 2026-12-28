@@ -83,6 +83,8 @@ Tres reglas que evitan casi todos los errores:
 Para la tercera regla existe el paquete `server-only`. Se escribe `import 'server-only'` en el archivo que nunca debe llegar al cliente.
 Si alguien lo importa desde un componente de cliente, la construcción falla con un error claro.
 
+<!-- capitulo -->
+
 ## Variables de entorno
 
 Las claves se guardan en un archivo `.env.local`, que no se sube a git.

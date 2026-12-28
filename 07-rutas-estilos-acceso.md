@@ -65,6 +65,8 @@ Otras opciones que Next.js admite: CSS Modules (un archivo `.module.css` por com
 
 No memorices clases. Aprende veinte y busca el resto en [tailwindcss.com/docs](https://tailwindcss.com/docs).
 
+<!-- capitulo -->
+
 ## Parte C: autenticación, qué opciones hay
 
 Este curso no construye un inicio de sesión. Te da el mapa para pedirlo bien y revisarlo.
@@ -100,6 +102,8 @@ En tutoriales anteriores a la versión 16 aparece con otro nombre: compruébalo 
 Sirve para redirigir rápido a quien no entró. **No es suficiente por sí solo**: la comprobación real va junto a los datos.
 
 Ocultar un botón no es seguridad. La dirección sigue existiendo.
+
+<!-- capitulo -->
 
 ## Pídeselo al agente
 

@@ -91,6 +91,8 @@ El título y el texto «Cargando entradas…» se envían de inmediato. La lista
 
 Un archivo `loading.tsx` hace lo mismo para la página entera: Next.js la envuelve en un `<Suspense>` por ti.
 
+<!-- capitulo -->
+
 ## Datos que solo existen al llegar la visita
 
 Algunas cosas no se pueden preparar por adelantado, porque dependen de quién visita:
