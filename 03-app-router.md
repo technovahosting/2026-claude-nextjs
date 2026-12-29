@@ -29,6 +29,8 @@ Una carpeta solo es una ruta visible si tiene un archivo `page.tsx`.
 
 Cada uno exporta un componente con `export default`.
 
+`error.tsx` tiene que ser un componente de cliente: su primera línea es `'use client'`. Lo entenderás en la lección 4.
+
 ## Ejemplo mínimo
 
 Una página:
@@ -89,6 +91,39 @@ import Link from 'next/link'
 Con `<Link>` el cambio de página es rápido: no se recarga todo el sitio.
 Para enlaces a otros sitios, sigue usando `<a>`.
 
+`<Link>` además adelanta trabajo. En producción, cuando un enlace aparece en pantalla,
+Next.js empieza a traer esa página antes del clic. Por eso la navegación se siente instantánea.
+
+## Carpetas que no son rutas
+
+No todo lo que hay en `app/` se puede abrir como dirección. Solo `page.tsx` y `route.ts` hacen pública una ruta.
+Puedes dejar otros archivos al lado, como un componente o una función, y nadie podrá abrirlos desde el navegador.
+
+Hay dos formas de ordenar carpetas sin cambiar las direcciones:
+
+| Carpeta | Qué hace | Ejemplo |
+|---|---|---|
+| `(nombre)` | Grupo: ordena. El nombre no aparece en la dirección | `app/(tienda)/carrito/page.tsx` responde en `/carrito` |
+| `_nombre` | Privada: Next.js nunca la convierte en ruta | `app/_componentes/boton.tsx` |
+
+Los grupos sirven también para dar un layout distinto a una parte del sitio, por ejemplo a un panel de administración.
+
+## El título de cada página
+
+El texto de la pestaña del navegador se define exportando `metadata` desde un `page.tsx` o un `layout.tsx`:
+
+```tsx
+export const metadata = {
+  title: 'Mis notas',
+  description: 'Notas cortas para no olvidar nada',
+}
+```
+
+Lo que pongas en el layout raíz vale para todo el sitio. Una página puede cambiarlo con su propio `metadata`.
+
+Un error típico al empezar: crear `app/notas/notas.tsx` y esperar que responda en `/notas`.
+No responde. El archivo tiene que llamarse `page.tsx`.
+
 <!-- capitulo -->
 
 ## Rutas dinámicas
@@ -118,6 +153,20 @@ Mira cómo queda en `ejercicios/app/notas/[id]/page.tsx`. Se explica en la lecci
 
 Lo que va después del signo `?` en la dirección (`/notas?orden=fecha`) llega en otra prop, `searchParams`.
 También es una promesa.
+
+¿Y si piden una nota que no existe, como `/notas/no-hay`? Hay dos formas de responder.
+La de los ejercicios muestra un mensaje dentro de la página. La otra es llamar a `notFound()`, de `next/navigation`:
+Next.js deja de dibujar la página y muestra el `not-found.tsx` más cercano.
+
+```tsx
+import { notFound } from 'next/navigation'
+
+const nota = await buscarNota(id)
+if (!nota) notFound()
+```
+
+Existen también carpetas que capturan varios trozos a la vez: `app/docs/[...partes]/page.tsx` responde a `/docs/a`,
+a `/docs/a/b` y a más niveles. `partes` llega como una lista de textos. Se usa poco: empieza siempre por `[id]`.
 
 ## Pídeselo al agente
 

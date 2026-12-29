@@ -83,6 +83,24 @@ Tres reglas que evitan casi todos los errores:
 Para la tercera regla existe el paquete `server-only`. Se escribe `import 'server-only'` en el archivo que nunca debe llegar al cliente.
 Si alguien lo importa desde un componente de cliente, la construcción falla con un error claro.
 
+## Lo que suele confundir
+
+**Un componente de cliente también pasa por el servidor.** En la primera visita, Next.js lo dibuja en el servidor
+para enviar HTML que se ve enseguida. Después, en el navegador, React le da vida: conecta los clics y el estado.
+A ese paso se le llama **hidratación**. Por eso `'use client'` no significa «solo en el navegador». Significa «también en el navegador».
+
+De ahí sale el error `window is not defined`: el código que usa `window` corrió en el servidor, donde no existe.
+Lo que depende del navegador va dentro de un `useEffect` o de un evento como `onClick`, que solo se ejecutan allí.
+
+**Un componente de servidor no tiene estado.** Se ejecuta en el servidor, entrega su resultado y termina.
+No queda nada vivo en el navegador a lo que hacerle clic.
+
+**Un componente de cliente no puede ser `async`.** Si necesita datos, que los lea un componente de servidor y se los pase como props.
+
+Una imagen para recordarlo: el servidor es la cocina y el navegador es la mesa.
+En la cocina están los ingredientes y las recetas secretas. A la mesa llega el plato servido,
+y solo lo que la persona necesita tocar: la sal y los cubiertos.
+
 <!-- capitulo -->
 
 ## Variables de entorno
@@ -94,6 +112,28 @@ Las claves se guardan en un archivo `.env.local`, que no se sube a git.
 
 Nunca pongas un secreto en una variable `NEXT_PUBLIC_`.
 
+Un ejemplo de `.env.local`:
+
+```
+CLAVE_API=abc123
+NEXT_PUBLIC_NOMBRE_SITIO=Mis notas
+```
+
+En el código se leen con `process.env`:
+
+```ts
+const clave = process.env.CLAVE_API                  // solo en el servidor
+const nombre = process.env.NEXT_PUBLIC_NOMBRE_SITIO  // también en el navegador
+```
+
+En un componente de cliente, `process.env.CLAVE_API` vale `undefined`. No es un fallo: es la protección funcionando.
+
+Next.js también lee `.env`, `.env.development` y `.env.production`. Si una variable está en varios, `.env.local` gana.
+Compruébalo en la guía de variables de entorno si usas más de uno.
+
+Una variable `NEXT_PUBLIC_` se reemplaza por su valor al construir solo si escribes su nombre completo,
+como `process.env.NEXT_PUBLIC_NOMBRE_SITIO`. Si armas el nombre por partes, no se reemplaza.
+
 ## Errores típicos
 
 | Síntoma | Causa probable |
@@ -102,6 +142,11 @@ Nunca pongas un secreto en una variable `NEXT_PUBLIC_`.
 | Toda la página es de cliente | `'use client'` puesto en `page.tsx` «para que funcione» |
 | Error al pasar una función como prop | Se intentó cruzar la frontera con algo que no se puede enviar |
 | `window is not defined` | Código de navegador ejecutado en el servidor |
+| Error de hidratación: el HTML del servidor no coincide | Algo se dibujó distinto en el servidor y en el navegador: la hora, un número al azar, `window` |
+| Error porque un componente de cliente es `async` | Hay que leer los datos en un componente de servidor y pasarlos como props |
+
+Cuando aparezca un error, lee la primera línea y el nombre del archivo que menciona.
+Casi siempre te dice qué regla de la frontera se rompió. Si no lo entiendes, pégaselo entero al agente y pídele que te lo explique antes de arreglarlo.
 
 ## Pídeselo al agente
 

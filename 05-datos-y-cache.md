@@ -67,6 +67,10 @@ export async function listarNotas() {
 
 Los argumentos de la función forman parte de la clave: `buscar('a')` y `buscar('b')` se guardan por separado.
 
+Dos límites. Lo que entra y sale de una función con `'use cache'` tiene que poder guardarse: textos, números, listas y objetos simples.
+Y dentro no se leen `cookies()` ni `headers()`, porque cambian en cada visita.
+Si los necesitas, léelos fuera y pasa el valor como argumento. Compruébalo en la página de `use cache` de la documentación.
+
 También se puede poner `'use cache'` en un componente o en una página entera.
 
 ## Camino 2: esperar con Suspense
@@ -91,6 +95,30 @@ El título y el texto «Cargando entradas…» se envían de inmediato. La lista
 
 Un archivo `loading.tsx` hace lo mismo para la página entera: Next.js la envuelve en un `<Suspense>` por ti.
 
+## Varias lecturas: en fila o a la vez
+
+Si una página necesita dos datos que no dependen uno del otro, no los esperes uno detrás del otro.
+
+En fila, tarda lo que tarda la primera más lo que tarda la segunda:
+
+```tsx
+const notas = await listarNotas()
+const etiquetas = await listarEtiquetas()
+```
+
+A la vez, tarda lo que tarda la más lenta:
+
+```tsx
+const [notas, etiquetas] = await Promise.all([listarNotas(), listarEtiquetas()])
+```
+
+Esperar en fila sin necesidad se llama **cascada**: cada lectura espera a la anterior. Con `Promise.all` empiezan juntas.
+
+Otra salida es poner cada parte en su propio `<Suspense>`. Así cada una aparece cuando está lista,
+y la más lenta no frena a las demás.
+
+Y si una lectura falla, el `error.tsx` más cercano muestra el error sin tumbar el sitio entero.
+
 <!-- capitulo -->
 
 ## Datos que solo existen al llegar la visita
@@ -102,6 +130,23 @@ Algunas cosas no se pueden preparar por adelantado, porque dependen de quién vi
 - `params` de una ruta dinámica.
 
 Todas se leen con `await` y dentro de `<Suspense>`. Mira `ejercicios/app/notas/[id]/page.tsx`.
+
+Un ejemplo: el tema claro u oscuro que la persona eligió, guardado en una cookie.
+
+```tsx
+import { cookies } from 'next/headers'
+
+async function Tema() {
+  const tema = (await cookies()).get('tema')?.value ?? 'claro'
+  return <p>Tema elegido: {tema}</p>
+}
+```
+
+`Tema` se usa dentro de un `<Suspense>`. El resto de la página ya está preparado y sale enseguida.
+Solo este trozo espera a la visita, porque cada persona tiene su propia cookie.
+
+Piensa en la página como un formulario impreso con huecos: lo impreso se prepara antes,
+y los huecos se rellenan con los datos de cada visita.
 
 Cuidado: nunca guardes con `'use cache'` normal algo que es distinto para cada persona. Otra persona podría verlo.
 Hay variantes para esos casos, como `'use cache: private'`. Compruébalo en la documentación antes de usarlas.

@@ -21,11 +21,19 @@ npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing
 
 La guía pide Node.js 24.15 o posterior para estas versiones.
 
+Qué hace cada paquete: `vitest` ejecuta las pruebas; `@vitejs/plugin-react` le enseña a leer JSX;
+`jsdom` imita un navegador dentro de Node.js; los dos de `@testing-library` dibujan componentes y buscan lo que se ve;
+`vite-tsconfig-paths` entiende el alias `@/`; y `@types/node` trae los tipos de Node.js para TypeScript.
+`-D` los instala solo para desarrollo: no van en la aplicación publicada.
+
 Después:
 
 1. Copia `ejercicios/vitest.config.mts` a la raíz de tu proyecto.
 2. En `package.json`, dentro de `"scripts"`, agrega `"test": "vitest"`.
 3. Ejecuta `npm run test`. Se queda vigilando: al guardar un archivo, repite las pruebas.
+
+Las pruebas van en la carpeta `__tests__/` o junto al archivo que prueban, con `.test.ts` o `.test.tsx` en el nombre.
+Vitest las encuentra solas.
 
 ### Ejemplo mínimo
 
@@ -42,6 +50,31 @@ test('rechaza un título corto', () => {
 
 Se lee así: «espero que `errores.titulo` exista».
 
+Casi todas las pruebas siguen tres pasos: **preparar**, **actuar** y **comprobar**.
+En la de arriba, preparar es elegir los datos, actuar es llamar a `validarNota` y comprobar es el `expect`.
+
+Las comprobaciones más usadas:
+
+| Escribes | Comprueba que… |
+|---|---|
+| `expect(x).toBe(3)` | `x` es exactamente 3 |
+| `expect(lista).toEqual(['a'])` | tiene el mismo contenido, aunque sea otro objeto |
+| `expect(x).toBeDefined()` | `x` existe |
+| `expect(x).toBeUndefined()` | `x` no existe |
+
+### Una prueba de componente
+
+`ejercicios/__tests__/contador.test.tsx` dibuja el contador, busca el botón y le hace clic:
+
+```tsx
+render(<Contador paso={2} />)
+fireEvent.click(screen.getByRole('button', { name: 'Sumar 2' }))
+expect(screen.getByText('2 clic')).toBeDefined()
+```
+
+Busca los elementos como lo haría una persona: por su texto o por lo que son, un botón.
+No por clases de CSS, que cambian cada vez que alguien toca el diseño.
+
 ### Qué probar y con qué
 
 | Qué | Cómo | Ejemplo |
@@ -52,6 +85,14 @@ Se lee así: «espero que `errores.titulo` exista».
 | El recorrido completo | Un navegador automático. Mira las guías de pruebas de la documentación | No se cubre aquí |
 
 Consecuencia práctica: **saca la lógica a funciones simples** en `lib/`. Lo que no depende de Next.js se prueba en segundos.
+
+### Las pruebas y el agente
+
+Una prueba vale si falla cuando el código está mal. Por eso, cuando el agente escriba una prueba nueva,
+rompe a propósito el código y mira que falle. Si sigue pasando, no comprueba nada.
+
+Y vigila la trampa más común: ante una prueba que falla, un agente puede cambiar la prueba en vez de arreglar el código.
+Pídele siempre que te explique la causa antes de tocar nada.
 
 <!-- capitulo -->
 
@@ -70,6 +111,17 @@ npm run build
 ```
 
 Si `npm run build` falla en tu equipo, fallará en el servidor.
+
+### Desarrollo y producción no son iguales
+
+| | Desarrollo: `npm run dev` | Producción: `npm run build` y `npm run start` |
+|---|---|---|
+| Páginas | Se preparan cuando las pides | Se preparan antes, optimizadas |
+| Errores | Aparecen en una ventana sobre la página | Van a la terminal; la persona ve una página de error |
+| Velocidad | Más lento | Rápido |
+| Caché | Puede comportarse distinto | La de verdad |
+
+Por eso, antes de publicar, usa la aplicación un rato en modo producción en tu propio equipo.
 
 ### Las opciones
 
@@ -121,6 +173,8 @@ Antes de elegir, mira en la documentación qué funciones admite cada una.
 - **El disco puede no conservarse.** En contenedores y plataformas, lo que escribes en archivos puede perderse al reiniciar. El `datos/notas.json` del curso solo sirve para practicar: usa una base de datos.
 - **Varias copias del servidor.** La caché vive en la memoria y el disco de cada copia. Con más de una, hay que configurar una caché compartida. Mira la guía de alojamiento propio.
 - **Actualizaciones de seguridad.** Next.js publica correcciones de seguridad con frecuencia. Actualiza con `npx next upgrade` y vuelve a desplegar.
+- **Registros.** En el servidor no tienes la terminal delante. Lo que escribe `console.log` en el servidor va a los registros del proceso o de la plataforma. Aprende dónde mirarlos antes de necesitarlos.
+- **HTTPS.** Publica siempre con HTTPS. El proxy inverso o la plataforma se encargan del certificado.
 
 <!-- capitulo -->
 
@@ -172,6 +226,18 @@ Condiciones:
 - `npm run build` sin errores.
 
 Trabaja con el agente, un pedido pequeño cada vez. Revisa cada cambio con la lista de su lección.
+
+Un orden que funciona:
+
+1. Crea el proyecto y escribe tu `CLAUDE.md` (lección 2).
+2. Arma las rutas y el layout con datos fijos escritos en el código (lección 3).
+3. Agrega el componente de cliente (lección 4).
+4. Mueve los datos a `lib/` y léelos con caché o con `<Suspense>` (lección 5).
+5. Agrega el formulario con su acción y su validación (lección 6).
+6. Escribe las pruebas de la validación (lección 8).
+7. Termina con los estilos y con `npm run build` (lecciones 7 y 8).
+
+Haz un commit al terminar cada paso. Si algo se rompe, vuelves con git al último punto bueno, sin perder el día.
 
 ## Listo cuando…
 

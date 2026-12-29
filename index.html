@@ -268,7 +268,7 @@ No hace falta saber TypeScript: se explica lo mínimo cuando aparece.</p>
 <h2>Leerlo como página</h2>
 <p>Abre <code>index.html</code> en el navegador. Tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
 música de fondo opcional y un temporizador de estudio. Funciona sin internet.</p>
-<p>Cada lección está partida en <strong>capítulos de unos 4 minutos</strong>. Cada capítulo se puede escuchar con voz grabada
+<p>Cada lección está partida en <strong>capítulos de unos 5 minutos</strong>. Cada capítulo se puede escuchar con voz grabada
 y termina con un examen de 3 preguntas: el siguiente capítulo se abre al acertarlas todas. Si fallas, el botón
 «Repasar» te lleva a la parte que lo explica.</p>
 <h2>La idea en una frase</h2>
@@ -492,7 +492,7 @@ El código de <code>ejercicios/</code> todavía no se ejecutó dentro de un proy
 </section>
 <section id="leccion1">
 <h1>1. Por qué Next.js y lo justo de React</h1>
-<p class="cap-info">Capítulo 1 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 1 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -536,6 +536,40 @@ Next.js usa React para dibujar y le agrega lo demás: rutas, servidor, datos.</p
 &lt;Saludo nombre=&quot;Ana&quot; /&gt;
 </code></pre>
 <p>Las props van de arriba hacia abajo: del componente que contiene al contenido. El que las recibe no las cambia.</p>
+<p>Una forma de recordarlo: en <code>&lt;img src="foto.jpg"&gt;</code> la imagen no cambia su propio <code>src</code>. Lo decide quien escribe la etiqueta.
+Con las props pasa lo mismo.</p>
+<h2>Componer: piezas dentro de piezas</h2>
+<p>Los componentes se usan dentro de otros componentes. Así se arma una pantalla entera con piezas pequeñas,
+como bloques de construcción.</p>
+<pre><code class="language-jsx">function Tarjeta({ titulo, texto }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{titulo}&lt;/h2&gt;
+      &lt;p&gt;{texto}&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}
+
+function Inicio() {
+  return (
+    &lt;main&gt;
+      &lt;Tarjeta titulo=&quot;Lunes&quot; texto=&quot;Comprar pan&quot; /&gt;
+      &lt;Tarjeta titulo=&quot;Martes&quot; texto=&quot;Llamar al taller&quot; /&gt;
+    &lt;/main&gt;
+  )
+}
+</code></pre>
+<p><code>Inicio</code> usa dos veces <code>Tarjeta</code>, con datos distintos. Si mañana cambias el diseño de la tarjeta,
+lo cambias en un solo lugar y se actualizan todas.</p>
+<p>Una buena señal para crear un componente nuevo: estás copiando y pegando el mismo trozo de JSX por segunda vez.</p>
+<h2>Errores comunes al empezar</h2>
+<ul>
+<li><strong>Nombre en minúscula.</strong> <code>&lt;saludo /&gt;</code> no funciona como esperas: React cree que es una etiqueta de HTML. Escribe <code>Saludo</code>.</li>
+<li><strong>Olvidar <code>return</code>.</strong> Una función sin <code>return</code> no dibuja nada, y no siempre aparece un error que lo avise.</li>
+<li><strong>Dos etiquetas sueltas.</strong> Si devuelves un <code>&lt;h1&gt;</code> y un <code>&lt;p&gt;</code> sin envolverlos, el editor marca un error. Envuélvelos en <code>&lt;&gt;…&lt;/&gt;</code>.</li>
+<li><strong>Escribir <code>class</code>.</strong> Funciona a medias y deja un aviso en la consola. En JSX se escribe <code>className</code>.</li>
+<li><strong>Querer cambiar una prop.</strong> Si necesitas un dato que cambia, eso no es una prop: es estado. Lo ves en el capítulo siguiente.</li>
+</ul>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion1" data-sigue="leccion1-2" data-titulo="1 · Por qué y lo justo de React (2/2)">
@@ -546,7 +580,7 @@ Next.js usa React para dibujar y le agrega lo demás: rutas, servidor, datos.</p
 </section>
 <section id="leccion1-2">
 <h1>1. Por qué Next.js y lo justo de React <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 2 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 2 de 18. Unos 6 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -574,6 +608,14 @@ function Contador() {
 <li><code>onClick</code> recibe una función. Se ejecuta al hacer clic.</li>
 </ul>
 <p>Las funciones que empiezan con <code>use</code> se llaman <strong>hooks</strong>. Se llaman siempre al inicio del componente, nunca dentro de un <code>if</code>.</p>
+<p>¿Por qué no sirve una variable normal? Porque React no se entera de que cambió.
+Una variable con <code>let</code> se crea de nuevo cada vez que el componente se dibuja, y vuelve a su valor inicial.
+<code>useState</code> guarda el dato fuera de la función y avisa a React para que vuelva a dibujar.</p>
+<p>Cuando el valor nuevo depende del anterior, hay una forma más segura de escribirlo: pasar una función.</p>
+<pre><code class="language-jsx">setCuenta((anterior) =&gt; anterior + 1)
+</code></pre>
+<p>React le da a esa función el valor más reciente. Así no se pierde ningún cambio, aunque haya varios seguidos.</p>
+<p>Cada copia de un componente tiene su propio estado. Si pones dos <code>&lt;Contador /&gt;</code> en la página, cada uno cuenta por su lado.</p>
 <h2>Listas y condiciones</h2>
 <p>Para mostrar una lista se usa <code>map</code>. Cada elemento lleva una <code>key</code> única:</p>
 <pre><code class="language-jsx">&lt;ul&gt;
@@ -582,8 +624,15 @@ function Contador() {
   ))}
 &lt;/ul&gt;
 </code></pre>
+<p>La <code>key</code> le sirve a React para saber qué elemento es cuál cuando la lista cambia: si se agrega, se borra o se ordena.
+Usa un identificador que no cambie, como <code>nota.id</code>. La posición en la lista no sirve si la lista cambia de orden.</p>
 <p>Para mostrar algo solo a veces:</p>
 <pre><code class="language-jsx">{notas.length === 0 &amp;&amp; &lt;p&gt;No hay notas.&lt;/p&gt;}
+</code></pre>
+<p>Cuidado con un detalle: si a la izquierda de <code>&amp;&amp;</code> queda el número 0, React dibuja un 0 en la pantalla.
+Por eso se compara, <code>notas.length === 0</code>, en vez de escribir solo <code>notas.length</code>.</p>
+<p>Para elegir entre dos cosas se usa el operador <code>? :</code>. Se lee «si esto, aquello; si no, lo otro»:</p>
+<pre><code class="language-jsx">{cargando ? &lt;p&gt;Cargando…&lt;/p&gt; : &lt;p&gt;Listo.&lt;/p&gt;}
 </code></pre>
 <h2>Un minuto de TypeScript</h2>
 <p>Los proyectos nuevos de Next.js vienen con <strong>TypeScript</strong>: JavaScript con etiquetas que dicen de qué tipo es cada dato.
@@ -633,7 +682,7 @@ No me des la respuesta hasta que yo conteste. Si fallo, explícame con un ejempl
 </section>
 <section id="leccion2">
 <h1>2. Crear el proyecto con el agente</h1>
-<p class="cap-info">Capítulo 3 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 3 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -759,6 +808,9 @@ npm run dev
 </tr>
 </tbody>
 </table></div>
+<p>Hay dos archivos más que conviene conocer. <code>package-lock.json</code> anota la versión exacta de cada dependencia:
+se sube a git, para que todos instalen lo mismo. <code>.gitignore</code> es la lista de lo que git no debe subir,
+como <code>node_modules/</code>, <code>.next/</code> y las variables de entorno locales (lección 4).</p>
 <h2>Las órdenes de todos los días</h2>
 <div class="tabla"><table>
 <thead>
@@ -791,6 +843,10 @@ npm run dev
 </tbody>
 </table></div>
 <p>Para detener el servidor: <code>Ctrl + C</code> en la terminal.</p>
+<p><code>npm run dev</code> y <code>npm run build</code> no hacen lo mismo. En desarrollo, Next.js prepara cada página cuando la pides
+y muestra los errores sobre la misma página. <code>build</code> prepara todo de una vez, optimizado, y revisa los tipos de TypeScript.
+Por eso un proyecto que «funciona» en desarrollo puede fallar al construir.</p>
+<p>Si el puerto 3000 está ocupado, <code>npm run dev</code> usa otro y lo dice en la terminal. Abre la dirección que imprime.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion2" data-sigue="leccion2-2" data-titulo="2 · Crear el proyecto (2/2)">
@@ -801,7 +857,7 @@ npm run dev
 </section>
 <section id="leccion2-2">
 <h1>2. Crear el proyecto con el agente <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 4 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 4 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -837,6 +893,14 @@ Si no existe, crea uno que remita a <code>AGENTS.md</code> y añade tus propias 
 <p>Mal pedido: «Hazme una página de contacto bonita».</p>
 <p>Buen pedido: «Crea la ruta <code>/contacto</code> con un título y un párrafo. Solo <code>app/contacto/page.tsx</code>.
 No instales nada. Debe verse en <code>http://localhost:3000/contacto</code>».</p>
+<p>Dos costumbres más que ahorran tiempo:</p>
+<ul>
+<li><strong>Un pedido, un cambio.</strong> Si pides cinco cosas a la vez, el agente toca muchos archivos y no sabrás cuál rompió algo. Pide una, revísala y sigue.</li>
+<li><strong>Si algo falla, pega el error exacto.</strong> «No funciona» no le dice nada. Copia el mensaje de la terminal o del navegador, y di qué esperabas y qué pasó.</li>
+</ul>
+<p>Si el agente se equivoca dos veces en lo mismo, para. Pregúntale qué documentación leyó,
+o empieza una conversación nueva con un pedido más pequeño.</p>
+<p>Y recuerda: el agente escribe rápido, pero quien decide qué código se queda eres tú.</p>
 <h2>Pídeselo al agente</h2>
 <p>Abre Claude Code dentro de <code>practica/mi-app</code> y escribe:</p>
 <blockquote>
@@ -879,7 +943,7 @@ Quita lo que sobre. No toques otros archivos. Dime qué guía de node_modules/ne
 </section>
 <section id="leccion3">
 <h1>3. App Router: páginas y layouts</h1>
-<p class="cap-info">Capítulo 5 de 18. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 5 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -949,6 +1013,7 @@ La regla es simple: <strong>las carpetas dentro de <code>app/</code> son las rut
 </tbody>
 </table></div>
 <p>Cada uno exporta un componente con <code>export default</code>.</p>
+<p><code>error.tsx</code> tiene que ser un componente de cliente: su primera línea es <code>'use client'</code>. Lo entenderás en la lección 4.</p>
 <h2>Ejemplo mínimo</h2>
 <p>Una página:</p>
 <pre><code class="language-tsx">// app/page.tsx
@@ -991,6 +1056,44 @@ export default function LayoutNotas({
 </code></pre>
 <p>Con <code>&lt;Link&gt;</code> el cambio de página es rápido: no se recarga todo el sitio.
 Para enlaces a otros sitios, sigue usando <code>&lt;a&gt;</code>.</p>
+<p><code>&lt;Link&gt;</code> además adelanta trabajo. En producción, cuando un enlace aparece en pantalla,
+Next.js empieza a traer esa página antes del clic. Por eso la navegación se siente instantánea.</p>
+<h2>Carpetas que no son rutas</h2>
+<p>No todo lo que hay en <code>app/</code> se puede abrir como dirección. Solo <code>page.tsx</code> y <code>route.ts</code> hacen pública una ruta.
+Puedes dejar otros archivos al lado, como un componente o una función, y nadie podrá abrirlos desde el navegador.</p>
+<p>Hay dos formas de ordenar carpetas sin cambiar las direcciones:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(nombre)</code></td>
+<td>Grupo: ordena. El nombre no aparece en la dirección</td>
+<td><code>app/(tienda)/carrito/page.tsx</code> responde en <code>/carrito</code></td>
+</tr>
+<tr>
+<td><code>_nombre</code></td>
+<td>Privada: Next.js nunca la convierte en ruta</td>
+<td><code>app/_componentes/boton.tsx</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los grupos sirven también para dar un layout distinto a una parte del sitio, por ejemplo a un panel de administración.</p>
+<h2>El título de cada página</h2>
+<p>El texto de la pestaña del navegador se define exportando <code>metadata</code> desde un <code>page.tsx</code> o un <code>layout.tsx</code>:</p>
+<pre><code class="language-tsx">export const metadata = {
+  title: 'Mis notas',
+  description: 'Notas cortas para no olvidar nada',
+}
+</code></pre>
+<p>Lo que pongas en el layout raíz vale para todo el sitio. Una página puede cambiarlo con su propio <code>metadata</code>.</p>
+<p>Un error típico al empezar: crear <code>app/notas/notas.tsx</code> y esperar que responda en <code>/notas</code>.
+No responde. El archivo tiene que llamarse <code>page.tsx</code>.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion3" data-sigue="leccion3-2" data-titulo="3 · App Router (2/2)">
@@ -1001,7 +1104,7 @@ Para enlaces a otros sitios, sigue usando <code>&lt;a&gt;</code>.</p>
 </section>
 <section id="leccion3-2">
 <h1>3. App Router: páginas y layouts <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 6 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 6 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1026,6 +1129,16 @@ Si no lo haces, el servidor de desarrollo muestra un aviso con la solución.
 Mira cómo queda en <code>ejercicios/app/notas/[id]/page.tsx</code>. Se explica en la lección 5.</p>
 <p>Lo que va después del signo <code>?</code> en la dirección (<code>/notas?orden=fecha</code>) llega en otra prop, <code>searchParams</code>.
 También es una promesa.</p>
+<p>¿Y si piden una nota que no existe, como <code>/notas/no-hay</code>? Hay dos formas de responder.
+La de los ejercicios muestra un mensaje dentro de la página. La otra es llamar a <code>notFound()</code>, de <code>next/navigation</code>:
+Next.js deja de dibujar la página y muestra el <code>not-found.tsx</code> más cercano.</p>
+<pre><code class="language-tsx">import { notFound } from 'next/navigation'
+
+const nota = await buscarNota(id)
+if (!nota) notFound()
+</code></pre>
+<p>Existen también carpetas que capturan varios trozos a la vez: <code>app/docs/[...partes]/page.tsx</code> responde a <code>/docs/a</code>,
+a <code>/docs/a/b</code> y a más niveles. <code>partes</code> llega como una lista de textos. Se usa poco: empieza siempre por <code>[id]</code>.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Lee la guía de layouts y páginas en node_modules/next/dist/docs/.
@@ -1066,7 +1179,7 @@ No instales nada. No agregues estilos todavía. Dime qué archivos creaste y cu�
 </section>
 <section id="leccion4">
 <h1>4. Servidor y cliente</h1>
-<p class="cap-info">Capítulo 7 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 7 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -1133,6 +1246,18 @@ Por eso se pone lo más abajo posible: en el botón, no en la página entera.</p
 </ol>
 <p>Para la tercera regla existe el paquete <code>server-only</code>. Se escribe <code>import 'server-only'</code> en el archivo que nunca debe llegar al cliente.
 Si alguien lo importa desde un componente de cliente, la construcción falla con un error claro.</p>
+<h2>Lo que suele confundir</h2>
+<p><strong>Un componente de cliente también pasa por el servidor.</strong> En la primera visita, Next.js lo dibuja en el servidor
+para enviar HTML que se ve enseguida. Después, en el navegador, React le da vida: conecta los clics y el estado.
+A ese paso se le llama <strong>hidratación</strong>. Por eso <code>'use client'</code> no significa «solo en el navegador». Significa «también en el navegador».</p>
+<p>De ahí sale el error <code>window is not defined</code>: el código que usa <code>window</code> corrió en el servidor, donde no existe.
+Lo que depende del navegador va dentro de un <code>useEffect</code> o de un evento como <code>onClick</code>, que solo se ejecutan allí.</p>
+<p><strong>Un componente de servidor no tiene estado.</strong> Se ejecuta en el servidor, entrega su resultado y termina.
+No queda nada vivo en el navegador a lo que hacerle clic.</p>
+<p><strong>Un componente de cliente no puede ser <code>async</code>.</strong> Si necesita datos, que los lea un componente de servidor y se los pase como props.</p>
+<p>Una imagen para recordarlo: el servidor es la cocina y el navegador es la mesa.
+En la cocina están los ingredientes y las recetas secretas. A la mesa llega el plato servido,
+y solo lo que la persona necesita tocar: la sal y los cubiertos.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion4" data-sigue="leccion4-2" data-titulo="4 · Servidor y cliente (2/2)">
@@ -1143,7 +1268,7 @@ Si alguien lo importa desde un componente de cliente, la construcción falla con
 </section>
 <section id="leccion4-2">
 <h1>4. Servidor y cliente <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 8 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 8 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1155,6 +1280,19 @@ Si alguien lo importa desde un componente de cliente, la construcción falla con
 <li>Una variable que empieza con <code>NEXT_PUBLIC_</code> se copia dentro del JavaScript del navegador al construir.</li>
 </ul>
 <p>Nunca pongas un secreto en una variable <code>NEXT_PUBLIC_</code>.</p>
+<p>Un ejemplo de <code>.env.local</code>:</p>
+<pre><code>CLAVE_API=abc123
+NEXT_PUBLIC_NOMBRE_SITIO=Mis notas
+</code></pre>
+<p>En el código se leen con <code>process.env</code>:</p>
+<pre><code class="language-ts">const clave = process.env.CLAVE_API                  // solo en el servidor
+const nombre = process.env.NEXT_PUBLIC_NOMBRE_SITIO  // también en el navegador
+</code></pre>
+<p>En un componente de cliente, <code>process.env.CLAVE_API</code> vale <code>undefined</code>. No es un fallo: es la protección funcionando.</p>
+<p>Next.js también lee <code>.env</code>, <code>.env.development</code> y <code>.env.production</code>. Si una variable está en varios, <code>.env.local</code> gana.
+Compruébalo en la guía de variables de entorno si usas más de uno.</p>
+<p>Una variable <code>NEXT_PUBLIC_</code> se reemplaza por su valor al construir solo si escribes su nombre completo,
+como <code>process.env.NEXT_PUBLIC_NOMBRE_SITIO</code>. Si armas el nombre por partes, no se reemplaza.</p>
 <h2>Errores típicos</h2>
 <div class="tabla"><table>
 <thead>
@@ -1180,8 +1318,18 @@ Si alguien lo importa desde un componente de cliente, la construcción falla con
 <td><code>window is not defined</code></td>
 <td>Código de navegador ejecutado en el servidor</td>
 </tr>
+<tr>
+<td>Error de hidratación: el HTML del servidor no coincide</td>
+<td>Algo se dibujó distinto en el servidor y en el navegador: la hora, un número al azar, <code>window</code></td>
+</tr>
+<tr>
+<td>Error porque un componente de cliente es <code>async</code></td>
+<td>Hay que leer los datos en un componente de servidor y pasarlos como props</td>
+</tr>
 </tbody>
 </table></div>
+<p>Cuando aparezca un error, lee la primera línea y el nombre del archivo que menciona.
+Casi siempre te dice qué regla de la frontera se rompió. Si no lo entiendes, pégaselo entero al agente y pídele que te lo explique antes de arreglarlo.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>En la página de inicio quiero un botón «Me gusta» que cuente los clics.
@@ -1221,7 +1369,7 @@ Al terminar, dime qué archivos son de cliente y por qué.</p>
 </section>
 <section id="leccion5">
 <h1>5. Datos y caché</h1>
-<p class="cap-info">Capítulo 9 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 9 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -1291,6 +1439,9 @@ export async function listarNotas() {
 <li><code>cacheTag('notas')</code> le pone una etiqueta, para poder invalidarla cuando cambien los datos (lección 6).</li>
 </ul>
 <p>Los argumentos de la función forman parte de la clave: <code>buscar('a')</code> y <code>buscar('b')</code> se guardan por separado.</p>
+<p>Dos límites. Lo que entra y sale de una función con <code>'use cache'</code> tiene que poder guardarse: textos, números, listas y objetos simples.
+Y dentro no se leen <code>cookies()</code> ni <code>headers()</code>, porque cambian en cada visita.
+Si los necesitas, léelos fuera y pasa el valor como argumento. Compruébalo en la página de <code>use cache</code> de la documentación.</p>
 <p>También se puede poner <code>'use cache'</code> en un componente o en una página entera.</p>
 <h2>Camino 2: esperar con Suspense</h2>
 <pre><code class="language-tsx">import { Suspense } from 'react'
@@ -1309,6 +1460,19 @@ export default function Page() {
 <p><code>UltimasEntradas</code> es un componente <code>async</code> que lee datos sin caché.
 El título y el texto «Cargando entradas…» se envían de inmediato. La lista llega cuando está lista.</p>
 <p>Un archivo <code>loading.tsx</code> hace lo mismo para la página entera: Next.js la envuelve en un <code>&lt;Suspense&gt;</code> por ti.</p>
+<h2>Varias lecturas: en fila o a la vez</h2>
+<p>Si una página necesita dos datos que no dependen uno del otro, no los esperes uno detrás del otro.</p>
+<p>En fila, tarda lo que tarda la primera más lo que tarda la segunda:</p>
+<pre><code class="language-tsx">const notas = await listarNotas()
+const etiquetas = await listarEtiquetas()
+</code></pre>
+<p>A la vez, tarda lo que tarda la más lenta:</p>
+<pre><code class="language-tsx">const [notas, etiquetas] = await Promise.all([listarNotas(), listarEtiquetas()])
+</code></pre>
+<p>Esperar en fila sin necesidad se llama <strong>cascada</strong>: cada lectura espera a la anterior. Con <code>Promise.all</code> empiezan juntas.</p>
+<p>Otra salida es poner cada parte en su propio <code>&lt;Suspense&gt;</code>. Así cada una aparece cuando está lista,
+y la más lenta no frena a las demás.</p>
+<p>Y si una lectura falla, el <code>error.tsx</code> más cercano muestra el error sin tumbar el sitio entero.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion5" data-sigue="leccion5-2" data-titulo="5 · Datos y caché (2/2)">
@@ -1332,6 +1496,18 @@ El título y el texto «Cargando entradas…» se envían de inmediato. La lista
 <li><code>params</code> de una ruta dinámica.</li>
 </ul>
 <p>Todas se leen con <code>await</code> y dentro de <code>&lt;Suspense&gt;</code>. Mira <code>ejercicios/app/notas/[id]/page.tsx</code>.</p>
+<p>Un ejemplo: el tema claro u oscuro que la persona eligió, guardado en una cookie.</p>
+<pre><code class="language-tsx">import { cookies } from 'next/headers'
+
+async function Tema() {
+  const tema = (await cookies()).get('tema')?.value ?? 'claro'
+  return &lt;p&gt;Tema elegido: {tema}&lt;/p&gt;
+}
+</code></pre>
+<p><code>Tema</code> se usa dentro de un <code>&lt;Suspense&gt;</code>. El resto de la página ya está preparado y sale enseguida.
+Solo este trozo espera a la visita, porque cada persona tiene su propia cookie.</p>
+<p>Piensa en la página como un formulario impreso con huecos: lo impreso se prepara antes,
+y los huecos se rellenan con los datos de cada visita.</p>
 <p>Cuidado: nunca guardes con <code>'use cache'</code> normal algo que es distinto para cada persona. Otra persona podría verlo.
 Hay variantes para esos casos, como <code>'use cache: private'</code>. Compruébalo en la documentación antes de usarlas.</p>
 <h2>Si tu proyecto no tiene Cache Components</h2>
@@ -1380,7 +1556,7 @@ No instales ninguna base de datos.</p>
 </section>
 <section id="leccion6">
 <h1>6. Server Actions y formularios</h1>
-<p class="cap-info">Capítulo 11 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 11 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -1494,6 +1670,17 @@ import { redirect } from 'next/navigation'
 updateTag('notas')
 redirect('/notas')
 </code></pre>
+<h2>Funciona aunque JavaScript no haya cargado</h2>
+<p>Un formulario con una Server Action dentro de un componente de servidor se envía aunque el JavaScript de la página
+todavía no haya llegado. El navegador lo manda como un formulario de toda la vida.
+Cuando JavaScript ya está listo, Next.js lo envía sin recargar la página.</p>
+<h2>Errores comunes con acciones</h2>
+<ul>
+<li><strong>Falta el <code>name</code>.</strong> Un campo sin atributo <code>name</code> no llega en el <code>FormData</code>: <code>formData.get</code> devuelve <code>null</code>.</li>
+<li><strong><code>redirect</code> dentro de <code>try</code>.</strong> <code>redirect</code> funciona lanzando un error especial. Si está dentro de un <code>try … catch</code>, el <code>catch</code> lo atrapa y la redirección no ocurre. Ponlo después del bloque.</li>
+<li><strong>Devolver algo que no se puede enviar.</strong> Lo que devuelve la acción viaja al navegador. Devuelve textos, números y objetos simples.</li>
+<li><strong>Confiar en el botón desactivado.</strong> Evita el doble clic de una persona, pero no frena a quien llama directo. La validación sigue en el servidor.</li>
+</ul>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion6" data-sigue="leccion6-2" data-titulo="6 · Acciones y formularios (2/2)">
@@ -1504,7 +1691,7 @@ redirect('/notas')
 </section>
 <section id="leccion6-2">
 <h1>6. Server Actions y formularios <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 12 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 12 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1516,6 +1703,18 @@ redirect('/notas')
 <li><code>app/notas/acciones.ts</code>: valida, guarda, invalida y redirige.</li>
 <li><code>app/notas/nueva/formulario.tsx</code>: muestra los errores y el estado «Guardando…».</li>
 </ul>
+<p>Esto es lo que pasa, paso a paso, cuando alguien escribe una nota y pulsa «Guardar»:</p>
+<ol>
+<li>El navegador envía el formulario a la acción. <code>pendiente</code> pasa a <code>true</code> y el botón dice «Guardando…».</li>
+<li>En el servidor, <code>crearNotaAccion</code> recibe el estado anterior y el <code>FormData</code>.</li>
+<li>Llama a <code>validarNota</code>. Si hay errores, devuelve un estado con los mensajes y con lo que la persona escribió.</li>
+<li>El formulario recibe ese estado. Muestra cada error junto a su campo y vuelve a rellenar los campos con <code>defaultValue</code>. No se pierde nada.</li>
+<li>Si no hay errores, la acción guarda la nota con <code>crearNota</code>.</li>
+<li><code>updateTag('notas')</code> caduca la lista guardada en caché.</li>
+<li><code>redirect('/notas')</code> lleva a la lista, que ya muestra la nota nueva.</li>
+</ol>
+<p>Fíjate en el reparto: <code>validar.ts</code> decide qué es válido, la acción decide qué hacer y el formulario solo muestra.
+Cada archivo tiene un trabajo. Por eso la validación se puede probar sola, sin Next.js, como verás en la lección 8.</p>
 <h2>Pídeselo al agente</h2>
 <blockquote>
 <p>Lee la guía de Server Actions y la de formularios en node_modules/next/dist/docs/.
@@ -1559,7 +1758,7 @@ Usa useActionState. No instales bibliotecas. Pon la validación en lib/validar.t
 </section>
 <section id="leccion7">
 <h1>7. Route handlers, estilos y acceso</h1>
-<p class="cap-info">Capítulo 13 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 13 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica. Son tres temas cortos.</p>
@@ -1585,6 +1784,47 @@ export async function GET(request: Request) {
 </ul>
 <p>El ejemplo completo está en <code>ejercicios/app/api/notas/route.ts</code>: un <code>GET</code> que lista y un <code>POST</code> que valida y crea.</p>
 <p>Igual que una Server Action, un route handler es una puerta a la calle: valida y comprueba permisos.</p>
+<h3>Códigos de respuesta</h3>
+<p>El número que acompaña a cada respuesta le dice al otro programa qué pasó, sin tener que leer el texto:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Todo bien</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Creado</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Lo que enviaste está mal</td>
+</tr>
+<tr>
+<td>401</td>
+<td>No sé quién eres</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Sé quién eres, pero no tienes permiso</td>
+</tr>
+<tr>
+<td>404</td>
+<td>No existe</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Falló el servidor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se elige con la opción <code>status</code>: <code>Response.json(nota, { status: 201 })</code>. Si no la pones, es 200.</p>
 <h2>Parte B: estilos con Tailwind</h2>
 <h3>Qué es</h3>
 <p><strong>Tailwind CSS</strong> es una forma de dar estilo escribiendo clases cortas en el mismo JSX.
@@ -1632,6 +1872,12 @@ Cada clase hace una sola cosa. Los proyectos nuevos ya lo traen instalado.</p>
 La instalación a mano cambió entre versiones: si la necesitas, sigue la guía de CSS de la documentación, no un tutorial antiguo.</p>
 <p>Otras opciones que Next.js admite: CSS Modules (un archivo <code>.module.css</code> por componente), CSS global y Sass.</p>
 <p>No memorices clases. Aprende veinte y busca el resto en <a target="_blank" rel="noopener" href="https://tailwindcss.com/docs">tailwindcss.com/docs</a>.</p>
+<h3>Tres ideas que evitan sorpresas</h3>
+<ul>
+<li><strong>Primero el celular.</strong> Una clase sin prefijo vale para todas las pantallas. <code>md:</code> la cambia desde las medianas en adelante. Diseña para la pantalla pequeña y después agrega lo de las grandes.</li>
+<li><strong>Estados con prefijo.</strong> <code>hover:bg-gray-100</code> cambia el fondo al pasar el ratón. <code>dark:</code> aplica solo en modo oscuro.</li>
+<li><strong>No armes clases por partes.</strong> Tailwind busca las clases completas escritas en tus archivos. Si construyes <code>'text-' + color + '-600'</code>, no la encuentra y no genera ese estilo. Escribe siempre la clase entera.</li>
+</ul>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion7" data-sigue="leccion7-2" data-titulo="7 · Rutas, estilos y acceso (2/3)">
@@ -1642,7 +1888,7 @@ La instalación a mano cambió entre versiones: si la necesitas, sigue la guía 
 </section>
 <section id="leccion7-2">
 <h1>7. Route handlers, estilos y acceso <small>(2 de 3)</small></h1>
-<p class="cap-info">Capítulo 14 de 18. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 14 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1678,6 +1924,35 @@ La instalación a mano cambió entre versiones: si la necesitas, sigue la guía 
 <li><strong>Hacerlo a mano</strong>, con una biblioteca de sesiones. La guía nombra <code>iron-session</code> y <code>jose</code>. Sirve para aprender. Para producción, solo si sabes bien lo que haces.</li>
 </ol>
 <p>No guardes contraseñas en texto plano ni inventes tu propio cifrado.</p>
+<h3>Cómo se recuerda la sesión</h3>
+<p>Después de entrar, el navegador guarda una <strong>cookie</strong>: un dato pequeño que envía en cada petición.
+La guía oficial explica dos formas de usarla:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Qué guarda la cookie</th>
+<th>A tener en cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin estado</td>
+<td>La sesión entera, cifrada</td>
+<td>Más simple. Cerrar una sesión antes de que caduque es difícil</td>
+</tr>
+<tr>
+<td>En base de datos</td>
+<td>Solo un identificador</td>
+<td>Una consulta más, pero el servidor puede cerrar la sesión cuando quiera</td>
+</tr>
+</tbody>
+</table></div>
+<p>La cookie de sesión lleva tres opciones: <code>httpOnly</code>, para que el JavaScript de la página no pueda leerla;
+<code>secure</code>, para que solo viaje por HTTPS; y <code>sameSite</code>, para que otros sitios no la envíen en tu nombre.</p>
+<p>Las contraseñas no se guardan tal cual. Se guarda un <strong>hash</strong>: una huella que no se puede revertir,
+hecha con un algoritmo lento pensado para eso, como bcrypt o Argon2.
+Al entrar, se calcula la huella de lo que escribió la persona y se compara con la guardada.</p>
 <h3>Dónde se comprueba</h3>
 <p>La guía oficial recomienda una <strong>capa de acceso a datos</strong>: un solo lugar con las funciones que leen y escriben datos,
 y que comprueban la sesión antes de hacerlo. Así ninguna página se olvida.</p>
@@ -1690,7 +1965,27 @@ y que comprueban la sesión antes de hacerlo. Así ninguna página se olvida.</p
 <p>Existe además el archivo <code>proxy.ts</code>, que se ejecuta antes de atender cada petición.
 En tutoriales anteriores a la versión 16 aparece con otro nombre: compruébalo en la documentación.
 Sirve para redirigir rápido a quien no entró. <strong>No es suficiente por sí solo</strong>: la comprobación real va junto a los datos.</p>
+<p>Qué responder cuando falla cada pregunta: si no hay sesión, se lleva a la persona a la página de entrada,
+o el route handler responde 401. Si hay sesión pero no permiso, se responde 403 o se muestra un mensaje.
+Y no se dice más de la cuenta. Al fallar la entrada, el mensaje es «correo o contraseña incorrectos»,
+sin aclarar cuál de los dos falló, para no dar pistas a quien prueba cuentas ajenas.</p>
 <p>Ocultar un botón no es seguridad. La dirección sigue existiendo.</p>
+<h3>Un ejemplo de autorización</h3>
+<p>Ana entró al sistema. Abre su nota en <code>/notas/7</code> y la borra. Funciona.
+Ahora prueba con <code>/notas/8</code>, que es de otra persona. Si el código solo comprobó que Ana tiene sesión, también la borra.
+Es un fallo de autorización, y de los más comunes.</p>
+<p>La comprobación correcta va en la capa de acceso a datos:</p>
+<pre><code class="language-ts">// Idea para entenderlo, no es código de los ejercicios
+export async function borrarNota(id: string) {
+  const sesion = await verificarSesion()        // ¿quién eres?
+  const nota = await buscarNota(id)
+  if (!nota || nota.autor !== sesion.usuarioId) {
+    throw new Error('Sin permiso')               // ¿puedes hacer esto?
+  }
+  // recién aquí se borra
+}
+</code></pre>
+<p>Las dos preguntas, en el mismo sitio y antes de tocar los datos. Así ninguna página, acción ni handler puede saltárselas.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion7-2" data-sigue="leccion7-3" data-titulo="7 · Rutas, estilos y acceso (3/3)">
@@ -1701,7 +1996,7 @@ Sirve para redirigir rápido a quien no entró. <strong>No es suficiente por sí
 </section>
 <section id="leccion7-3">
 <h1>7. Route handlers, estilos y acceso <small>(3 de 3)</small></h1>
-<p class="cap-info">Capítulo 15 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 15 de 18. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1721,6 +2016,8 @@ Propón dos formas de añadir inicio de sesión a este proyecto: una con una bib
 Para cada una: qué archivos se crean, dónde se comprueba el permiso y qué riesgos tiene.
 Di cuál elegirías para un proyecto pequeño y por qué.</p>
 </blockquote>
+<p>Fíjate en que el segundo pedido empieza con «No escribas código». En algo delicado como la autenticación,
+primero conviene entender el plan y sus riesgos. El código viene después, en pedidos pequeños que puedas revisar uno por uno.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>¿El <code>POST</code> valida en el servidor y responde 400 si falta algo? Pruébalo con <code>curl</code>. Las órdenes están en la página de ejercicios.</li>
@@ -1730,6 +2027,21 @@ Di cuál elegirías para un proyecto pequeño y por qué.</p>
 <li>En el plan de autenticación: ¿comprueba permisos dentro de las acciones y los handlers, o solo en <code>proxy.ts</code>?</li>
 <li>¿El plan dice dónde se guardan los secretos? Deben ir en variables de entorno sin <code>NEXT_PUBLIC_</code>.</li>
 </ul>
+<h3>Probarlo desde la terminal</h3>
+<p><code>curl</code> envía peticiones sin navegador. Con la opción <code>-i</code> muestra también el código de respuesta.
+Tres pruebas que cubren lo importante:</p>
+<pre><code>curl -i http://localhost:3000/api/notas
+curl -i -X POST http://localhost:3000/api/notas -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;titulo\&quot;:\&quot;\&quot;,\&quot;texto\&quot;:\&quot;Hola\&quot;}&quot;
+curl -i -X POST http://localhost:3000/api/notas -H &quot;Content-Type: application/json&quot; -d &quot;esto no es JSON&quot;
+</code></pre>
+<p>La primera debe responder 200 con la lista. La segunda, 400 con el error del título vacío.
+La tercera, 400 con el aviso de que el cuerpo debe ser JSON.
+Si alguna responde 500, hay un caso que el handler no controla: pídele al agente que lo arregle y vuelve a probar.</p>
+<h3>Cómo leer el plan de autenticación</h3>
+<p>Un plan bueno es concreto. Desconfía si solo dice «usar una biblioteca» o «proteger las rutas».
+Debe nombrar los archivos, decir en qué función se comprueba la sesión y qué pasa cuando no hay sesión:
+¿redirige, responde 401 o muestra un mensaje? Si una parte te resulta vaga, pregúntale otra vez.
+Corregir un plan cuesta mucho menos que corregir código ya escrito.</p>
 <h2>Práctica</h2>
 <ol>
 <li>De memoria: ¿cuándo usas una Server Action y cuándo un route handler?</li>
@@ -1754,7 +2066,7 @@ Di cuál elegirías para un proyecto pequeño y por qué.</p>
 </section>
 <section id="leccion8">
 <h1>8. Pruebas y despliegue</h1>
-<p class="cap-info">Capítulo 16 de 18. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 16 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p>Tiempo: 45 minutos de lectura y 2 horas de práctica.</p>
@@ -1768,12 +2080,18 @@ Cuando un agente escribe el código, las pruebas son tu red: te dicen si el últ
 <pre><code>npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom vite-tsconfig-paths @types/node@24
 </code></pre>
 <p>La guía pide Node.js 24.15 o posterior para estas versiones.</p>
+<p>Qué hace cada paquete: <code>vitest</code> ejecuta las pruebas; <code>@vitejs/plugin-react</code> le enseña a leer JSX;
+<code>jsdom</code> imita un navegador dentro de Node.js; los dos de <code>@testing-library</code> dibujan componentes y buscan lo que se ve;
+<code>vite-tsconfig-paths</code> entiende el alias <code>@/</code>; y <code>@types/node</code> trae los tipos de Node.js para TypeScript.
+<code>-D</code> los instala solo para desarrollo: no van en la aplicación publicada.</p>
 <p>Después:</p>
 <ol>
 <li>Copia <code>ejercicios/vitest.config.mts</code> a la raíz de tu proyecto.</li>
 <li>En <code>package.json</code>, dentro de <code>"scripts"</code>, agrega <code>"test": "vitest"</code>.</li>
 <li>Ejecuta <code>npm run test</code>. Se queda vigilando: al guardar un archivo, repite las pruebas.</li>
 </ol>
+<p>Las pruebas van en la carpeta <code>__tests__/</code> o junto al archivo que prueban, con <code>.test.ts</code> o <code>.test.tsx</code> en el nombre.
+Vitest las encuentra solas.</p>
 <h3>Ejemplo mínimo</h3>
 <pre><code class="language-ts">// __tests__/validar.test.ts
 import { expect, test } from 'vitest'
@@ -1785,6 +2103,43 @@ test('rechaza un título corto', () =&gt; {
 })
 </code></pre>
 <p>Se lee así: «espero que <code>errores.titulo</code> exista».</p>
+<p>Casi todas las pruebas siguen tres pasos: <strong>preparar</strong>, <strong>actuar</strong> y <strong>comprobar</strong>.
+En la de arriba, preparar es elegir los datos, actuar es llamar a <code>validarNota</code> y comprobar es el <code>expect</code>.</p>
+<p>Las comprobaciones más usadas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escribes</th>
+<th>Comprueba que…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expect(x).toBe(3)</code></td>
+<td><code>x</code> es exactamente 3</td>
+</tr>
+<tr>
+<td><code>expect(lista).toEqual(['a'])</code></td>
+<td>tiene el mismo contenido, aunque sea otro objeto</td>
+</tr>
+<tr>
+<td><code>expect(x).toBeDefined()</code></td>
+<td><code>x</code> existe</td>
+</tr>
+<tr>
+<td><code>expect(x).toBeUndefined()</code></td>
+<td><code>x</code> no existe</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Una prueba de componente</h3>
+<p><code>ejercicios/__tests__/contador.test.tsx</code> dibuja el contador, busca el botón y le hace clic:</p>
+<pre><code class="language-tsx">render(&lt;Contador paso={2} /&gt;)
+fireEvent.click(screen.getByRole('button', { name: 'Sumar 2' }))
+expect(screen.getByText('2 clic')).toBeDefined()
+</code></pre>
+<p>Busca los elementos como lo haría una persona: por su texto o por lo que son, un botón.
+No por clases de CSS, que cambian cada vez que alguien toca el diseño.</p>
 <h3>Qué probar y con qué</h3>
 <div class="tabla"><table>
 <thead>
@@ -1818,6 +2173,11 @@ test('rechaza un título corto', () =&gt; {
 </tbody>
 </table></div>
 <p>Consecuencia práctica: <strong>saca la lógica a funciones simples</strong> en <code>lib/</code>. Lo que no depende de Next.js se prueba en segundos.</p>
+<h3>Las pruebas y el agente</h3>
+<p>Una prueba vale si falla cuando el código está mal. Por eso, cuando el agente escriba una prueba nueva,
+rompe a propósito el código y mira que falle. Si sigue pasando, no comprueba nada.</p>
+<p>Y vigila la trampa más común: ante una prueba que falla, un agente puede cambiar la prueba en vez de arreglar el código.
+Pídele siempre que te explique la causa antes de tocar nada.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion8" data-sigue="leccion8-2" data-titulo="8 · Pruebas y despliegue (2/3)">
@@ -1828,7 +2188,7 @@ test('rechaza un título corto', () =&gt; {
 </section>
 <section id="leccion8-2">
 <h1>8. Pruebas y despliegue <small>(2 de 3)</small></h1>
-<p class="cap-info">Capítulo 17 de 18. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 17 de 18. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1842,6 +2202,39 @@ npm run test
 npm run build
 </code></pre>
 <p>Si <code>npm run build</code> falla en tu equipo, fallará en el servidor.</p>
+<h3>Desarrollo y producción no son iguales</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Desarrollo: <code>npm run dev</code></th>
+<th>Producción: <code>npm run build</code> y <code>npm run start</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Páginas</td>
+<td>Se preparan cuando las pides</td>
+<td>Se preparan antes, optimizadas</td>
+</tr>
+<tr>
+<td>Errores</td>
+<td>Aparecen en una ventana sobre la página</td>
+<td>Van a la terminal; la persona ve una página de error</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Más lento</td>
+<td>Rápido</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td>Puede comportarse distinto</td>
+<td>La de verdad</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por eso, antes de publicar, usa la aplicación un rato en modo producción en tu propio equipo.</p>
 <h3>Las opciones</h3>
 <div class="tabla"><table>
 <thead>
@@ -1902,6 +2295,8 @@ Antes de elegir, mira en la documentación qué funciones admite cada una.</p>
 <li><strong>El disco puede no conservarse.</strong> En contenedores y plataformas, lo que escribes en archivos puede perderse al reiniciar. El <code>datos/notas.json</code> del curso solo sirve para practicar: usa una base de datos.</li>
 <li><strong>Varias copias del servidor.</strong> La caché vive en la memoria y el disco de cada copia. Con más de una, hay que configurar una caché compartida. Mira la guía de alojamiento propio.</li>
 <li><strong>Actualizaciones de seguridad.</strong> Next.js publica correcciones de seguridad con frecuencia. Actualiza con <code>npx next upgrade</code> y vuelve a desplegar.</li>
+<li><strong>Registros.</strong> En el servidor no tienes la terminal delante. Lo que escribe <code>console.log</code> en el servidor va a los registros del proceso o de la plataforma. Aprende dónde mirarlos antes de necesitarlos.</li>
+<li><strong>HTTPS.</strong> Publica siempre con HTTPS. El proxy inverso o la plataforma se encargan del certificado.</li>
 </ul>
 
 <h2>Examen del capítulo</h2>
@@ -1913,7 +2308,7 @@ Antes de elegir, mira en la documentación qué funciones admite cada una.</p>
 </section>
 <section id="leccion8-3">
 <h1>8. Pruebas y despliegue <small>(3 de 3)</small></h1>
-<p class="cap-info">Capítulo 18 de 18. Unos 4 minutos. Al final hay un examen corto.</p>
+<p class="cap-info">Capítulo 18 de 18. Unos 5 minutos. Al final hay un examen corto.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1965,6 +2360,17 @@ Dime qué le falta para producción. No lo cambies todavía.</p>
 <li><code>npm run build</code> sin errores.</li>
 </ul>
 <p>Trabaja con el agente, un pedido pequeño cada vez. Revisa cada cambio con la lista de su lección.</p>
+<p>Un orden que funciona:</p>
+<ol>
+<li>Crea el proyecto y escribe tu <code>CLAUDE.md</code> (lección 2).</li>
+<li>Arma las rutas y el layout con datos fijos escritos en el código (lección 3).</li>
+<li>Agrega el componente de cliente (lección 4).</li>
+<li>Mueve los datos a <code>lib/</code> y léelos con caché o con <code>&lt;Suspense&gt;</code> (lección 5).</li>
+<li>Agrega el formulario con su acción y su validación (lección 6).</li>
+<li>Escribe las pruebas de la validación (lección 8).</li>
+<li>Termina con los estilos y con <code>npm run build</code> (lecciones 7 y 8).</li>
+</ol>
+<p>Haz un commit al terminar cada paso. Si algo se rompe, vuelves con git al último punto bueno, sin perder el día.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li>Tienes pruebas que fallan cuando rompes el código y pasan cuando lo arreglas.</li>
@@ -3512,7 +3918,7 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   });
 }));
 </script>
-<script>window.GRABADO = {"inicio":{"h":"sd2tvz","a":"audio/inicio.mp3","d":443.66,"b":[0.0,3.98,8.62,23.18,34.2,36.55,51.22,68.74,71.14,82.34,90.43,93.07,97.82,100.68,107.45,111.36,123.43,131.45,133.32,141.82,154.54,166.08,177.26,186.31,195.65,206.09,217.13,227.04,233.54,235.58,244.61,254.23,262.18,270.19,278.21,286.22,293.52,302.02,304.66,315.12,326.76,336.98,345.17,357.74,360.17,364.08,369.91,380.98,390.5,397.99,406.54,409.1,419.38,421.61,425.76,427.63]},"leccion1":{"h":"qnvkmq","a":"audio/leccion1.mp3","d":200.38,"b":[0.0,4.18,13.18,17.98,20.42,26.38,51.12,71.3,83.5,97.92,99.84,112.87,117.58,119.45,125.81,134.45,137.4,142.63,148.85,157.27,162.41,164.28,171.55,179.54,181.85,189.31,194.04]},"leccion1-2":{"h":"1fatt3p","a":"audio/leccion1-2.mp3","d":226.44,"b":[0.0,4.8,13.78,15.65,25.61,27.5,31.9,34.18,40.32,45.6,53.86,56.3,62.09,64.94,67.46,80.5,94.46,96.53,111.34,113.59,119.06,138.98,141.19,146.88,154.03,160.25,162.12,167.64,175.94,181.66,186.7,188.57,194.42,197.95,204.55,208.63,210.94,216.31,220.73]},"leccion2":{"h":"1e7q0nl","a":"audio/leccion2.mp3","d":270.89,"b":[0.0,3.26,12.19,16.99,18.86,31.73,33.72,44.57,46.87,51.79,53.86,57.67,63.36,70.49,75.29,81.74,89.45,96.53,104.69,110.78,117.62,127.58,133.97,141.84,144.07,148.01,155.66,162.38,168.12,173.93,179.47,185.59,190.39,194.95,203.38,210.65,213.5,216.53,223.63,232.08,236.76,241.3,246.79,250.9,253.2,257.57,263.78]},"leccion2-2":{"h":"11wyy0q","a":"audio/leccion2-2.mp3","d":257.26,"b":[0.0,4.18,13.27,16.06,20.74,25.49,34.78,38.28,50.14,65.52,73.44,76.13,79.08,81.79,84.91,88.01,92.09,96.26,111.65,113.9,118.56,132.6,134.47,153.58,155.78,161.64,166.87,174.22,182.71,184.58,187.85,196.54,204.5,208.63,216.26,218.14,221.9,229.18,233.93,238.42,240.72,247.92,252.89]},"leccion3":{"h":"1na2s5j","a":"audio/leccion3.mp3","d":181.06,"b":[0.0,3.6,12.58,17.38,19.25,30.17,33.48,38.86,45.86,54.96,68.45,73.8,76.46,79.87,83.59,89.06,93.84,97.92,103.03,108.05,111.96,114.02,115.9,122.83,129.65,132.02,139.87,148.13,150.02,154.39,163.37,165.67,171.74,175.39]},"leccion3-2":{"h":"16fo96h","a":"audio/leccion3-2.mp3","d":252.7,"b":[0.0,4.58,13.58,15.84,28.97,35.26,43.46,72.1,82.7,84.96,130.82,133.03,139.03,144.0,150.58,157.58,167.54,169.42,183.82,187.87,191.69,204.05,213.5,215.38,221.18,224.28,228.29,231.84,234.14,240.67,245.26]},"leccion4":{"h":"19y88hq","a":"audio/leccion4.mp3","d":196.92,"b":[0.0,2.66,11.76,16.56,21.89,23.76,27.79,44.23,56.74,59.09,62.66,66.38,70.42,74.98,78.5,83.09,85.63,90.6,98.38,100.44,102.89,105.82,112.34,114.22,126.91,130.61,142.03,150.02,159.74,174.84,177.14,182.59,189.86]},"leccion4-2":{"h":"bi4nih","a":"audio/leccion4-2.mp3","d":212.52,"b":[0.0,3.58,12.6,14.83,19.94,23.66,30.86,35.78,38.04,41.59,47.86,54.77,61.7,67.51,69.77,91.44,93.65,98.81,103.44,110.38,115.13,123.36,125.23,137.98,146.35,153.41,157.3,167.47,169.34,174.65,179.42,184.75,188.16,190.46,196.94,203.26]},"leccion5":{"h":"17ucooa","a":"audio/leccion5.mp3","d":207.7,"b":[0.0,2.52,11.59,16.39,24.82,26.69,38.74,43.9,47.06,61.37,63.91,69.79,89.11,94.18,102.82,114.98,124.2,128.02,133.87,142.92,150.41,158.4,164.02,167.38,179.18,187.37,189.67,195.91,202.46]},"leccion5-2":{"h":"7zm9yu","a":"audio/leccion5-2.mp3","d":261.07,"b":[0.0,3.55,12.53,15.86,21.24,23.69,25.78,28.63,39.7,56.98,60.24,80.45,82.7,127.2,129.41,136.87,141.67,151.44,155.3,161.54,168.7,170.57,175.42,186.19,194.83,212.11,219.26,221.14,227.4,232.78,237.84,242.21,244.51,249.55,256.3]},"leccion6":{"h":"flfe10","a":"audio/leccion6.mp3","d":221.23,"b":[0.0,3.46,12.58,17.38,19.25,32.3,41.11,43.18,46.15,49.1,55.42,61.9,64.25,76.66,79.66,86.42,90.84,95.28,97.99,104.28,106.7,110.26,113.81,117.43,124.18,140.26,142.34,150.84,156.12,166.2,178.66,187.75,191.98,203.86,206.16,210.58,217.54]},"leccion6-2":{"h":"1nujbnz","a":"audio/leccion6-2.mp3","d":214.97,"b":[0.0,4.37,13.37,15.6,19.22,26.95,34.25,42.53,44.78,95.26,97.46,105.19,108.89,112.9,115.94,125.11,128.23,134.02,135.89,144.22,152.74,156.62,163.32,172.8,174.67,180.12,184.63,188.47,193.13,195.43,202.82,209.52]},"leccion7":{"h":"8m646c","a":"audio/leccion7.mp3","d":233.18,"b":[0.0,3.82,12.84,20.11,22.92,24.79,37.08,44.45,46.51,54.38,58.73,69.1,78.53,91.94,99.84,110.16,116.9,120.12,121.99,134.45,136.51,139.58,147.7,155.47,161.11,166.58,171.38,176.93,194.95,204.29,211.46,213.77,222.22,228.26]},"leccion7-2":{"h":"19dncnp","a":"audio/leccion7-2.mp3","d":150.82,"b":[0.0,4.85,13.97,17.98,24.91,27.65,31.39,35.21,40.27,44.18,46.2,65.02,77.88,82.68,84.72,96.65,99.36,103.25,105.96,108.6,129.62,135.14,137.45,141.62,146.64]},"leccion7-3":{"h":"1qwd6gm","a":"audio/leccion7-3.mp3","d":206.71,"b":[0.0,4.85,13.92,16.18,18.62,54.82,58.92,85.37,87.58,97.82,104.35,112.3,119.09,126.34,134.14,136.01,140.57,146.28,152.14,160.15,166.82,168.7,173.09,177.6,183.5,187.1,189.41,194.76,201.26]},"leccion8":{"h":"8wp30y","a":"audio/leccion8.mp3","d":160.1,"b":[0.0,2.64,11.86,16.66,19.27,21.14,32.11,37.78,39.65,47.18,53.04,54.91,60.6,65.88,73.8,75.86,80.23,82.39,86.62,100.99,113.5,122.54,132.43,142.06,144.36,149.57,154.3]},"leccion8-2":{"h":"j472es","a":"audio/leccion8-2.mp3","d":219.89,"b":[0.0,3.65,12.98,15.6,17.47,22.49,25.3,30.12,32.14,36.91,43.56,50.71,59.11,67.13,70.7,74.21,91.49,94.42,106.56,113.93,119.47,121.49,139.27,142.2,150.84,158.35,173.69,187.15,198.38,200.69,205.37,213.12]},"leccion8-3":{"h":"1wbdc7t","a":"audio/leccion8-3.mp3","d":237.22,"b":[0.0,3.65,11.45,13.7,43.82,45.89,64.8,67.01,69.77,80.4,86.83,91.25,99.74,103.2,105.07,109.75,119.26,124.2,134.64,144.26,146.28,152.11,156.91,162.02,167.71,169.68,173.4,175.49,178.37,184.46,188.71,190.97,194.09,201.55,203.42,208.2,212.18,217.42,220.78,223.08,228.48,232.87]},"ruta":{"h":"1pdncxy","a":"audio/ruta.mp3","d":522.24,"b":[0.0,2.57,8.81,10.85,20.47,28.42,36.43,44.45,52.46,59.76,68.26,70.3,76.56,84.89,92.3,100.06,106.85,113.5,121.1,129.07,135.86,141.22,147.19,153.02,155.5,170.59,187.82,194.38,209.04,218.81,225.77,227.86,235.68,240.67,247.58,253.37,259.27,266.5,271.46,277.25,283.32,291.17,294.46,299.9,304.27,310.58,314.28,317.86,322.34,325.94,330.12,335.81,342.0,345.05,348.74,353.52,357.29,361.39,364.94,369.07,374.02,378.96,385.15,388.85,392.95,396.05,401.09,404.81,411.53,416.83,422.4,426.1,431.02,434.3,438.7,441.89,449.33,454.32,463.32,469.44,473.74,479.02,484.97,488.98,502.78,504.96,506.95,510.79,513.89,516.53,519.38]},"chuleta":{"h":"1ibz7k3","a":"audio/chuleta.mp3","d":295.66,"b":[0.0,1.87,9.38,11.26,14.28,19.97,25.8,30.58,35.33,39.89,45.58,51.12,53.9,57.17,62.95,70.34,80.69,85.73,90.07,94.37,101.62,104.11,106.25,109.56,116.78,124.68,130.8,132.94,135.05,141.65,143.52,146.76,151.54,157.39,159.36,164.45,171.19,180.07,181.99,184.08,186.72,189.6,193.49,195.79,205.03,208.22,211.32,213.91,217.97,220.82,224.83,228.36,232.3,236.54,239.4,244.85,247.54,250.13,253.27,261.86,268.46,275.33,284.9,289.92]},"ejercicios":{"h":"emsvuw","a":"audio/ejercicios.mp3","d":353.76,"b":[0.0,1.97,15.02,29.83,31.82,40.34,53.33,57.36,67.97,70.54,75.31,82.63,89.52,98.69,106.18,115.32,126.12,133.61,141.34,151.97,161.26,170.38,176.86,179.59,193.54,214.1,224.06,230.45,232.66,235.82,241.1,244.27,250.44,254.02,256.01,259.49,261.48,266.18,268.66,271.87,273.86,278.45,280.44,286.73,289.22,292.51,294.55,298.97,301.01,306.72,308.76,314.74,316.78,322.01,323.98,326.95,328.87,334.56,336.48,342.6,344.52,347.98,349.97,351.84]},"recursos":{"h":"x9mvch","a":"audio/recursos.mp3","d":405.89,"b":[0.0,1.9,10.22,16.68,18.98,23.66,34.01,44.71,56.95,66.91,75.84,85.73,96.94,105.5,115.42,125.62,134.74,144.12,153.24,162.55,172.08,178.78,188.69,197.76,210.79,212.66,215.83,222.24,227.38,234.72,242.66,250.08,258.65,267.48,269.47,277.32,280.87,286.15,289.63,294.94,298.54,302.57,311.74,316.66,322.56,325.54,331.61,342.17,348.74,354.94,362.88,369.31,375.67,384.82,391.97,398.5]},"progreso":{"h":"13nzrq6","a":"audio/progreso.mp3","d":140.59,"b":[0.0,1.87,3.86,8.62,14.83,18.07,19.99,24.74,30.31,33.58,35.57,41.52,47.04,50.33,52.27,58.13,62.4,65.74,67.7,71.64,73.51,76.39,80.11,84.29,88.63,90.55,98.14,100.15,102.29,104.35,106.42,108.48,110.98,118.92,127.06,128.93,132.31,134.21]}};</script>
+<script>window.GRABADO = {"inicio":{"h":"ypns9a","a":"audio/inicio.mp3","d":443.66,"b":[0.0,3.98,8.62,23.18,34.2,36.55,51.22,68.74,71.14,82.34,90.43,93.07,97.82,100.68,107.45,111.36,123.43,131.45,133.32,141.82,154.54,166.08,177.26,186.31,195.65,206.09,217.13,227.04,233.54,235.58,244.61,254.23,262.18,270.19,278.21,286.22,293.52,302.02,304.66,315.12,326.76,336.98,345.17,357.74,360.17,364.08,369.91,380.98,390.5,397.99,406.54,409.1,419.38,421.61,425.76,427.63]},"leccion1":{"h":"1tsl3wy","a":"audio/leccion1.mp3","d":295.8,"b":[0.0,4.18,13.22,18.02,20.47,26.42,51.17,71.35,83.54,97.97,99.89,112.92,117.62,119.5,125.86,134.5,137.45,142.68,148.9,157.32,162.46,164.33,171.6,179.59,193.1,196.51,205.9,216.41,224.18,226.85,237.79,245.11,256.49,265.08,274.97,277.27,284.74,289.46]},"leccion1-2":{"h":"kesofu","a":"audio/leccion1-2.mp3","d":305.81,"b":[0.0,4.8,13.68,15.55,25.51,27.41,31.8,34.08,40.22,45.5,53.76,71.18,77.66,86.06,95.45,97.9,103.68,119.42,122.28,136.42,144.31,146.83,159.86,173.83,175.9,190.7,192.96,198.43,218.35,220.56,226.25,233.4,239.62,241.49,247.01,255.31,261.02,266.06,267.94,273.79,277.32,283.92,288.0,290.3,295.68,300.1]},"leccion2":{"h":"1dpcj38","a":"audio/leccion2.mp3","d":322.27,"b":[0.0,3.26,12.26,17.06,18.94,31.8,33.79,44.64,46.94,51.86,53.93,57.74,63.43,70.56,75.36,81.82,89.52,96.6,104.76,110.86,117.7,127.66,134.04,141.91,144.14,148.08,155.74,162.46,168.19,174.0,179.54,185.66,190.46,195.02,203.45,210.72,232.39,235.25,238.27,245.38,253.82,258.5,263.04,268.54,272.64,293.95,302.28,304.58,308.95,315.17]},"leccion2-2":{"h":"grd9ju","a":"audio/leccion2-2.mp3","d":299.09,"b":[0.0,4.18,13.27,16.06,20.74,25.49,34.78,38.28,50.14,65.52,73.44,76.13,79.08,81.79,84.91,88.01,92.09,96.26,111.65,114.67,126.29,137.47,147.46,153.48,155.74,160.39,174.43,176.3,195.41,197.62,203.47,208.7,216.05,224.54,226.42,229.68,238.37,246.34,250.46,258.1,259.97,263.74,271.01,275.76,280.25,282.55,289.75,294.72]},"leccion3":{"h":"1fax42z","a":"audio/leccion3.mp3","d":298.85,"b":[0.0,3.6,12.7,17.5,19.37,30.29,33.6,38.98,45.98,55.08,68.57,73.92,76.58,79.99,83.71,89.18,93.96,98.04,103.15,108.17,112.08,121.32,123.38,125.26,132.19,139.01,141.38,149.23,157.49,159.38,163.75,172.73,186.34,189.0,205.58,209.9,214.8,229.37,240.98,248.09,250.78,258.6,266.33,281.16,283.46,289.54,293.18]},"leccion3-2":{"h":"10i4hu0","a":"audio/leccion3-2.mp3","d":298.75,"b":[0.0,4.58,13.63,15.89,29.02,35.3,43.51,72.14,82.75,105.0,128.76,131.02,176.88,179.09,185.09,190.06,196.63,203.64,213.6,215.47,229.87,233.93,237.74,250.1,259.56,261.43,267.24,270.34,274.34,277.9,280.2,286.73,291.31]},"leccion4":{"h":"1u7k52u","a":"audio/leccion4.mp3","d":277.1,"b":[0.0,2.66,11.81,16.61,21.94,23.81,27.84,44.28,56.78,59.14,62.71,66.43,70.46,75.02,78.55,83.14,85.68,90.65,98.42,100.49,102.94,105.86,112.39,114.26,126.96,130.66,142.08,150.07,159.79,174.89,177.24,204.02,218.42,229.8,238.94,255.02,257.33,262.78,270.05]},"leccion4-2":{"h":"1q5qhlo","a":"audio/leccion4-2.mp3","d":291.36,"b":[0.0,3.58,12.65,14.88,19.99,23.71,30.91,35.83,38.52,41.54,50.78,64.63,79.7,81.96,85.51,91.78,98.69,105.62,111.43,123.0,131.57,146.35,148.61,170.28,172.49,177.65,182.28,189.22,193.97,202.2,204.07,216.82,225.19,232.25,236.14,246.31,248.18,253.49,258.26,263.59,267.0,269.3,275.78,282.1]},"leccion5":{"h":"thngvn","a":"audio/leccion5.mp3","d":275.93,"b":[0.0,2.52,11.64,16.44,24.86,26.74,38.78,43.94,47.11,61.42,63.96,69.84,89.16,94.22,102.86,115.03,124.25,128.06,133.92,142.97,150.46,158.45,182.86,188.47,191.83,203.64,211.82,215.5,221.95,226.73,230.33,239.18,248.98,255.6,257.9,264.14,270.7]},"leccion5-2":{"h":"19uivd","a":"audio/leccion5-2.mp3","d":288.14,"b":[0.0,3.55,12.53,15.86,21.24,23.69,25.78,28.63,39.7,45.65,58.08,66.77,84.05,87.31,107.52,109.78,154.27,156.48,163.94,168.74,178.51,182.38,188.62,195.77,197.64,202.49,213.26,221.9,239.18,246.34,248.21,254.47,259.85,264.91,269.28,271.58,276.62,283.37]},"leccion6":{"h":"1019rae","a":"audio/leccion6.mp3","d":287.66,"b":[0.0,3.46,12.55,17.35,19.22,32.28,41.09,43.15,46.13,49.08,55.39,61.87,64.22,76.63,79.63,86.4,90.82,95.26,97.97,104.26,106.68,110.23,113.78,117.41,124.15,140.23,142.32,150.82,156.1,166.18,178.63,187.73,191.95,203.83,207.48,225.26,228.07,235.68,249.6,259.63,270.29,272.59,277.01,283.97]},"leccion6-2":{"h":"16tbbjh","a":"audio/leccion6-2.mp3","d":282.12,"b":[0.0,4.37,13.44,15.67,19.3,27.02,34.32,42.6,48.43,55.1,60.29,67.92,78.05,82.49,87.02,93.0,109.68,111.94,162.41,164.62,172.34,176.04,180.05,183.1,192.26,195.38,201.17,203.04,211.37,219.89,223.78,230.47,239.95,241.82,247.27,251.78,255.62,260.28,262.58,269.98,276.67]},"leccion7":{"h":"b3x799","a":"audio/leccion7.mp3","d":322.01,"b":[0.0,3.82,12.91,20.18,22.99,24.86,37.15,44.52,46.58,54.46,58.8,69.17,78.6,92.02,99.91,110.23,116.98,119.18,125.81,129.12,131.78,134.4,137.62,140.86,145.25,148.18,151.08,161.11,164.33,166.2,178.66,180.72,183.79,191.9,199.68,205.32,210.79,215.59,221.14,239.16,248.5,255.67,258.7,273.12,283.37,300.29,302.59,311.04,317.09]},"leccion7-2":{"h":"1h6dffg","a":"audio/leccion7-2.mp3","d":285.38,"b":[0.0,4.85,14.06,18.07,25.01,27.74,31.49,35.3,40.37,44.28,46.3,65.11,77.98,82.78,85.22,94.97,100.51,110.3,119.74,133.75,151.9,153.94,165.86,168.58,172.46,175.18,177.82,198.84,225.5,231.02,233.45,256.18,260.26,269.71,272.02,276.19,281.21]},"leccion7-3":{"h":"dod8r4","a":"audio/leccion7-3.mp3","d":282.62,"b":[0.0,4.85,13.97,16.22,18.67,54.86,58.97,85.42,100.78,102.98,113.23,119.76,127.7,134.5,141.74,149.54,152.04,161.74,181.82,184.66,210.05,211.92,216.48,222.19,228.05,236.06,242.74,244.61,249.0,253.51,259.42,263.02,265.32,270.67,277.18]},"leccion8":{"h":"1ho11dc","a":"audio/leccion8.mp3","d":294.26,"b":[0.0,2.64,11.95,16.75,19.37,21.24,32.21,37.87,39.74,47.28,53.14,81.55,83.42,89.11,94.39,102.31,115.37,117.43,121.8,133.75,136.7,140.33,146.28,153.72,158.54,163.56,165.98,175.99,187.44,189.6,193.82,208.2,220.7,229.75,239.64,249.26,251.66,264.79,276.22,278.52,283.73,288.46]},"leccion8-2":{"h":"ibnuz5","a":"audio/leccion8-2.mp3","d":288.17,"b":[0.0,3.65,13.06,15.67,17.54,22.56,25.37,30.19,33.53,40.8,48.26,57.17,62.33,67.97,74.18,76.2,80.98,87.62,94.78,103.18,111.19,114.77,118.27,135.55,138.48,150.62,157.99,163.54,165.55,183.34,186.26,194.9,202.42,217.75,231.22,242.45,257.06,266.66,268.97,273.65,281.4]},"leccion8-3":{"h":"beh32r","a":"audio/leccion8-3.mp3","d":281.98,"b":[0.0,3.65,11.45,13.7,43.82,45.89,64.8,67.01,69.77,80.4,86.83,91.25,99.74,103.2,105.07,109.75,119.26,124.2,134.64,144.26,146.28,152.11,156.91,162.02,167.71,169.68,173.4,175.49,178.37,184.46,188.71,190.97,194.09,201.55,203.81,208.66,214.27,218.11,224.16,228.96,232.82,237.82,246.31,248.18,252.96,256.94,262.18,265.54,267.84,273.24,277.63]},"ruta":{"h":"1pdncxy","a":"audio/ruta.mp3","d":522.24,"b":[0.0,2.57,8.81,10.85,20.47,28.42,36.43,44.45,52.46,59.76,68.26,70.3,76.56,84.89,92.3,100.06,106.85,113.5,121.1,129.07,135.86,141.22,147.19,153.02,155.5,170.59,187.82,194.38,209.04,218.81,225.77,227.86,235.68,240.67,247.58,253.37,259.27,266.5,271.46,277.25,283.32,291.17,294.46,299.9,304.27,310.58,314.28,317.86,322.34,325.94,330.12,335.81,342.0,345.05,348.74,353.52,357.29,361.39,364.94,369.07,374.02,378.96,385.15,388.85,392.95,396.05,401.09,404.81,411.53,416.83,422.4,426.1,431.02,434.3,438.7,441.89,449.33,454.32,463.32,469.44,473.74,479.02,484.97,488.98,502.78,504.96,506.95,510.79,513.89,516.53,519.38]},"chuleta":{"h":"1ibz7k3","a":"audio/chuleta.mp3","d":295.66,"b":[0.0,1.87,9.38,11.26,14.28,19.97,25.8,30.58,35.33,39.89,45.58,51.12,53.9,57.17,62.95,70.34,80.69,85.73,90.07,94.37,101.62,104.11,106.25,109.56,116.78,124.68,130.8,132.94,135.05,141.65,143.52,146.76,151.54,157.39,159.36,164.45,171.19,180.07,181.99,184.08,186.72,189.6,193.49,195.79,205.03,208.22,211.32,213.91,217.97,220.82,224.83,228.36,232.3,236.54,239.4,244.85,247.54,250.13,253.27,261.86,268.46,275.33,284.9,289.92]},"ejercicios":{"h":"emsvuw","a":"audio/ejercicios.mp3","d":353.76,"b":[0.0,1.97,15.02,29.83,31.82,40.34,53.33,57.36,67.97,70.54,75.31,82.63,89.52,98.69,106.18,115.32,126.12,133.61,141.34,151.97,161.26,170.38,176.86,179.59,193.54,214.1,224.06,230.45,232.66,235.82,241.1,244.27,250.44,254.02,256.01,259.49,261.48,266.18,268.66,271.87,273.86,278.45,280.44,286.73,289.22,292.51,294.55,298.97,301.01,306.72,308.76,314.74,316.78,322.01,323.98,326.95,328.87,334.56,336.48,342.6,344.52,347.98,349.97,351.84]},"recursos":{"h":"x9mvch","a":"audio/recursos.mp3","d":405.89,"b":[0.0,1.9,10.22,16.68,18.98,23.66,34.01,44.71,56.95,66.91,75.84,85.73,96.94,105.5,115.42,125.62,134.74,144.12,153.24,162.55,172.08,178.78,188.69,197.76,210.79,212.66,215.83,222.24,227.38,234.72,242.66,250.08,258.65,267.48,269.47,277.32,280.87,286.15,289.63,294.94,298.54,302.57,311.74,316.66,322.56,325.54,331.61,342.17,348.74,354.94,362.88,369.31,375.67,384.82,391.97,398.5]},"progreso":{"h":"13nzrq6","a":"audio/progreso.mp3","d":140.59,"b":[0.0,1.87,3.86,8.62,14.83,18.07,19.99,24.74,30.31,33.58,35.57,41.52,47.04,50.33,52.27,58.13,62.4,65.74,67.7,71.64,73.51,76.39,80.11,84.29,88.63,90.55,98.14,100.15,102.29,104.35,106.42,108.48,110.98,118.92,127.06,128.93,132.31,134.21]}};</script>
 <script>window.CAPITULOS = {"clave": "nextjs-capitulos", "requisitos": {"leccion1-2": "leccion1", "leccion2": "leccion1-2", "leccion2-2": "leccion2", "leccion3": "leccion2-2", "leccion3-2": "leccion3", "leccion4": "leccion3-2", "leccion4-2": "leccion4", "leccion5": "leccion4-2", "leccion5-2": "leccion5", "leccion6": "leccion5-2", "leccion6-2": "leccion6", "leccion7": "leccion6-2", "leccion7-2": "leccion7", "leccion7-3": "leccion7-2", "leccion8": "leccion7-3", "leccion8-2": "leccion8", "leccion8-3": "leccion8-2"}};</script>
 <script>// Capítulos con examen (mismo archivo en todos los cursos; viene de 2026-claude-computacioncuantica).
 //

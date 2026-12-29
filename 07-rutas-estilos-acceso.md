@@ -34,6 +34,22 @@ El ejemplo completo está en `ejercicios/app/api/notas/route.ts`: un `GET` que l
 
 Igual que una Server Action, un route handler es una puerta a la calle: valida y comprueba permisos.
 
+### Códigos de respuesta
+
+El número que acompaña a cada respuesta le dice al otro programa qué pasó, sin tener que leer el texto:
+
+| Código | Significa |
+|---|---|
+| 200 | Todo bien |
+| 201 | Creado |
+| 400 | Lo que enviaste está mal |
+| 401 | No sé quién eres |
+| 403 | Sé quién eres, pero no tienes permiso |
+| 404 | No existe |
+| 500 | Falló el servidor |
+
+Se elige con la opción `status`: `Response.json(nota, { status: 201 })`. Si no la pones, es 200.
+
 ## Parte B: estilos con Tailwind
 
 ### Qué es
@@ -65,6 +81,12 @@ Otras opciones que Next.js admite: CSS Modules (un archivo `.module.css` por com
 
 No memorices clases. Aprende veinte y busca el resto en [tailwindcss.com/docs](https://tailwindcss.com/docs).
 
+### Tres ideas que evitan sorpresas
+
+- **Primero el celular.** Una clase sin prefijo vale para todas las pantallas. `md:` la cambia desde las medianas en adelante. Diseña para la pantalla pequeña y después agrega lo de las grandes.
+- **Estados con prefijo.** `hover:bg-gray-100` cambia el fondo al pasar el ratón. `dark:` aplica solo en modo oscuro.
+- **No armes clases por partes.** Tailwind busca las clases completas escritas en tus archivos. Si construyes `'text-' + color + '-600'`, no la encuentra y no genera ese estilo. Escribe siempre la clase entera.
+
 <!-- capitulo -->
 
 ## Parte C: autenticación, qué opciones hay
@@ -86,6 +108,23 @@ Este curso no construye un inicio de sesión. Te da el mapa para pedirlo bien y 
 
 No guardes contraseñas en texto plano ni inventes tu propio cifrado.
 
+### Cómo se recuerda la sesión
+
+Después de entrar, el navegador guarda una **cookie**: un dato pequeño que envía en cada petición.
+La guía oficial explica dos formas de usarla:
+
+| Forma | Qué guarda la cookie | A tener en cuenta |
+|---|---|---|
+| Sin estado | La sesión entera, cifrada | Más simple. Cerrar una sesión antes de que caduque es difícil |
+| En base de datos | Solo un identificador | Una consulta más, pero el servidor puede cerrar la sesión cuando quiera |
+
+La cookie de sesión lleva tres opciones: `httpOnly`, para que el JavaScript de la página no pueda leerla;
+`secure`, para que solo viaje por HTTPS; y `sameSite`, para que otros sitios no la envíen en tu nombre.
+
+Las contraseñas no se guardan tal cual. Se guarda un **hash**: una huella que no se puede revertir,
+hecha con un algoritmo lento pensado para eso, como bcrypt o Argon2.
+Al entrar, se calcula la huella de lo que escribió la persona y se compara con la guardada.
+
 ### Dónde se comprueba
 
 La guía oficial recomienda una **capa de acceso a datos**: un solo lugar con las funciones que leen y escriben datos,
@@ -101,7 +140,34 @@ Existe además el archivo `proxy.ts`, que se ejecuta antes de atender cada petic
 En tutoriales anteriores a la versión 16 aparece con otro nombre: compruébalo en la documentación.
 Sirve para redirigir rápido a quien no entró. **No es suficiente por sí solo**: la comprobación real va junto a los datos.
 
+Qué responder cuando falla cada pregunta: si no hay sesión, se lleva a la persona a la página de entrada,
+o el route handler responde 401. Si hay sesión pero no permiso, se responde 403 o se muestra un mensaje.
+Y no se dice más de la cuenta. Al fallar la entrada, el mensaje es «correo o contraseña incorrectos»,
+sin aclarar cuál de los dos falló, para no dar pistas a quien prueba cuentas ajenas.
+
 Ocultar un botón no es seguridad. La dirección sigue existiendo.
+
+### Un ejemplo de autorización
+
+Ana entró al sistema. Abre su nota en `/notas/7` y la borra. Funciona.
+Ahora prueba con `/notas/8`, que es de otra persona. Si el código solo comprobó que Ana tiene sesión, también la borra.
+Es un fallo de autorización, y de los más comunes.
+
+La comprobación correcta va en la capa de acceso a datos:
+
+```ts
+// Idea para entenderlo, no es código de los ejercicios
+export async function borrarNota(id: string) {
+  const sesion = await verificarSesion()        // ¿quién eres?
+  const nota = await buscarNota(id)
+  if (!nota || nota.autor !== sesion.usuarioId) {
+    throw new Error('Sin permiso')               // ¿puedes hacer esto?
+  }
+  // recién aquí se borra
+}
+```
+
+Las dos preguntas, en el mismo sitio y antes de tocar los datos. Así ninguna página, acción ni handler puede saltárselas.
 
 <!-- capitulo -->
 
@@ -121,6 +187,9 @@ Para la parte C, pide un plan, no código:
 > Para cada una: qué archivos se crean, dónde se comprueba el permiso y qué riesgos tiene.
 > Di cuál elegirías para un proyecto pequeño y por qué.
 
+Fíjate en que el segundo pedido empieza con «No escribas código». En algo delicado como la autenticación,
+primero conviene entender el plan y sus riesgos. El código viene después, en pedidos pequeños que puedas revisar uno por uno.
+
 ## Revisa lo que hizo
 
 - ¿El `POST` valida en el servidor y responde 400 si falta algo? Pruébalo con `curl`. Las órdenes están en la página de ejercicios.
@@ -129,6 +198,28 @@ Para la parte C, pide un plan, no código:
 - ¿Los estilos cambiaron solo `className`? Mira el `git diff`: no debe haber lógica tocada.
 - En el plan de autenticación: ¿comprueba permisos dentro de las acciones y los handlers, o solo en `proxy.ts`?
 - ¿El plan dice dónde se guardan los secretos? Deben ir en variables de entorno sin `NEXT_PUBLIC_`.
+
+### Probarlo desde la terminal
+
+`curl` envía peticiones sin navegador. Con la opción `-i` muestra también el código de respuesta.
+Tres pruebas que cubren lo importante:
+
+```
+curl -i http://localhost:3000/api/notas
+curl -i -X POST http://localhost:3000/api/notas -H "Content-Type: application/json" -d "{\"titulo\":\"\",\"texto\":\"Hola\"}"
+curl -i -X POST http://localhost:3000/api/notas -H "Content-Type: application/json" -d "esto no es JSON"
+```
+
+La primera debe responder 200 con la lista. La segunda, 400 con el error del título vacío.
+La tercera, 400 con el aviso de que el cuerpo debe ser JSON.
+Si alguna responde 500, hay un caso que el handler no controla: pídele al agente que lo arregle y vuelve a probar.
+
+### Cómo leer el plan de autenticación
+
+Un plan bueno es concreto. Desconfía si solo dice «usar una biblioteca» o «proteger las rutas».
+Debe nombrar los archivos, decir en qué función se comprueba la sesión y qué pasa cuando no hay sesión:
+¿redirige, responde 401 o muestra un mensaje? Si una parte te resulta vaga, pregúntale otra vez.
+Corregir un plan cuesta mucho menos que corregir código ya escrito.
 
 ## Práctica
 

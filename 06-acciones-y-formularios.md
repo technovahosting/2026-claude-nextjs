@@ -120,6 +120,19 @@ updateTag('notas')
 redirect('/notas')
 ```
 
+## Funciona aunque JavaScript no haya cargado
+
+Un formulario con una Server Action dentro de un componente de servidor se envía aunque el JavaScript de la página
+todavía no haya llegado. El navegador lo manda como un formulario de toda la vida.
+Cuando JavaScript ya está listo, Next.js lo envía sin recargar la página.
+
+## Errores comunes con acciones
+
+- **Falta el `name`.** Un campo sin atributo `name` no llega en el `FormData`: `formData.get` devuelve `null`.
+- **`redirect` dentro de `try`.** `redirect` funciona lanzando un error especial. Si está dentro de un `try … catch`, el `catch` lo atrapa y la redirección no ocurre. Ponlo después del bloque.
+- **Devolver algo que no se puede enviar.** Lo que devuelve la acción viaja al navegador. Devuelve textos, números y objetos simples.
+- **Confiar en el botón desactivado.** Evita el doble clic de una persona, pero no frena a quien llama directo. La validación sigue en el servidor.
+
 <!-- capitulo -->
 
 ## El ejemplo completo
@@ -129,6 +142,19 @@ Está en tres archivos de `ejercicios/`:
 - `lib/validar.ts`: comprueba título y texto. No usa Next.js.
 - `app/notas/acciones.ts`: valida, guarda, invalida y redirige.
 - `app/notas/nueva/formulario.tsx`: muestra los errores y el estado «Guardando…».
+
+Esto es lo que pasa, paso a paso, cuando alguien escribe una nota y pulsa «Guardar»:
+
+1. El navegador envía el formulario a la acción. `pendiente` pasa a `true` y el botón dice «Guardando…».
+2. En el servidor, `crearNotaAccion` recibe el estado anterior y el `FormData`.
+3. Llama a `validarNota`. Si hay errores, devuelve un estado con los mensajes y con lo que la persona escribió.
+4. El formulario recibe ese estado. Muestra cada error junto a su campo y vuelve a rellenar los campos con `defaultValue`. No se pierde nada.
+5. Si no hay errores, la acción guarda la nota con `crearNota`.
+6. `updateTag('notas')` caduca la lista guardada en caché.
+7. `redirect('/notas')` lleva a la lista, que ya muestra la nota nueva.
+
+Fíjate en el reparto: `validar.ts` decide qué es válido, la acción decide qué hacer y el formulario solo muestra.
+Cada archivo tiene un trabajo. Por eso la validación se puede probar sola, sin Next.js, como verás en la lección 8.
 
 ## Pídeselo al agente
 

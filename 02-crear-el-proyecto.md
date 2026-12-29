@@ -57,6 +57,10 @@ Si ejecutas la orden sin `--yes`, pregunta cada cosa. Para este curso, usa las r
 | `node_modules/` | Dependencias descargadas. No se edita ni se sube a git |
 | `.next/` | Archivos generados. No se edita ni se sube a git |
 
+Hay dos archivos más que conviene conocer. `package-lock.json` anota la versión exacta de cada dependencia:
+se sube a git, para que todos instalen lo mismo. `.gitignore` es la lista de lo que git no debe subir,
+como `node_modules/`, `.next/` y las variables de entorno locales (lección 4).
+
 ## Las órdenes de todos los días
 
 | Orden | Para qué |
@@ -68,6 +72,12 @@ Si ejecutas la orden sin `--yes`, pregunta cada cosa. Para este curso, usa las r
 | `npx next upgrade` | Actualiza Next.js |
 
 Para detener el servidor: `Ctrl + C` en la terminal.
+
+`npm run dev` y `npm run build` no hacen lo mismo. En desarrollo, Next.js prepara cada página cuando la pides
+y muestra los errores sobre la misma página. `build` prepara todo de una vez, optimizado, y revisa los tipos de TypeScript.
+Por eso un proyecto que «funciona» en desarrollo puede fallar al construir.
+
+Si el puerto 3000 está ocupado, `npm run dev` usa otro y lo dice en la terminal. Abre la dirección que imprime.
 
 <!-- capitulo -->
 
@@ -110,6 +120,16 @@ Mal pedido: «Hazme una página de contacto bonita».
 
 Buen pedido: «Crea la ruta `/contacto` con un título y un párrafo. Solo `app/contacto/page.tsx`.
 No instales nada. Debe verse en `http://localhost:3000/contacto`».
+
+Dos costumbres más que ahorran tiempo:
+
+- **Un pedido, un cambio.** Si pides cinco cosas a la vez, el agente toca muchos archivos y no sabrás cuál rompió algo. Pide una, revísala y sigue.
+- **Si algo falla, pega el error exacto.** «No funciona» no le dice nada. Copia el mensaje de la terminal o del navegador, y di qué esperabas y qué pasó.
+
+Si el agente se equivoca dos veces en lo mismo, para. Pregúntale qué documentación leyó,
+o empieza una conversación nueva con un pedido más pequeño.
+
+Y recuerda: el agente escribe rápido, pero quien decide qué código se queda eres tú.
 
 ## Pídeselo al agente
 

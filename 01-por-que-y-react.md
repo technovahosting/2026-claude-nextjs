@@ -61,6 +61,47 @@ function Saludo({ nombre }) {
 
 Las props van de arriba hacia abajo: del componente que contiene al contenido. El que las recibe no las cambia.
 
+Una forma de recordarlo: en `<img src="foto.jpg">` la imagen no cambia su propio `src`. Lo decide quien escribe la etiqueta.
+Con las props pasa lo mismo.
+
+## Componer: piezas dentro de piezas
+
+Los componentes se usan dentro de otros componentes. Así se arma una pantalla entera con piezas pequeñas,
+como bloques de construcción.
+
+```jsx
+function Tarjeta({ titulo, texto }) {
+  return (
+    <article>
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+    </article>
+  )
+}
+
+function Inicio() {
+  return (
+    <main>
+      <Tarjeta titulo="Lunes" texto="Comprar pan" />
+      <Tarjeta titulo="Martes" texto="Llamar al taller" />
+    </main>
+  )
+}
+```
+
+`Inicio` usa dos veces `Tarjeta`, con datos distintos. Si mañana cambias el diseño de la tarjeta,
+lo cambias en un solo lugar y se actualizan todas.
+
+Una buena señal para crear un componente nuevo: estás copiando y pegando el mismo trozo de JSX por segunda vez.
+
+## Errores comunes al empezar
+
+- **Nombre en minúscula.** `<saludo />` no funciona como esperas: React cree que es una etiqueta de HTML. Escribe `Saludo`.
+- **Olvidar `return`.** Una función sin `return` no dibuja nada, y no siempre aparece un error que lo avise.
+- **Dos etiquetas sueltas.** Si devuelves un `<h1>` y un `<p>` sin envolverlos, el editor marca un error. Envuélvelos en `<>…</>`.
+- **Escribir `class`.** Funciona a medias y deja un aviso en la consola. En JSX se escribe `className`.
+- **Querer cambiar una prop.** Si necesitas un dato que cambia, eso no es una prop: es estado. Lo ves en el capítulo siguiente.
+
 <!-- capitulo -->
 
 ## Estado
@@ -91,6 +132,20 @@ Léelo así:
 
 Las funciones que empiezan con `use` se llaman **hooks**. Se llaman siempre al inicio del componente, nunca dentro de un `if`.
 
+¿Por qué no sirve una variable normal? Porque React no se entera de que cambió.
+Una variable con `let` se crea de nuevo cada vez que el componente se dibuja, y vuelve a su valor inicial.
+`useState` guarda el dato fuera de la función y avisa a React para que vuelva a dibujar.
+
+Cuando el valor nuevo depende del anterior, hay una forma más segura de escribirlo: pasar una función.
+
+```jsx
+setCuenta((anterior) => anterior + 1)
+```
+
+React le da a esa función el valor más reciente. Así no se pierde ningún cambio, aunque haya varios seguidos.
+
+Cada copia de un componente tiene su propio estado. Si pones dos `<Contador />` en la página, cada uno cuenta por su lado.
+
 ## Listas y condiciones
 
 Para mostrar una lista se usa `map`. Cada elemento lleva una `key` única:
@@ -103,10 +158,22 @@ Para mostrar una lista se usa `map`. Cada elemento lleva una `key` única:
 </ul>
 ```
 
+La `key` le sirve a React para saber qué elemento es cuál cuando la lista cambia: si se agrega, se borra o se ordena.
+Usa un identificador que no cambie, como `nota.id`. La posición en la lista no sirve si la lista cambia de orden.
+
 Para mostrar algo solo a veces:
 
 ```jsx
 {notas.length === 0 && <p>No hay notas.</p>}
+```
+
+Cuidado con un detalle: si a la izquierda de `&&` queda el número 0, React dibuja un 0 en la pantalla.
+Por eso se compara, `notas.length === 0`, en vez de escribir solo `notas.length`.
+
+Para elegir entre dos cosas se usa el operador `? :`. Se lee «si esto, aquello; si no, lo otro»:
+
+```jsx
+{cargando ? <p>Cargando…</p> : <p>Listo.</p>}
 ```
 
 ## Un minuto de TypeScript
