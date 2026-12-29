@@ -54,3 +54,12 @@ Para personas que saben HTML y algo de JavaScript, pero no React moderno.
   (con Node.js). El resto de `ejercicios/` y el `Dockerfile` están pendientes de probar dentro de un proyecto real:
   cuando se prueben, quitar los avisos de `ejercicios/README.md`, de `README.md` y de la lección 8.
 - Los ejercicios no tienen autenticación. Los comentarios lo dicen donde haría falta. No quitarlos.
+
+## Perfil del estudiante (`perfil.js`)
+
+`perfil.js` es el mismo archivo en todos los cursos (cuántica, Docker, Agentes, Laravel, Next.js, Rust e inglés).
+La primera vez pregunta nombre, correo y trato (masculino, femenino o neutro) y lo guarda **solo en el
+navegador** (`localStorage` "cursos-perfil", compartido por todos los cursos del sitio); no se envía a ningún lado.
+`capitulos.js` lo usa para hablar al estudiante por su nombre ("¡Capítulo aprobado, David!") y para el botón
+"Mi progreso" (resumen para copiar o enviar al correo o por WhatsApp). La narración grabada no dice el nombre:
+es la misma para todos. Si se cambia `perfil.js`, copiarlo igual a todos los cursos.
